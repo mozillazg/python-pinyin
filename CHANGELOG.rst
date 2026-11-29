@@ -17,6 +17,8 @@ Unreleased
   同时恢复调用者的 logging 级别。 via `#384`_
 * **[Improved]** 使用 `phrase-pinyin-data`_ v0.20.1 的词语拼音数据。
 * **[Improved]** 使用 `pinyin-data`_ v0.16.1 的拼音数据。
+* **[Fixed]** 扩展汉字判断所使用的 Unicode 范围，覆盖 CJK 扩展 E/F/I 中新增字符，
+  避免新加入字典的汉字无法转换成拼音。
 
 
 `0.55.0`_ (2025-07-20)
