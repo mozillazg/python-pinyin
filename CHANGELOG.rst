@@ -15,6 +15,8 @@ Unreleased
   不恢复调用者数据流的问题：成功时改为恢复调用者安装的流（之前恢复的是
   ``sys.__stdout__``），转换抛出异常时也会恢复，避免 traceback 等后续输出被吞掉；
   同时恢复调用者的 logging 级别。 via `#384`_
+* **[Improved]** 使用 `phrase-pinyin-data`_ v0.20.1 的词语拼音数据。
+* **[Improved]** 使用 `pinyin-data`_ v0.16.1 的拼音数据。
 
 
 `0.55.0`_ (2025-07-20)
