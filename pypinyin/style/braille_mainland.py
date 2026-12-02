@@ -19,7 +19,6 @@ BRAILLE_MAINLAND_REPLACE = (
     (re.compile(r'iu'), 'iou'),
     (re.compile(r'ui'), 'uei'),
     (re.compile(r'un'), 'uen'),
-    (re.compile(r'ong'), 'ung'),
     (re.compile(r'^yi?'), 'i'),
     (re.compile(r'^wu?'), 'u'),
     (re.compile(r'y'), 'i'),
