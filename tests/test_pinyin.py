@@ -650,6 +650,13 @@ def test_gwoyeu(han, expect):
      [['⠱'], ['⠛⠩'], ['⠃⠥'], ['⠵⠖'], ['⠇⠢']]],
     ['时间不早了', Style.BRAILLE_MAINLAND_TONE,
      [['⠱⠂'], ['⠛⠩⠁'], ['⠃⠥⠆'], ['⠵⠖⠄'], ['⠇⠢']]],
+    # -iong/yong finals must map to the ⠹ (dots-1456) cell,
+    # not be rewritten to -eng via the ong -> ung normalization.
+    ['穷', Style.BRAILLE_MAINLAND, [['⠅⠹']]],
+    ['穷', Style.BRAILLE_MAINLAND_TONE, [['⠅⠹⠂']]],
+    ['用', Style.BRAILLE_MAINLAND, [['⠹']]],
+    ['用', Style.BRAILLE_MAINLAND_TONE, [['⠹⠆']]],
+    ['熊', Style.BRAILLE_MAINLAND, [['⠓⠹']]],
 ])
 def test_braille(han, style, expect):
     got = pinyin(han, style=style)
