@@ -4,6 +4,7 @@ from pytest import mark
 
 from pypinyin import pinyin_dict
 from pypinyin.contrib.tone_convert import (
+    to_bopomofo,
     tone_to_normal,
     tone_to_tone2,
     tone2_to_tone,
@@ -23,6 +24,21 @@ from pypinyin.contrib.tone_convert import (
     to_finals_tone2,
     to_finals_tone3,
 )
+
+
+@mark.parametrize('pinyin,result', [
+    ['zhōng', 'ㄓㄨㄥ'],
+    ['zho1ng', 'ㄓㄨㄥ'],
+    ['zhong1', 'ㄓㄨㄥ'],
+    ['ér', 'ㄦˊ'],
+    ['nv3', 'ㄋㄩˇ'],
+    ['lüè', 'ㄌㄩㄝˋ'],
+    ['ma5', 'ㄇㄚ˙'],
+    ['ma', 'ㄇㄚ˙'],
+    ['', ''],
+])
+def test_to_bopomofo(pinyin, result):
+    assert to_bopomofo(pinyin) == result
 
 
 @mark.parametrize('pinyin,result', [
