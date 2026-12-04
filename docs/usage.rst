@@ -291,6 +291,26 @@ CYRILLIC_FIRST     :py:attr:`~pypinyin.Style.CYRILLIC_FIRST`
 ================== =========================================
 
 
+Shell 补全
+~~~~~~~~~~
+
+Bash 用户可以运行以下命令，为当前会话启用选项名和参数值补全。比如输入
+``pypinyin --style TONE`` 后按 Tab，可以选择 ``TONE``、``TONE2`` 或 ``TONE3``。
+
+.. code-block:: bash
+
+    source <(python -m pypinyin.tools.completion bash)
+
+PowerShell 用户可以生成并加载对应的补全脚本：
+
+.. code-block:: powershell
+
+    python -m pypinyin.tools.completion powershell > pypinyin-completion.ps1
+    . ./pypinyin-completion.ps1
+
+补全选项来自当前 Python 环境中的 pypinyin。升级后，重新执行对应命令即可。
+
+
 toneconvert
 ~~~~~~~~~~~~~
 
