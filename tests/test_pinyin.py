@@ -642,6 +642,10 @@ def test_gwoyeu(han, expect):
 
 
 @pytest.mark.parametrize('han,style,expect', [
+    ['拼音', Style.BRAILLE_MAINLAND, [['⠏⠣'], ['⠣']]],
+    ['拼音', Style.BRAILLE_MAINLAND_TONE, [['⠏⠣⠁'], ['⠣⠁']]],
+    ['影评', Style.BRAILLE_MAINLAND, [['⠡'], ['⠏⠡']]],
+    ['影评', Style.BRAILLE_MAINLAND_TONE, [['⠡⠄'], ['⠏⠡⠂']]],
     ['中国', Style.BRAILLE_MAINLAND,
      [['⠌⠲'], ['⠛⠕']]],
     ['中国', Style.BRAILLE_MAINLAND_TONE,
