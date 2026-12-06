@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ++++++++++
 
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将韵母 ``in`` 和 ``ing`` 拆成两方盲文的问题，例如 ``拼音`` 现在输出
+  ``⠏⠣ ⠣`` ， ``影评`` 输出 ``⠡ ⠏⠡`` 。
 * **[Fixed]** 修复 ``Style.WADEGILES`` 将 ``ai`` 韵母错误转换成 ``ei`` 的问题，
   影响 ``h/l/m/n/sh/s/w`` 及零声母的 ``ai`` 韵母，例如 ``上海`` 现在正确输出
   ``shang hai`` 。 详见 `#365`_ 。
