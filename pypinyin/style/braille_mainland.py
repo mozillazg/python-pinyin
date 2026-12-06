@@ -33,6 +33,8 @@ BRAILLE_MAINLAND_REPLACE = (
     (re.compile(r'iang'), '⠭'),
     (re.compile(r'uang'), '⠶'),
     (re.compile(r'ueng'), '⠲'),
+    # 零声母的 ong（wong）与 weng 一样写作 ⠲
+    (re.compile(r'^uong'), '⠲'),
     (re.compile(r'iong'), '⠹'),
     (re.compile(r'ang'), '⠦'),
     (re.compile(r'eng'), '⠼'),

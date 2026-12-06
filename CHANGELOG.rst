@@ -15,6 +15,9 @@ Unreleased
   不恢复调用者数据流的问题：成功时改为恢复调用者安装的流（之前恢复的是
   ``sys.__stdout__``），转换抛出异常时也会恢复，避免 traceback 等后续输出被吞掉；
   同时恢复调用者的 logging 级别。 via `#384`_
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将 ``-iong``/``yong`` 韵母错误转换成 ``-eng`` 的问题，例如 ``穷`` 现在正确输出
+  ``⠅⠹`` 、 ``用`` 输出 ``⠹`` 。 via `#387`_
 * **[Improved]** 使用 `phrase-pinyin-data`_ v0.20.1 的词语拼音数据。
 * **[Improved]** 使用 `pinyin-data`_ v0.16.1 的拼音数据。
 * **[Fixed]** 扩展汉字判断所使用的 Unicode 范围，覆盖 CJK 扩展 E/F/I 中新增字符，
@@ -1094,6 +1097,7 @@ __ https://github.com/mozillazg/python-pinyin/issues/8
 .. _#343: https://github.com/mozillazg/python-pinyin/pull/343
 .. _#348: https://github.com/mozillazg/python-pinyin/pull/348
 .. _#384: https://github.com/mozillazg/python-pinyin/pull/384
+.. _#387: https://github.com/mozillazg/python-pinyin/pull/387
 .. _@hanabi1224: https://github.com/hanabi1224
 .. _@yangwe1: https://github.com/yangwe1
 .. _@Freed-Wu: https://github.com/Freed-Wu
