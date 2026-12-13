@@ -17,7 +17,6 @@ from pypinyin.style._utils import (
 
 BRAILLE_MAINLAND_REPLACE = (
     (re.compile(r'iu'), 'iou'),
-    (re.compile(r'ui'), 'uei'),
     (re.compile(r'un'), 'uen'),
     (re.compile(r'^yi?'), 'i'),
     (re.compile(r'^wu?'), 'u'),
@@ -49,6 +48,9 @@ BRAILLE_MAINLAND_REPLACE = (
     (re.compile(r'ong'), '⠲'),
     (re.compile(r'er'), '⠗'),
     (re.compile(r'ai'), '⠪'),
+    # 零声母的 wei 被 w -> u 规则改写成 uei，与 ui 一样写作 ⠺，
+    # 需要排在下面的 ei -> ⠮ 之前
+    (re.compile(r'uei'), '⠺'),
     (re.compile(r'ei'), '⠮'),
     (re.compile(r'ao'), '⠖'),
     (re.compile(r'ou'), '⠷'),
@@ -59,6 +61,7 @@ BRAILLE_MAINLAND_REPLACE = (
     (re.compile(r'ie'), '⠑'),
     (re.compile(r'uo'), '⠕'),
     (re.compile(r've'), '⠾'),
+    # ui（含 zhui/chui/shui 等）写作 ⠺
     (re.compile(r'ui'), '⠺'),
     (re.compile(r'in'), '⠣'),
     (re.compile(r'vn'), '⠸'),
