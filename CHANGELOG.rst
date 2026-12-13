@@ -30,6 +30,9 @@ Unreleased
 * **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
   遇到韵母 ``ê`` （如 ``欸`` ）时输出中漏出非盲文字符的问题，``ê`` 现按方案
   与 ``e``/``o`` 共用 ``⠢`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  把零声母韵母 ``yo`` （如 ``哟`` ）拆成 ``i`` + ``o`` 两方盲文的问题，
+  现按方案写作 ``⠢`` 。
 
 
 `0.55.0`_ (2025-07-20)

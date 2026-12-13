@@ -669,6 +669,9 @@ def test_gwoyeu(han, expect):
     ['为', Style.BRAILLE_MAINLAND, [['⠺']]],
     ['为', Style.BRAILLE_MAINLAND_TONE, [['⠺⠆']]],
     ['威', Style.BRAILLE_MAINLAND_TONE, [['⠺⠁']]],
+    # 零声母的 yo（哟）写作韵母 o 的 ⠢
+    ['哟', Style.BRAILLE_MAINLAND, [['⠢']]],
+    ['哟', Style.BRAILLE_MAINLAND_TONE, [['⠢⠁']]],
 ])
 def test_braille(han, style, expect):
     got = pinyin(han, style=style)
