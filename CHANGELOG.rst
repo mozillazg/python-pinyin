@@ -27,6 +27,9 @@ Unreleased
 * **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
   将韵母 ``ui`` （含零声母的 ``wei`` ）拆成 ``u`` + ``ei`` 两方盲文的问题，
   例如 ``水`` 现在输出 ``⠱⠺`` 、 ``为`` 输出 ``⠺`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  遇到韵母 ``ê`` （如 ``欸`` ）时输出中漏出非盲文字符的问题，``ê`` 现按方案
+  与 ``e``/``o`` 共用 ``⠢`` 。
 
 
 `0.55.0`_ (2025-07-20)

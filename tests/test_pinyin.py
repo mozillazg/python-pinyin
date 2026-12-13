@@ -675,6 +675,15 @@ def test_braille(han, style, expect):
     assert got == expect
 
 
+def test_braille_ê():
+    # ê（ㄝ）在方案里与 e/o 共用 ⠢，不能漏出拉丁字母
+    got = pinyin('欸', style=Style.BRAILLE_MAINLAND_TONE,
+                 heteronym=True)[0]
+    assert '⠢⠁' in got
+    for cells in got:
+        assert all('\u2800' <= char <= '\u28ff' for char in cells), cells
+
+
 if __name__ == '__main__':
     import pytest
     pytest.cmdline.main()

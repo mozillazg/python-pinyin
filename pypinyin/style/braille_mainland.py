@@ -69,6 +69,8 @@ BRAILLE_MAINLAND_TABLE = dict(zip(
     'bpmfdtnlgkhjqxZCSrzcsiuvaoe1234',
     '⠃⠏⠍⠋⠙⠞⠝⠇⠛⠅⠓⠛⠅⠓⠌⠟⠱⠚⠵⠉⠎⠊⠥⠬⠔⠢⠢⠁⠂⠄⠆'
 ))
+# ê（ㄝ）与 e/o 共用一方（见《国家通用盲文方案》韵母表）
+BRAILLE_MAINLAND_TABLE['ê'] = '⠢'
 
 
 class BrailleMainlandConverter(object):
