@@ -27,32 +27,45 @@ GWOYEU_REPLACE = (
     (re.compile(r'0$'), 'q'),
     (re.compile(r'^i(.*[34])$'), 'yi\\1'),
     (re.compile(r'^u(.*[34])$'), 'wu\\1'),
-    (re.compile(r'^yi([aeu].*4)$'), 'y\\1'),
-    (re.compile(r'^wu([ae].*4)$'), 'w\\1'),
+    (re.compile(r'^yi([aeou].*4)$'), 'y\\1'),
+    (re.compile(r'^wu([aeo].*4)$'), 'w\\1'),
 )
 
-TONE_REPLACE = (
-    (re.compile(r'^([lmnr])(.+)1$'), '\\1h\\2'),
-    (re.compile(r'1$'), ''),
-    (re.compile(r'^([lmnr])(.+)2$'), '\\1\\2'),
-    (re.compile(r'^([^ae]*)i(ng?)*2$'), '\\1yi\\2'),
-    (re.compile(r'^([^ao]*)u2$'), '\\1wu'),
-    (re.compile(r'^([^ae]*)i(.+)2$'), '\\1y\\2'),
-    (re.compile(r'^([^ao]*)u(.+)2$'), '\\1w\\2'),
-    (re.compile(r'([aeiouy]+)(.*)2$'), '\\1r\\2'),
-    (re.compile(r'^([^aeiou]*)([iu])(ng?)?3$'), '\\1\\2\\2\\3'),
-    (re.compile(r'^([^eu]*)i(.*)3$'), '\\1e\\2'),
-    (re.compile(r'^(.*)u(.*)3$'), '\\1o\\2'),
-    (re.compile(r'([aeiouy])(.*)3$'), '\\1\\1\\2'),
-    (re.compile(r'^([^ae]*)i4$'), '\\1ih'),
-    (re.compile(r'^([^ao]*)u4$'), '\\1uh'),
-    (re.compile(r'i4$'), 'y'),
-    (re.compile(r'u4$'), 'w'),
-    (re.compile(r'l4$'), 'll'),
-    (re.compile(r'ng4$'), 'nq'),
-    (re.compile(r'n4$'), 'nn'),
-    (re.compile(r'4$'), 'h'),
-)
+TONE_REPLACE = {
+    '1': (
+        (re.compile(r'^([lmnr])(.+)1$'), '\\1h\\2'),
+        (re.compile(r'1$'), ''),
+    ),
+    '2': (
+        (re.compile(r'^([lmnr])(.+)2$'), '\\1\\2'),
+        (re.compile(r'^([^ae]*)i2$'), '\\1yi'),
+        (re.compile(r'^([^aoi]*)u2$'), '\\1wu'),
+        (re.compile(r'^([^ae]*)i(.+)2$'), '\\1y\\2'),
+        (re.compile(r'^([^ao]*)u(.+)2$'), '\\1w\\2'),
+        (re.compile(r'([aeiouy]+)(.*)2$'), '\\1r\\2'),
+    ),
+    '3': (
+        (re.compile(r'^([^aeiou]*)([iu])(ng?)?3$'), '\\1\\2\\2\\3'),
+        (re.compile(r'^([^iy]*)ie3$'), '\\1iee'),
+        (re.compile(r'^yie3$'), 'yee'),
+        (re.compile(r'^([^w]*)uo3$'), '\\1uoo'),
+        (re.compile(r'^wuo3$'), 'woo'),
+        (re.compile(r'^([^aeiou]*)i([aou].*)3$'), '\\1e\\2'),
+        (re.compile(r'(?<!u)ai3$'), 'ae'),
+        (re.compile(r'^([^o]*)u([^o]*)3$'), '\\1o\\2'),
+        (re.compile(r'([aeiouy])(.*)3$'), '\\1\\1\\2'),
+    ),
+    '4': (
+        (re.compile(r'^([^ae]*)i4$'), '\\1ih'),
+        (re.compile(r'^([^ao]*)u4$'), '\\1uh'),
+        (re.compile(r'i4$'), 'y'),
+        (re.compile(r'u4$'), 'w'),
+        (re.compile(r'l4$'), 'll'),
+        (re.compile(r'ng4$'), 'nq'),
+        (re.compile(r'n4$'), 'nn'),
+        (re.compile(r'4$'), 'h'),
+    ),
+}
 
 
 class GwoyeuConverter(object):
@@ -66,7 +79,7 @@ class GwoyeuConverter(object):
         pinyin = self._pre_convert(pinyin)
         for find_re, replace in GWOYEU_REPLACE:
             pinyin = find_re.sub(replace, pinyin)
-        for find_re, replace in TONE_REPLACE:
+        for find_re, replace in TONE_REPLACE.get(pinyin[-1], []):
             if find_re.search(pinyin):
                 return find_re.sub(replace, pinyin)
         return pinyin
