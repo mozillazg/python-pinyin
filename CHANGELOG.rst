@@ -33,6 +33,9 @@ Unreleased
 * **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
   把零声母韵母 ``yo`` （如 ``哟`` ）拆成 ``i`` + ``o`` 两方盲文的问题，
   现按方案写作 ``⠢`` 。
+* **[New]** 新增 ``Style.BRAILLE_MAINLAND_TONE_OMIT`` ，按《国家通用盲文方案》
+  的声调省写规则标调，例如 ``世界`` 输出 ``⠱ ⠛⠑`` 。原有的
+  ``Style.BRAILLE_MAINLAND_TONE`` 保持逐音节全标调的行为不变。
 
 
 `0.55.0`_ (2025-07-20)

@@ -687,6 +687,30 @@ def test_braille_ê():
         assert all('\u2800' <= char <= '\u28ff' for char in cells), cells
 
 
+@pytest.mark.parametrize('han,expect', [
+    # 例文摘自《国家通用盲文方案》
+    ('世界人权宣言', [['⠱'], ['⠛⠑'], ['⠚⠴'], ['⠅⠯'], ['⠓⠯⠁'], ['⠩⠂']]),
+    ('第一条', [['⠙⠊'], ['⠊'], ['⠞⠜']]),
+    # f 开头省阴平、b 开头省去声
+    ('方便', [['⠋⠦'], ['⠃⠩']]),
+    # 零声母省阴平
+    ('一', [['⠊']]),
+    # 例外：头（阳平）、二/又/卧/夜/字（去声）不省写
+    ('头', [['⠞⠷⠂']]),
+    ('二', [['⠗⠆']]),
+    ('又', [['⠳⠆']]),
+    ('卧', [['⠕⠆']]),
+    ('夜', [['⠑⠆']]),
+    ('字', [['⠵⠆']]),
+    # 上声与轻声不省写
+    ('草', [['⠉⠖⠄']]),
+    ('了', [['⠇⠢']]),
+])
+def test_braille_tone_omit(han, expect):
+    got = pinyin(han, style=Style.BRAILLE_MAINLAND_TONE_OMIT)
+    assert got == expect
+
+
 if __name__ == '__main__':
     import pytest
     pytest.cmdline.main()
