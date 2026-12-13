@@ -16,6 +16,10 @@ from pypinyin.style._utils import (
     replace_symbol_to_number, replace_symbol_to_no_symbol)
 
 BRAILLE_MAINLAND_REPLACE = (
+    # 韵母 ün（jun/qun/xun/yun 拼写上的 un）写作 ⠸，需要先于下面（更早出现）的
+    # un -> uen 规则处理，否则会被拆成 ü + en 两方
+    (re.compile(r'^([jqx])un'), '\\1⠸'),
+    (re.compile(r'^yun'), '⠸'),
     (re.compile(r'iu'), 'iou'),
     (re.compile(r'ui'), 'uei'),
     (re.compile(r'un'), 'uen'),
@@ -25,7 +29,7 @@ BRAILLE_MAINLAND_REPLACE = (
     (re.compile(r'w'), 'u'),
     (re.compile(r'iu'), 'v'),
     (re.compile(r'^([jqx])u'), '\\1v'),
-    (re.compile(r'([iuv])n'), '\\1en'),
+    (re.compile(r'([uv])n'), '\\1en'),
     (re.compile(r'^zhi?'), 'Z'),
     (re.compile(r'^chi?'), 'C'),
     (re.compile(r'^shi?'), 'S'),
