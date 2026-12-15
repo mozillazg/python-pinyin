@@ -105,6 +105,10 @@ def _run():
         pipe_data = ''
     args = sys.argv[1:]
     if pipe_data:
+        # Piped text is a positional input, even when it starts with a dash.
+        end_options = b'--' if PY2 else '--'
+        if end_options not in args:
+            args.append(end_options)
         args.append(pipe_data)
 
     # 获取命令行选项和参数
