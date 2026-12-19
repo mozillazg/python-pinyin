@@ -2,8 +2,6 @@
 
 from __future__ import unicode_literals
 
-from copy import deepcopy
-
 from pypinyin.compat import text_type, callable_check
 from pypinyin.constants import (
     PHRASES_DICT, PINYIN_DICT,
@@ -253,7 +251,7 @@ class DefaultConverter(Converter):
         """
         pinyin_list = []
         if phrase in PHRASES_DICT:
-            pinyin_list = deepcopy(PHRASES_DICT[phrase])
+            pinyin_list = [list(pys) for pys in PHRASES_DICT[phrase]]
         else:
             for han in phrase:
                 py = self._single_pinyin(han, style, heteronym, errors, strict)
