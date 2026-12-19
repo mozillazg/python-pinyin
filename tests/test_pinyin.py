@@ -673,9 +673,53 @@ def test_gwoyeu(han, expect):
     # 零声母的 ong（wong）与 weng/-ong 一样写作 ⠲
     ['𥦷', Style.BRAILLE_MAINLAND, [['⠲']]],
     ['𥦷', Style.BRAILLE_MAINLAND_TONE, [['⠲⠆']]],
+    # 韵母 ui（含 zhui/chui/shui）与零声母的 wei 写作 ⠺
+    ['水', Style.BRAILLE_MAINLAND, [['⠱⠺']]],
+    ['水', Style.BRAILLE_MAINLAND_TONE, [['⠱⠺⠄']]],
+    ['对', Style.BRAILLE_MAINLAND, [['⠙⠺']]],
+    ['追', Style.BRAILLE_MAINLAND, [['⠌⠺']]],
+    ['为', Style.BRAILLE_MAINLAND, [['⠺']]],
+    ['为', Style.BRAILLE_MAINLAND_TONE, [['⠺⠆']]],
+    ['威', Style.BRAILLE_MAINLAND_TONE, [['⠺⠁']]],
+    # 零声母的 yo（哟）写作韵母 o 的 ⠢
+    ['哟', Style.BRAILLE_MAINLAND, [['⠢']]],
+    ['哟', Style.BRAILLE_MAINLAND_TONE, [['⠢⠁']]],
 ])
 def test_braille(han, style, expect):
     got = pinyin(han, style=style)
+    assert got == expect
+
+
+def test_braille_ê():
+    # ê（ㄝ）在方案里与 e/o 共用 ⠢，不能漏出拉丁字母
+    got = pinyin('欸', style=Style.BRAILLE_MAINLAND_TONE,
+                 heteronym=True)[0]
+    assert '⠢⠁' in got
+    for cells in got:
+        assert all('\u2800' <= char <= '\u28ff' for char in cells), cells
+
+
+@pytest.mark.parametrize('han,expect', [
+    # 例文摘自《国家通用盲文方案》
+    ('世界人权宣言', [['⠱'], ['⠛⠑'], ['⠚⠴'], ['⠅⠯'], ['⠓⠯⠁'], ['⠩⠂']]),
+    ('第一条', [['⠙⠊'], ['⠊'], ['⠞⠜']]),
+    # f 开头省阴平、b 开头省去声
+    ('方便', [['⠋⠦'], ['⠃⠩']]),
+    # 零声母省阴平
+    ('一', [['⠊']]),
+    # 例外：头（阳平）、二/又/卧/夜/字（去声）不省写
+    ('头', [['⠞⠷⠂']]),
+    ('二', [['⠗⠆']]),
+    ('又', [['⠳⠆']]),
+    ('卧', [['⠕⠆']]),
+    ('夜', [['⠑⠆']]),
+    ('字', [['⠵⠆']]),
+    # 上声与轻声不省写
+    ('草', [['⠉⠖⠄']]),
+    ('了', [['⠇⠢']]),
+])
+def test_braille_tone_omit(han, expect):
+    got = pinyin(han, style=Style.BRAILLE_MAINLAND_TONE_OMIT)
     assert got == expect
 
 

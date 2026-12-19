@@ -109,6 +109,8 @@ class Style(IntEnum):
     BRAILLE_MAINLAND = 16
     #: 中国内地盲文风格，带声调。如：中国 -> ``⠌⠲⠁ ⠛⠕⠂``
     BRAILLE_MAINLAND_TONE = 17
+    #: 中国内地盲文风格，按《国家通用盲文方案》的声调省写规则标调。如：世界 -> ``⠱ ⠛⠑``
+    BRAILLE_MAINLAND_TONE_OMIT = 18
 
 
 NORMAL = STYLE_NORMAL = Style.NORMAL

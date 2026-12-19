@@ -3,6 +3,7 @@
 
 Style.BRAILLE_MAINLAND
 Style.BRAILLE_MAINLAND_TONE
+Style.BRAILLE_MAINLAND_TONE_OMIT
 """
 from typing import Any, Dict, Tuple, Text
 
@@ -14,5 +15,8 @@ class BrailleMainlandConverter(object):
     def to_braille_mainland_tone(self, pinyin: Text, **kwargs: Any) -> Text: ...
 
     def to_braille_mainland(self, pinyin: Text, **kwargs: Any) -> Text: ...
+
+    def to_braille_mainland_tone_omit(self, pinyin: Text,
+                                      **kwargs: Any) -> Text: ...
 
 converter = ...  # type: BrailleMainlandConverter

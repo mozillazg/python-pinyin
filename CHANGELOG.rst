@@ -30,6 +30,18 @@ Unreleased
   （原先手工覆盖的 ``xì`` 为笔误，不存在该读音，首读音也随之变为 ``xī``）。
 * **[Fixed]** 扩展汉字判断所使用的 Unicode 范围，覆盖 CJK 扩展 E/F/I 中新增字符，
   避免新加入字典的汉字无法转换成拼音。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将韵母 ``ui`` （含零声母的 ``wei`` ）拆成 ``u`` + ``ei`` 两方盲文的问题，
+  例如 ``水`` 现在输出 ``⠱⠺`` 、 ``为`` 输出 ``⠺`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  遇到韵母 ``ê`` （如 ``欸`` ）时输出中漏出非盲文字符的问题，``ê`` 现按方案
+  与 ``e``/``o`` 共用 ``⠢`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  把零声母韵母 ``yo`` （如 ``哟`` ）拆成 ``i`` + ``o`` 两方盲文的问题，
+  现按方案写作 ``⠢`` 。
+* **[New]** 新增 ``Style.BRAILLE_MAINLAND_TONE_OMIT`` ，按《国家通用盲文方案》
+  的声调省写规则标调，例如 ``世界`` 输出 ``⠱ ⠛⠑`` 。原有的
+  ``Style.BRAILLE_MAINLAND_TONE`` 保持逐音节全标调的行为不变。
 
 
 `0.55.0`_ (2025-07-20)
