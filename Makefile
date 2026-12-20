@@ -76,18 +76,20 @@ lint:
 
 clean: clean-build clean-pyc clean-test
 
+FIND_PRUNE := \( -path ./.git -o -path ./.venv -o -path ./.tox \) -prune -o
+
 clean-build:
 	rm -fr build/
 	rm -fr dist/
 	rm -fr .eggs/
-	find . -name '*.egg-info' -exec rm -fr {} +
-	find . -name '*.egg' -exec rm -f {} +
+	find . $(FIND_PRUNE) -name '*.egg-info' -exec rm -fr {} +
+	find . $(FIND_PRUNE) -name '*.egg' -exec rm -fr {} +
 
 clean-pyc:
-	find . -name '*.pyc' -exec rm -f {} +
-	find . -name '*.pyo' -exec rm -f {} +
-	find . -name '*~' -exec rm -f {} +
-	find . -name '__pycache__' -exec rm -fr {} +
+	find . $(FIND_PRUNE) -name '*.pyc' -exec rm -f {} +
+	find . $(FIND_PRUNE) -name '*.pyo' -exec rm -f {} +
+	find . $(FIND_PRUNE) -name '*~' -exec rm -f {} +
+	find . $(FIND_PRUNE) -name '__pycache__' -exec rm -fr {} +
 
 clean-test:
 	rm -fr .tox/
