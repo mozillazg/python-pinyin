@@ -227,6 +227,10 @@ pypinyin
 
     $ pypinyin 音乐
     yīn yuè
+    $ pypinyin -p / 音乐
+    yīn/yuè
+    $ pypinyin -p "" "音乐 重庆。"
+    yīnyuè chóngqìng。
     $ pypinyin -h
 
 
@@ -253,7 +257,7 @@ pypinyin
       -s {NORMAL,zhao,TONE,zh4ao,TONE2,zha4o,TONE3,zhao4,INITIALS,zh,FIRST_LETTER,z,FINALS,ao,FINALS_TONE,4ao,FINALS_TONE2,a4o,FINALS_TONE3,ao4,BOPOMOFO,BOPOMOFO_FIRST,CYRILLIC,CYRILLIC_FIRST}, --style {NORMAL,zhao,TONE,zh4ao,TONE2,zha4o,TONE3,zhao4,INITIALS,zh,FIRST_LETTER,z,FINALS,ao,FINALS_TONE,4ao,FINALS_TONE2,a4o,FINALS_TONE3,ao4,BOPOMOFO,BOPOMOFO_FIRST,CYRILLIC,CYRILLIC_FIRST}
                             pinyin style (default: "zh4ao")
       -p SEPARATOR, --separator SEPARATOR
-                            slug separator (default: "-")
+                            separator (default: space for pinyin, "-" for slug)
       -e {default,ignore,replace}, --errors {default,ignore,replace}
                             how to handle none-pinyin string (default: "default")
       -m, --heteronym       enable heteronym

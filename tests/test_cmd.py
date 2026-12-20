@@ -24,7 +24,7 @@ def test_runner_default():
     options = runner.get_parser().parse_args(['你好'])
     assert options.func == 'pinyin'
     assert options.style == 'zh4ao'
-    assert options.separator == '-'
+    assert options.separator is None
     assert not options.heteronym
     assert options.hans == ['你好']
     assert options.errors == 'default'
@@ -74,6 +74,21 @@ def test_runner_restores_redirected_streams(redirected, monkeypatch,
     assert stdout.getvalue() == expected
     assert stderr.getvalue() == ''
     assert logging.root.manager.disable == previous_disable
+
+
+@mark.parametrize('args,expected', [
+    (['-p', '', '音乐  重庆。'], 'yīnyuè  chóngqìng。\n'),
+    (['--separator', '/', '你好'], 'nǐ/hǎo\n'),
+    (['-m', '-p', '/', '重山'], 'zhòng,chóng,tóng/shān\n'),
+    (['-f', 'slug', '-p', '', '你好'], 'nǐhǎo\n'),
+])
+def test_runner_separator(redirected, monkeypatch, args, expected):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', ['pypinyin'] + args)
+
+    runner.main()
+
+    assert stdout.getvalue() == expected
 
 
 @mark.parametrize('error_type', [ValueError, KeyboardInterrupt])
