@@ -26,17 +26,20 @@ testonly: doctest
 doctest:
 	for f in $(shell find pypinyin -name '*.py' |grep -v __ ); do python -m doctest $$f; done
 
+TWINE ?= uv tool run twine
+BUMPVERSION ?= uv tool run --from bump2version bumpversion
+
 .PHONY: publish
 publish: clean
 	@echo "publish to pypi"
 	uv build
-	twine upload dist/*
+	$(TWINE) upload dist/*
 
 .PHONY: publish_test
 publish_test: clean
 	@echo "publish to test pypi"
 	uv build
-	twine upload --repository test dist/*
+	$(TWINE) upload --repository test dist/*
 
 .PHONY: docs_html
 docs_html:
@@ -103,10 +106,10 @@ merge_dev:
 	git merge --no-ff origin/develop
 
 bump_patch:
-	bumpversion --verbose patch
+	$(BUMPVERSION) --verbose patch
 
 bump_minor:
-	bumpversion --verbose minor
+	$(BUMPVERSION) --verbose minor
 
 start_next:
 	git push && git push --tags && git checkout develop && git rebase master && git push
