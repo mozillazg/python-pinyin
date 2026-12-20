@@ -6,6 +6,7 @@ from __future__ import unicode_literals
 import io
 import logging
 import sys
+import warnings
 from pypinyin.compat import SUPPORT_UCS4
 from pypinyin import runner
 from pypinyin.tools import toneconvert
@@ -55,6 +56,27 @@ def redirected(monkeypatch):
         yield stdout, stderr
     finally:
         logging.disable(previous_disable)
+
+
+@mark.parametrize('argv, text, expected', [
+    ([], '--help', '--help'),
+    (['-s', 'NORMAL'], '-hello', '-hello'),
+    (['--', 'first'], '--help', 'first\n--help'),
+    (['-s', 'NORMAL', '中文'], '--help', 'zhong wen\n--help'),
+])
+def test_pipe_treats_dashes_as_text(redirected, monkeypatch, argv,
+                                   text, expected):
+    stdout, stderr = redirected
+    args = ['pypinyin'] + argv
+    if runner.PY2:
+        args = [arg.encode('utf-8') for arg in args]
+    monkeypatch.setattr(sys, 'argv', args)
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(text))
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', UnicodeWarning)
+        runner.main()
+    assert stdout.getvalue() == expected + '\n'
+    assert stderr.getvalue() == ''
 
 
 @mark.parametrize('func_name,expected', [
