@@ -14,6 +14,7 @@ from pypinyin import (
 from pypinyin.compat import SUPPORT_UCS4
 from pypinyin.core import seg
 from pypinyin.exceptions import PinyinNotFoundException
+from pypinyin.style.wadegiles import to_wade_glides
 
 
 def test_pinyin_initials():
@@ -598,6 +599,31 @@ def test_wadegiles(han, expect):
     assert got == expect
 
 
+@pytest.mark.parametrize('initial', ['', 'h', 'l', 'm', 'n', 's', 'sh', 'w'])
+@pytest.mark.parametrize('final', ['ai', 'āi', 'ái', 'ǎi', 'ài'])
+def test_wadegiles_ai_final(initial, final):
+    assert to_wade_glides(initial + final) == initial + 'ai'
+
+
+@pytest.mark.parametrize('han,expect', [
+    ['上海', ['shang', 'hai']],
+    ['莱芜', ['lai', 'wu']],
+    ['爱海来买奶赛晒外', ['ai', 'hai', 'lai', 'mai', 'nai', 'sai', 'shai', 'wai']],
+    ['黑梅雷', ['hei', 'mei', 'lei']],
+    ['快怪怀帅', ["k'uai", 'kuai', 'huai', 'shuai']],
+    ['火车', ['huo', "ch'e"]],
+    ['说', ['shuo']],
+    ['国家', ['kuo', 'chia']],
+    ['罗', ['lo']],
+    ['白排带台改开宅柴在才', [
+        'pai', "p'ai", 'tai', "t'ai", 'kai', "k'ai", 'chai', "ch'ai",
+        'tsai', "ts'ai",
+    ]],
+])
+def test_wadegiles_standard_examples(han, expect):
+    assert lazy_pinyin(han, style=Style.WADEGILES) == expect
+
+
 @pytest.mark.parametrize('han,v_to_u,expect', [
     ['句', False, ['chv']],
     ['句', True, ['chü']],
@@ -616,6 +642,18 @@ def test_gwoyeu(han, expect):
 
 
 @pytest.mark.parametrize('han,style,expect', [
+    ['拼音', Style.BRAILLE_MAINLAND, [['⠏⠣'], ['⠣']]],
+    ['拼音', Style.BRAILLE_MAINLAND_TONE, [['⠏⠣⠁'], ['⠣⠁']]],
+    ['影评', Style.BRAILLE_MAINLAND, [['⠡'], ['⠏⠡']]],
+    ['影评', Style.BRAILLE_MAINLAND_TONE, [['⠡⠄'], ['⠏⠡⠂']]],
+    # 韵母 ün 写作 ⠸（jun/qun/xun/yun 拼写上的 un）
+    ['军', Style.BRAILLE_MAINLAND, [['⠛⠸']]],
+    ['军', Style.BRAILLE_MAINLAND_TONE, [['⠛⠸⠁']]],
+    ['群', Style.BRAILLE_MAINLAND, [['⠅⠸']]],
+    ['训', Style.BRAILLE_MAINLAND, [['⠓⠸']]],
+    ['云', Style.BRAILLE_MAINLAND, [['⠸']]],
+    ['云', Style.BRAILLE_MAINLAND_TONE, [['⠸⠂']]],
+    ['军训', Style.BRAILLE_MAINLAND_TONE, [['⠛⠸⠁'], ['⠓⠸⠆']]],
     ['中国', Style.BRAILLE_MAINLAND,
      [['⠌⠲'], ['⠛⠕']]],
     ['中国', Style.BRAILLE_MAINLAND_TONE,
@@ -624,9 +662,64 @@ def test_gwoyeu(han, expect):
      [['⠱'], ['⠛⠩'], ['⠃⠥'], ['⠵⠖'], ['⠇⠢']]],
     ['时间不早了', Style.BRAILLE_MAINLAND_TONE,
      [['⠱⠂'], ['⠛⠩⠁'], ['⠃⠥⠆'], ['⠵⠖⠄'], ['⠇⠢']]],
+    # -iong/yong finals must map to the ⠹ (dots-1456) cell,
+    # not be rewritten to -eng via the ong -> ung normalization.
+    ['穷', Style.BRAILLE_MAINLAND, [['⠅⠹']]],
+    ['穷', Style.BRAILLE_MAINLAND_TONE, [['⠅⠹⠂']]],
+    ['用', Style.BRAILLE_MAINLAND, [['⠹']]],
+    ['用', Style.BRAILLE_MAINLAND_TONE, [['⠹⠆']]],
+    ['熊', Style.BRAILLE_MAINLAND, [['⠓⠹']]],
+    ['熊', Style.BRAILLE_MAINLAND_TONE, [['⠓⠹⠂']]],
+    # 零声母的 ong（wong）与 weng/-ong 一样写作 ⠲
+    ['𥦷', Style.BRAILLE_MAINLAND, [['⠲']]],
+    ['𥦷', Style.BRAILLE_MAINLAND_TONE, [['⠲⠆']]],
+    # 韵母 ui（含 zhui/chui/shui）与零声母的 wei 写作 ⠺
+    ['水', Style.BRAILLE_MAINLAND, [['⠱⠺']]],
+    ['水', Style.BRAILLE_MAINLAND_TONE, [['⠱⠺⠄']]],
+    ['对', Style.BRAILLE_MAINLAND, [['⠙⠺']]],
+    ['追', Style.BRAILLE_MAINLAND, [['⠌⠺']]],
+    ['为', Style.BRAILLE_MAINLAND, [['⠺']]],
+    ['为', Style.BRAILLE_MAINLAND_TONE, [['⠺⠆']]],
+    ['威', Style.BRAILLE_MAINLAND_TONE, [['⠺⠁']]],
+    # 零声母的 yo（哟）写作韵母 o 的 ⠢
+    ['哟', Style.BRAILLE_MAINLAND, [['⠢']]],
+    ['哟', Style.BRAILLE_MAINLAND_TONE, [['⠢⠁']]],
 ])
 def test_braille(han, style, expect):
     got = pinyin(han, style=style)
+    assert got == expect
+
+
+def test_braille_ê():
+    # ê（ㄝ）在方案里与 e/o 共用 ⠢，不能漏出拉丁字母
+    got = pinyin('欸', style=Style.BRAILLE_MAINLAND_TONE,
+                 heteronym=True)[0]
+    assert '⠢⠁' in got
+    for cells in got:
+        assert all('\u2800' <= char <= '\u28ff' for char in cells), cells
+
+
+@pytest.mark.parametrize('han,expect', [
+    # 例文摘自《国家通用盲文方案》
+    ('世界人权宣言', [['⠱'], ['⠛⠑'], ['⠚⠴'], ['⠅⠯'], ['⠓⠯⠁'], ['⠩⠂']]),
+    ('第一条', [['⠙⠊'], ['⠊'], ['⠞⠜']]),
+    # f 开头省阴平、b 开头省去声
+    ('方便', [['⠋⠦'], ['⠃⠩']]),
+    # 零声母省阴平
+    ('一', [['⠊']]),
+    # 例外：头（阳平）、二/又/卧/夜/字（去声）不省写
+    ('头', [['⠞⠷⠂']]),
+    ('二', [['⠗⠆']]),
+    ('又', [['⠳⠆']]),
+    ('卧', [['⠕⠆']]),
+    ('夜', [['⠑⠆']]),
+    ('字', [['⠵⠆']]),
+    # 上声与轻声不省写
+    ('草', [['⠉⠖⠄']]),
+    ('了', [['⠇⠢']]),
+])
+def test_braille_tone_omit(han, expect):
+    got = pinyin(han, style=Style.BRAILLE_MAINLAND_TONE_OMIT)
     assert got == expect
 
 

@@ -2,6 +2,55 @@ Changelog
 ---------
 
 
+`0.56.0`_ (2026-12-20)
++++++++++++++++++++++++++
+
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将韵母 ``in`` 和 ``ing`` 拆成两方盲文的问题，例如 ``拼音`` 现在输出
+  ``⠏⠣ ⠣`` ， ``影评`` 输出 ``⠡ ⠏⠡`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将韵母 ``ün`` （ ``jun``/``qun``/``xun``/``yun`` 拼写上的 ``un`` ）拆成两方盲文的
+  问题，例如 ``军`` 现在输出 ``⠛⠸`` 、 ``云`` 输出 ``⠸`` 。
+* **[Fixed]** 修复 ``Style.WADEGILES`` 将 ``ai`` 韵母错误转换成 ``ei`` 的问题，
+  影响 ``h/l/m/n/sh/s/w`` 及零声母的 ``ai`` 韵母，例如 ``上海`` 现在正确输出
+  ``shang hai`` 。 详见 `#365`_ 。
+* **[Fixed]** 修复 ``Style.WADEGILES`` 转换表中恒等映射（源和目标相同）被跳过的问题，
+  例如 ``火车`` 现在正确输出 ``huo ch'e`` 、 ``说`` 输出 ``shuo`` （之前输出
+  ``ho`` 、 ``sho`` ）。
+* **[Fixed]** 修复非严格模式下 ``to_finals`` 将自成音节的 ``ng`` （如 ``嗯``/``唔``）
+  拆成 ``n`` + ``g`` 并丢失 ``n`` 的问题。 via `#371`_
+* **[Fixed]** 修复无数字的 ``tone3_to_tone2`` 输入忽略 ``v_to_u`` 参数的问题。
+  via `#376`_
+* **[Fixed]** 修复严格分词时，匹配到不完整的词前缀后未继续重扫后续后缀词，
+  导致拼音有误的问题。 via `#377`_
+* **[Fixed]** 修复命令行工具在转换过程中替换 ``sys.stdout``/``sys.stderr`` 后
+  不恢复调用者数据流的问题：成功时改为恢复调用者安装的流（之前恢复的是
+  ``sys.__stdout__``），转换抛出异常时也会恢复，避免 traceback 等后续输出被吞掉；
+  同时恢复调用者的 logging 级别。 via `#384`_
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将 ``-iong``/``yong`` 韵母错误转换成 ``-eng`` 的问题，例如 ``穷`` 现在正确输出
+  ``⠅⠹`` 、 ``用`` 输出 ``⠹`` 。 via `#387`_
+* **[Improved]** 使用 `phrase-pinyin-data`_ v0.20.1 的词语拼音数据。
+* **[Improved]** 使用 `pinyin-data`_ v0.16.2 的拼音数据。
+* **[Improved]** 支持 Python 3.14、3.15。
+* **[Fixed]** 修正 ``㴔`` 的拼音：由 ``yì,xì,sè`` 改为 ``xī,jí,yì,sè``
+  （原先手工覆盖的 ``xì`` 为笔误，不存在该读音，首读音也随之变为 ``xī``）。
+* **[Fixed]** 扩展汉字判断所使用的 Unicode 范围，覆盖 CJK 扩展 E/F/I 中新增字符，
+  避免新加入字典的汉字无法转换成拼音。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  将韵母 ``ui`` （含零声母的 ``wei`` ）拆成 ``u`` + ``ei`` 两方盲文的问题，
+  例如 ``水`` 现在输出 ``⠱⠺`` 、 ``为`` 输出 ``⠺`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  遇到韵母 ``ê`` （如 ``欸`` ）时输出中漏出非盲文字符的问题，``ê`` 现按方案
+  与 ``e``/``o`` 共用 ``⠢`` 。
+* **[Fixed]** 修复 ``Style.BRAILLE_MAINLAND`` 和 ``Style.BRAILLE_MAINLAND_TONE``
+  把零声母韵母 ``yo`` （如 ``哟`` ）拆成 ``i`` + ``o`` 两方盲文的问题，
+  现按方案写作 ``⠢`` 。
+* **[New]** 新增 ``Style.BRAILLE_MAINLAND_TONE_OMIT`` ，按《国家通用盲文方案》
+  的声调省写规则标调，例如 ``世界`` 输出 ``⠱ ⠛⠑`` 。原有的
+  ``Style.BRAILLE_MAINLAND_TONE`` 保持逐音节全标调的行为不变。
+
+
 `0.55.0`_ (2025-07-20)
 +++++++++++++++++++++++++
 
@@ -1065,6 +1114,10 @@ __ https://github.com/mozillazg/python-pinyin/issues/8
 .. _#322: https://github.com/mozillazg/python-pinyin/issues/322
 .. _#326: https://github.com/mozillazg/python-pinyin/issues/326
 .. _#347: https://github.com/mozillazg/python-pinyin/issues/347
+.. _#365: https://github.com/mozillazg/python-pinyin/issues/365
+.. _#371: https://github.com/mozillazg/python-pinyin/pull/371
+.. _#376: https://github.com/mozillazg/python-pinyin/pull/376
+.. _#377: https://github.com/mozillazg/python-pinyin/pull/377
 .. _#164: https://github.com/mozillazg/python-pinyin/pull/164
 .. _#176: https://github.com/mozillazg/python-pinyin/pull/176
 .. _#279: https://github.com/mozillazg/python-pinyin/pull/279
@@ -1073,6 +1126,8 @@ __ https://github.com/mozillazg/python-pinyin/issues/8
 .. _#329: https://github.com/mozillazg/python-pinyin/pull/329
 .. _#343: https://github.com/mozillazg/python-pinyin/pull/343
 .. _#348: https://github.com/mozillazg/python-pinyin/pull/348
+.. _#384: https://github.com/mozillazg/python-pinyin/pull/384
+.. _#387: https://github.com/mozillazg/python-pinyin/pull/387
 .. _@hanabi1224: https://github.com/hanabi1224
 .. _@yangwe1: https://github.com/yangwe1
 .. _@Freed-Wu: https://github.com/Freed-Wu
@@ -1177,3 +1232,4 @@ __ https://github.com/mozillazg/python-pinyin/issues/8
 .. _0.53.0: https://github.com/mozillazg/python-pinyin/compare/v0.52.0...v0.53.0
 .. _0.54.0: https://github.com/mozillazg/python-pinyin/compare/v0.53.0...v0.54.0
 .. _0.55.0: https://github.com/mozillazg/python-pinyin/compare/v0.54.0...v0.55.0
+.. _0.56.0: https://github.com/mozillazg/python-pinyin/compare/v0.55.0...v0.56.0
