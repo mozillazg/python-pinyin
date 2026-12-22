@@ -15,7 +15,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -111,7 +112,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -124,57 +126,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a1/e9/2ee775d3e66319e08135505a1dd3cdba606b4da4caeb617eb3514d901b14/aspy.yaml-1.3.0.tar.gz", hash = "sha256:e7c742382eff2caed61f87a39d13f99109088e5e93f04d76eb8d4b28aa143f45", size = 2998, upload-time = "2019-05-23T18:32:02.343Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/99/ce/78be097b00817ccf02deaf481eb7a603eecee6fa216e82fa7848cd265449/aspy.yaml-1.3.0-py2.py3-none-any.whl", hash = "sha256:463372c043f70160a9ec950c3f1e4c3a82db5fca01d334b6bc89c7164d744bdc", size = 3453, upload-time = "2019-05-23T18:32:00.695Z" },
-]
-
-[[package]]
-name = "atomicwrites"
-version = "1.4.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/87/c6/53da25344e3e3a9c01095a89f16dbcda021c609ddb42dd6d7c0528236fb2/atomicwrites-1.4.1.tar.gz", hash = "sha256:81b2c9071a49367a7f770170e5eec8cb66567cfbbc8c73d20ce5ca4a8d71cf11", size = 14227, upload-time = "2022-07-08T18:31:40.459Z" }
-
-[[package]]
-name = "attrs"
-version = "21.4.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d7/77/ebb15fc26d0f815839ecd897b919ed6d85c050feeb83e100e020df9153d2/attrs-21.4.0.tar.gz", hash = "sha256:626ba8234211db98e869df76230a137c4c40a12d72445c45d5f5b716f076e2fd", size = 201839, upload-time = "2021-12-29T13:15:09.056Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/be/7abce643bfdf8ca01c48afa2ddf8308c2308b0c3b239a44e57d020afa0ef/attrs-21.4.0-py2.py3-none-any.whl", hash = "sha256:2d27e3784d7a565d36ab851fe94887c5eccd6a463168875832a1be79c82828b4", size = 60567, upload-time = "2021-12-29T13:15:06.703Z" },
-]
-
-[[package]]
-name = "attrs"
-version = "22.1.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/1a/cb/c4ffeb41e7137b23755a45e1bfec9cbb76ecf51874c6f1d113984ecaa32c/attrs-22.1.0.tar.gz", hash = "sha256:29adc2665447e5191d0e7c568fde78b21f9672d344281d0c6e1ab085429b22b6", size = 201288, upload-time = "2022-07-28T13:20:29.371Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/bc/d817287d1aa01878af07c19505fafd1165cd6a119e9d0821ca1d1c20312d/attrs-22.1.0-py2.py3-none-any.whl", hash = "sha256:86efa402f67bf2df34f51a335487cf46b1ec130d02b8d39fd248abfd30da551c", size = 58795, upload-time = "2022-07-28T13:20:27.076Z" },
-]
-
-[[package]]
-name = "attrs"
-version = "22.2.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/21/31/3f468da74c7de4fcf9b25591e682856389b3400b4b62f201e65f15ea3e07/attrs-22.2.0.tar.gz", hash = "sha256:c9227bfc2f01993c03f68db37d1d15c9690188323c067c641f1a35ca58185f99", size = 215900, upload-time = "2022-12-21T09:48:51.773Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/6e/6f83bf616d2becdf333a1640f1d463fef3150e2e926b7010cb0f81c95e88/attrs-22.2.0-py3-none-any.whl", hash = "sha256:29e95c7f6778868dbd49170f98f8818f78f3dc5e0e37c0b1f474e3561b240836", size = 60018, upload-time = "2022-12-21T09:48:49.401Z" },
 ]
 
 [[package]]
@@ -245,15 +196,6 @@ wheels = [
 ]
 
 [[package]]
-name = "backports-functools-lru-cache"
-version = "1.6.6"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/97/ea/a7519e2ea83afe9e7fd845c0279dfe7052be8f3277a259d8a35eae8ce461/backports.functools_lru_cache-1.6.6.tar.gz", hash = "sha256:7b70e701ba4db58c0ed8671a9d3391b0abb9bd1bc24d4e90c3480f4baafcc2dc", size = 10582, upload-time = "2023-07-09T20:41:51.579Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/08/e3/1387bd1c9aa95e354064ee29b8a1dfd3e795b066cc869af8f8d6b70ae4aa/backports.functools_lru_cache-1.6.6-py2.py3-none-any.whl", hash = "sha256:77e27d0ffbb463904bdd5ef8b44363f6cd5ef503e664b3f599a3bf5843ed37cf", size = 5893, upload-time = "2023-07-09T20:41:50.269Z" },
-]
-
-[[package]]
 name = "backports-tarfile"
 version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -286,7 +228,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -356,7 +299,8 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -419,7 +363,6 @@ version = "5.5.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.8.*'",
-    "python_full_version == '3.7.*'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6c/81/3747dad6b14fa2cf53fcf10548cf5aea6913e96fab41a3c198676f8948a5/cachetools-5.5.2.tar.gz", hash = "sha256:1a661caa9175d26759571b2e19580f9d6393969e5dfca11fdb1f947a23e640d4", size = 28380, upload-time = "2025-02-20T21:01:19.524Z" }
 wheels = [
@@ -521,7 +464,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -759,22 +703,14 @@ resolution-markers = [
     "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
     "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version == '2.7.*' and sys_platform == 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
-]
-
-[[package]]
-name = "configparser"
-version = "4.0.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/16/4f/48975536bd488d3a272549eb795ac4a13a5f7fcdc8995def77fbef3532ee/configparser-4.0.2.tar.gz", hash = "sha256:c7d282687a5308319bf3d2e7706e575c635b0a470342641c93bea0ea3b5331df", size = 72498, upload-time = "2019-09-12T07:46:40.583Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/2a/95ed0501cf5d8709490b1d3a3f9b5cf340da6c433f896bbe9ce08dbe6785/configparser-4.0.2-py2.py3-none-any.whl", hash = "sha256:254c1d9c79f60c45dfde850850883d5aaa7f19a23f13561243a050d5a7c3fe4c", size = 22828, upload-time = "2019-09-12T07:46:33.392Z" },
 ]
 
 [[package]]
@@ -827,7 +763,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -937,11 +874,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/58/d5/45d0c648099b9a2da324cd9a92f55cd2e93dca1285cec781d86c5610a125/coverage-6.2-pp36.pp37.pp38-none-any.whl", hash = "sha256:5829192582c0ec8ca4a2532407bc14c2f338d9878a10442f5d03804a95fac9de", size = 172056, upload-time = "2021-11-27T01:39:49.482Z" },
 ]
 
-[package.optional-dependencies]
-toml = [
-    { name = "tomli", version = "1.2.3", source = { registry = "https://pypi.org/simple" } },
-]
-
 [[package]]
 name = "coverage"
 version = "7.2.7"
@@ -1010,11 +942,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b1/d5/a8e276bc005e42114468d4fe03e0a9555786bc51cbfe0d20827a46c1565a/coverage-7.2.7-cp39-cp39-win32.whl", hash = "sha256:7ee7d9d4822c8acc74a5e26c50604dff824710bc8de424904c0982e25c39c6cb", size = 203199, upload-time = "2023-05-29T20:08:44.734Z" },
     { url = "https://files.pythonhosted.org/packages/a9/0c/4a848ae663b47f1195abcb09a951751dd61f80b503303b9b9d768e0fd321/coverage-7.2.7-cp39-cp39-win_amd64.whl", hash = "sha256:eb393e5ebc85245347950143969b241d08b52b88a3dc39479822e073a1a8eb27", size = 204109, upload-time = "2023-05-29T20:08:46.417Z" },
     { url = "https://files.pythonhosted.org/packages/67/fb/b3b1d7887e1ea25a9608b0776e480e4bbc303ca95a31fd585555ec4fff5a/coverage-7.2.7-pp37.pp38.pp39-none-any.whl", hash = "sha256:b7b4c971f05e6ae490fef852c218b0e79d4e52f79ef0c8475566584a8fb3e01d", size = 193207, upload-time = "2023-05-29T20:08:48.153Z" },
-]
-
-[package.optional-dependencies]
-toml = [
-    { name = "tomli", version = "2.0.1", source = { registry = "https://pypi.org/simple" } },
 ]
 
 [[package]]
@@ -1402,6 +1329,10 @@ name = "docutils"
 version = "0.16"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/2f/e0/3d435b34abd2d62e8206171892f174b180cd37b09d57b924ca5c2ef2219d/docutils-0.16.tar.gz", hash = "sha256:c2de3a60e9e7d07be26b7f2b00ca0309c207e06c100f9cc2a94931fc75a478fc", size = 1962041, upload-time = "2020-01-12T13:55:25.917Z" }
@@ -1414,12 +1345,10 @@ name = "docutils"
 version = "0.18.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -1439,7 +1368,6 @@ resolution-markers = [
     "python_full_version > '3.9' and python_full_version < '3.10'",
     "python_full_version == '3.9'",
     "python_full_version == '3.8.*'",
-    "python_full_version == '3.7.*'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6b/5c/330ea8d383eb2ce973df34d1239b3b21e91cd8c865d21ff82902d952f91f/docutils-0.19.tar.gz", hash = "sha256:33995a6753c30b7f577febfc2c50411fec6aac7f7ffeb7c4cfe5991072dcf9e6", size = 2056383, upload-time = "2022-07-05T20:17:31.045Z" }
 wheels = [
@@ -1485,8 +1413,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", version = "4.7.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8' or python_full_version >= '3.11'" },
-    { name = "typing-extensions", version = "4.13.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
+    { name = "typing-extensions", version = "4.13.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.9' or python_full_version >= '3.11'" },
     { name = "typing-extensions", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.9' and python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
@@ -1499,10 +1426,8 @@ name = "filelock"
 version = "3.2.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -1512,32 +1437,6 @@ resolution-markers = [
 sdist = { url = "https://files.pythonhosted.org/packages/40/8b/94990052eb2165c3e8bd803f523d12c675616db48944ce18c22857ee8a4f/filelock-3.2.1.tar.gz", hash = "sha256:9cdd29c411ab196cf4c35a1da684f7b9da723696cb356efa45bf5eb1ff313ee3", size = 202950, upload-time = "2021-10-02T17:27:49.692Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/12/585c4d8bef61cd7f9497a021d935ba9fb3127f5e45593c2fcc313897f582/filelock-3.2.1-py2.py3-none-any.whl", hash = "sha256:7f07b08d731907441ff40d0c5b81f9512cd968842e0b6264c8bd18a8ce877760", size = 9271, upload-time = "2021-10-02T17:27:48.818Z" },
-]
-
-[[package]]
-name = "filelock"
-version = "3.4.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d9/38/9df45cc0be41e596be759d952711d0e540f149019d18f747ec2ade7c8807/filelock-3.4.1.tar.gz", hash = "sha256:0f12f552b42b5bf60dba233710bf71337d35494fc8bdd4fd6d9f6d082ad45e06", size = 206768, upload-time = "2021-12-26T14:18:39.98Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/84/ce/8916d10ef537f3f3b046843255f9799504aa41862bfa87844b9bdc5361cd/filelock-3.4.1-py3-none-any.whl", hash = "sha256:a4bc51381e01502a30e9f06dd4fa19a1712eab852b6fb0f84fd7cce0793d8ca3", size = 9852, upload-time = "2021-12-26T14:18:38.969Z" },
-]
-
-[[package]]
-name = "filelock"
-version = "3.12.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/00/0b/c506e9e44e4c4b6c89fcecda23dc115bf8e7ff7eb127e0cb9c114cbc9a15/filelock-3.12.2.tar.gz", hash = "sha256:002740518d8aa59a26b0c76e10fb8c6e15eae825d34b6fdf670333fd7b938d81", size = 12441, upload-time = "2023-06-12T22:02:09.617Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/00/45/ec3407adf6f6b5bf867a4462b2b0af27597a26bd3cd6e2534cb6ab029938/filelock-3.12.2-py3-none-any.whl", hash = "sha256:cbb791cdea2a72f23da6ac5b5269ab0a0d161e9ef0100e653b69049a7706d1ec", size = 10923, upload-time = "2023-06-12T22:02:08.03Z" },
 ]
 
 [[package]]
@@ -1577,15 +1476,6 @@ resolution-markers = [
 sdist = { url = "https://files.pythonhosted.org/packages/a7/23/ce7a1126827cedeb958fc043d61745754464eb56c5937c35bbf2b8e26f34/filelock-3.20.1.tar.gz", hash = "sha256:b8360948b351b80f420878d8516519a2204b07aefcdcfd24912a5d33127f188c", size = 19476, upload-time = "2025-12-15T23:54:28.027Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e3/7f/a1a97644e39e7316d850784c642093c99df1290a460df4ede27659056834/filelock-3.20.1-py3-none-any.whl", hash = "sha256:15d9e9a67306188a44baa72f569d2bfd803076269365fdea0934385da4dc361a", size = 16666, upload-time = "2025-12-15T23:54:26.874Z" },
-]
-
-[[package]]
-name = "funcsigs"
-version = "1.0.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/94/4a/db842e7a0545de1cdb0439bb80e6e42dfe82aaeaadd4072f2263a4fbed23/funcsigs-1.0.2.tar.gz", hash = "sha256:a7bb0f2cf3a3fd1ab2732cb49eba4252c2af4240442415b4abce3b87022a8f50", size = 27947, upload-time = "2016-04-25T22:22:33.882Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/69/cb/f5be453359271714c01b9bd06126eaf2e368f1fddfff30818754b5ac2328/funcsigs-1.0.2-py2.py3-none-any.whl", hash = "sha256:330cc27ccbf7f1e992e69fef78261dc7c6569012cf397db8d3de0234e6c937ca", size = 17697, upload-time = "2016-04-25T22:22:05.222Z" },
 ]
 
 [[package]]
@@ -1640,7 +1530,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -1725,13 +1616,18 @@ wheels = [
 
 [[package]]
 name = "importlib-metadata"
-version = "2.1.3"
+version = "0.7"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -1739,32 +1635,12 @@ resolution-markers = [
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "configparser", marker = "python_full_version < '3' or python_full_version >= '3.6'" },
-    { name = "contextlib2", marker = "python_full_version < '3' or python_full_version >= '3.6'" },
-    { name = "pathlib2", marker = "python_full_version < '3' or python_full_version >= '3.6'" },
-    { name = "zipp", version = "1.2.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "contextlib2", marker = "python_full_version < '3' or python_full_version >= '3.8'" },
+    { name = "pathlib2", marker = "python_full_version < '3' or python_full_version >= '3.8'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/d8/af92ca59b33366b3b9d230d17772d728d7b064f3de6d6150332d5fa8dae3/importlib_metadata-2.1.3.tar.gz", hash = "sha256:02a9f62b02e9b1cc43871809ef99947e8f5d94771392d666ada2cafc4cd09d4f", size = 30408, upload-time = "2022-01-23T15:25:19.224Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/78/24cf79040fdd5d9c9cfd060317846c6b71c2ba8c5f98ab17a306aa168f81/importlib_metadata-0.7.tar.gz", hash = "sha256:28fba9f65e5415a691dd254cdb602bcc4d6f738e68407ad251651db358b63bcf", size = 16716, upload-time = "2018-11-27T17:36:23.462Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cf/b4/877779cd7b5a15536ecbe0655cfb35a0de0ede6d888151fd7356d278c47d/importlib_metadata-2.1.3-py2.py3-none-any.whl", hash = "sha256:52e65a0856f9ba7ea8f2c4ced253fb6c88d1a8c352cb1e916cff4eb17d5a693d", size = 10211, upload-time = "2022-01-23T15:25:17.896Z" },
-]
-
-[[package]]
-name = "importlib-metadata"
-version = "4.8.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "typing-extensions", version = "4.1.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "zipp", version = "3.6.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/85/ed/e65128cc5cb1580f22ee3009d9187ecdfcc43ffb3b581fe854b24e87d8e7/importlib_metadata-4.8.3.tar.gz", hash = "sha256:766abffff765960fcc18003801f7044eb6755ffae4521c8e8ce8e83b9c9b0668", size = 41979, upload-time = "2021-12-16T14:42:26.577Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/a1/b153a0a4caf7a7e3f15c2cd56c7702e2cf3d89b1b359d1f1c5e59d68f4ce/importlib_metadata-4.8.3-py3-none-any.whl", hash = "sha256:65a9576a5b2d58ca44d133c42a241905cc45e34d2c06fd5ba2bafa221e5d7b5e", size = 17978, upload-time = "2021-12-16T14:42:25.457Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/50/9c436e4ac464f16e271e34e6c79b9c753e7e1a80b0ebd86da9b99de182ea/importlib_metadata-0.7-py2.py3-none-any.whl", hash = "sha256:4a545e6125dc72b4ad98201ea3f40f92e8126e3a19667352b3a134d22b8bc74f", size = 16972, upload-time = "2018-11-27T17:36:22.039Z" },
 ]
 
 [[package]]
@@ -1772,11 +1648,14 @@ name = "importlib-metadata"
 version = "6.7.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version == '3.7.*'",
+    "python_full_version == '3.11.*'",
+    "python_full_version == '3.10.*'",
+    "python_full_version > '3.9' and python_full_version < '3.10'",
+    "python_full_version == '3.9'",
+    "python_full_version == '3.8.*'",
 ]
 dependencies = [
-    { name = "typing-extensions", version = "4.7.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "zipp", version = "3.15.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "zipp" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a3/82/f6e29c8d5c098b6be61460371c2c5591f4a335923639edec43b3830650a4/importlib_metadata-6.7.0.tar.gz", hash = "sha256:1aaf550d4f73e5d6783e7acb77aec43d49da8017410afae93822cc9cca98c4d4", size = 53569, upload-time = "2023-06-18T21:44:35.024Z" }
 wheels = [
@@ -1784,107 +1663,16 @@ wheels = [
 ]
 
 [[package]]
-name = "importlib-metadata"
-version = "8.5.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.8.*'",
-]
-dependencies = [
-    { name = "zipp", version = "3.20.2", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/cd/12/33e59336dca5be0c398a7482335911a33aa0e20776128f038019f1a95f1b/importlib_metadata-8.5.0.tar.gz", hash = "sha256:71522656f0abace1d072b9e5481a48f07c138e00f079c38c8f883823f9c26bd7", size = 55304, upload-time = "2024-09-11T14:56:08.937Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/d9/a1e041c5e7caa9a05c925f4bdbdfb7f006d1f74996af53467bc394c97be7/importlib_metadata-8.5.0-py3-none-any.whl", hash = "sha256:45e54197d28b7a7f1559e60b95e7c567032b602131fbd588f1497f47880aa68b", size = 26514, upload-time = "2024-09-11T14:56:07.019Z" },
-]
-
-[[package]]
-name = "importlib-metadata"
-version = "8.7.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.11.*'",
-    "python_full_version == '3.10.*'",
-    "python_full_version > '3.9' and python_full_version < '3.10'",
-    "python_full_version == '3.9'",
-]
-dependencies = [
-    { name = "zipp", version = "3.23.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f3/49/3b30cad09e7771a4982d9975a8cbf64f00d4a1ececb53297f1d9a7be1b10/importlib_metadata-8.7.1.tar.gz", hash = "sha256:49fef1ae6440c182052f407c8d34a68f72efc36db9ca90dc0113398f2fdde8bb", size = 57107, upload-time = "2025-12-21T10:00:19.278Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/5e/f8e9a1d23b9c20a551a8a02ea3637b4642e22c2626e3a13a9a29cdea99eb/importlib_metadata-8.7.1-py3-none-any.whl", hash = "sha256:5a1f80bf1daa489495071efbb095d75a634cf28a8bc299581244063b53176151", size = 27865, upload-time = "2025-12-21T10:00:18.329Z" },
-]
-
-[[package]]
 name = "importlib-resources"
-version = "3.3.1"
+version = "1.0.2"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
 dependencies = [
-    { name = "contextlib2", marker = "python_full_version < '3' or python_full_version >= '3.6'" },
-    { name = "pathlib2", marker = "python_full_version < '3' or python_full_version >= '3.6'" },
-    { name = "singledispatch", marker = "python_full_version < '3.4' or python_full_version >= '3.6'" },
-    { name = "typing", version = "3.10.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.5.*'" },
-    { name = "zipp", version = "1.2.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "pathlib2", marker = "python_full_version < '3' or python_full_version >= '3.7'" },
+    { name = "typing", version = "3.10.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.5' or python_full_version >= '3.7'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e1/bf/b40e6ecb611fa3be5b0ecae7b37ae1fa0d8df3146477ec0a554e8f62c976/importlib_resources-3.3.1.tar.gz", hash = "sha256:0ed250dbd291947d1a298e89f39afcc477d5a6624770503034b72588601bcc05", size = 29012, upload-time = "2020-12-23T03:02:54.562Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/a4/ce09af12e1a91b5b77cefc893ef5054619553734c5b42f143d93ed581744/importlib_resources-1.0.2.tar.gz", hash = "sha256:d3279fd0f6f847cced9f7acc19bd3e5df54d34f93a2e7bb5f238f81545787078", size = 23602, upload-time = "2018-11-01T18:40:23.486Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8d/94/2f6ceee0c4e63bff0177c07e68d27c937a19f6bc77c4739755b49f5adb04/importlib_resources-3.3.1-py2.py3-none-any.whl", hash = "sha256:42068585cc5e8c2bf0a17449817401102a5125cbfbb26bb0f43cde1568f6f2df", size = 26152, upload-time = "2020-12-23T03:02:53.37Z" },
-]
-
-[[package]]
-name = "importlib-resources"
-version = "5.2.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "zipp", version = "3.6.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e6/eb/9a21e2ae696a0530c73304f9d1d3c063065f82d3562822b55466c6ef62ef/importlib_resources-5.2.3.tar.gz", hash = "sha256:203d70dda34cfbfbb42324a8d4211196e7d3e858de21a5eb68c6d1cdd99e4e98", size = 30055, upload-time = "2021-10-17T19:36:29.732Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/8e/84a6a778a1160cefcef1192a7bd26e4e6689981553aff13c2b2b6f1c352f/importlib_resources-5.2.3-py3-none-any.whl", hash = "sha256:ae35ed1cfe8c0d6c1a53ecd168167f01fa93b893d51a62cdf23aea044c67211b", size = 27859, upload-time = "2021-10-17T19:36:27.463Z" },
-]
-
-[[package]]
-name = "iniconfig"
-version = "1.1.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-    "python_full_version == '3.5.*'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/23/a2/97899f6bd0e873fed3a7e67ae8d3a08b21799430fb4da15cfedf10d6e2c2/iniconfig-1.1.1.tar.gz", hash = "sha256:bc3af051d7d14b2ee5ef9969666def0cd1a000e121eaea580d4a313df4b37f32", size = 8104, upload-time = "2020-10-14T10:20:18.572Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9b/dd/b3c12c6d707058fa947864b67f0c4e0c39ef8610988d7baea9578f3c48f3/iniconfig-1.1.1-py2.py3-none-any.whl", hash = "sha256:011e24c64b7f47f6ebd835bb12a743f2fbe9a26d4cecaa7f53bc4f35ee9da8b3", size = 4990, upload-time = "2020-10-16T17:37:23.05Z" },
-]
-
-[[package]]
-name = "iniconfig"
-version = "2.0.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d7/4b/cbd8e699e64a6f16ca3a8220661b5f83792b3017d0f79807cb8708d33913/iniconfig-2.0.0.tar.gz", hash = "sha256:2d91e135bf72d31a410b17c16da610a82cb55f6b0477d1a902134b24a455b8b3", size = 4646, upload-time = "2023-01-07T11:08:11.254Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/a6/62565a6e1cf69e10f5727360368e451d4b7f58beeac6173dc9db836a5b46/iniconfig-2.0.0-py3-none-any.whl", hash = "sha256:b6a85871a79d2e3b22d2d1b94ac2824226a63c6b741c88f7ae975f18b6778374", size = 5892, upload-time = "2023-01-07T11:08:09.864Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/f7/b4aa02cdd3ee7ebba375969d77c00826aa15c5db84247d23c89522dccbfa/importlib_resources-1.0.2-py2.py3-none-any.whl", hash = "sha256:6e2783b2538bd5a14678284a3962b0660c715e5a0f10243fd5e00a4b5974f50b", size = 32195, upload-time = "2018-11-01T18:40:22.069Z" },
 ]
 
 [[package]]
@@ -1920,7 +1708,7 @@ name = "jaraco-classes"
 version = "3.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "more-itertools", version = "10.8.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "more-itertools" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/06/c0/ed4a27bc5571b99e3cff68f8a9fa5b56ff7df1c2251cc715a652ddd26402/jaraco.classes-3.4.0.tar.gz", hash = "sha256:47a024b51d0239c0dd8c8540c6c7f484be3b8fcf0b2d85c13825780d3b3f3acd", size = 11780, upload-time = "2024-03-31T07:27:36.643Z" }
 wheels = [
@@ -1944,7 +1732,7 @@ name = "jaraco-functools"
 version = "4.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "more-itertools", version = "10.8.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "more-itertools" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0f/27/056e0638a86749374d6f57d0b0db39f29509cce9313cf91bdc0ac4d91084/jaraco_functools-4.4.0.tar.gz", hash = "sha256:da21933b0417b89515562656547a77b4931f98176eb173644c0d35032a33d6bb", size = 19943, upload-time = "2025-12-21T09:29:43.6Z" }
 wheels = [
@@ -2019,7 +1807,7 @@ name = "keyring"
 version = "25.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "importlib-metadata", version = "8.7.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "jaraco-classes" },
     { name = "jaraco-context" },
     { name = "jaraco-functools" },
@@ -2448,46 +2236,8 @@ wheels = [
 
 [[package]]
 name = "more-itertools"
-version = "5.0.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-dependencies = [
-    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/dd/26/30fc0d541d9fdf55faf5ba4b0fd68f81d5bd2447579224820ad525934178/more-itertools-5.0.0.tar.gz", hash = "sha256:38a936c0a6d98a38bcc2d03fdaaedaba9f412879461dd2ceff8d37564d6522e4", size = 67359, upload-time = "2018-12-27T19:48:10.197Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/a6/42f17d065bda1fac255db13afc94c93dbfb64393eae37c749b4cb0752fc7/more_itertools-5.0.0-py3-none-any.whl", hash = "sha256:fe7a7cae1ccb57d33952113ff4fa1bc5f879963600ed74918f1236e212ee50b9", size = 52304, upload-time = "2018-12-27T19:48:08.733Z" },
-]
-
-[[package]]
-name = "more-itertools"
-version = "7.2.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c2/31/45f61c8927c9550109f1c4b99ba3ca66d328d889a9c9853a808bff1c9fa0/more-itertools-7.2.0.tar.gz", hash = "sha256:409cd48d4db7052af495b09dec721011634af3753ae1ef92d2b32f73a745f832", size = 73429, upload-time = "2019-07-20T17:37:39.595Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/dc/3241eef99eb45f1def35cf93af35d1cf9ef4c0991792583b8f33ea41b092/more_itertools-7.2.0-py3-none-any.whl", hash = "sha256:92b8c4b06dac4f0611c0729b2f2ede52b2e1bac1ab48f089c7ddc12e26bb60c4", size = 57331, upload-time = "2019-07-20T17:37:37.252Z" },
-]
-
-[[package]]
-name = "more-itertools"
 version = "10.8.0"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.12'",
-    "python_full_version == '3.11.*'",
-    "python_full_version == '3.10.*'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/ea/5d/38b681d3fce7a266dd9ab73c66959406d565b3e85f21d5e66e1181d93721/more_itertools-10.8.0.tar.gz", hash = "sha256:f638ddf8a1a0d134181275fb5d58b086ead7c6a72429ad725c67503f13ba30bd", size = 137431, upload-time = "2025-09-02T15:23:11.018Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a4/8e/469e5a4a2f5855992e425f3cb33804cc07bf18d48f2db061aec61ce50270/more_itertools-10.8.0-py3-none-any.whl", hash = "sha256:52d4362373dcf7c52546bc4af9a86ee7c4579df9a8dc268be0a2f949d376cc9b", size = 69667, upload-time = "2025-09-02T15:23:09.635Z" },
@@ -2831,7 +2581,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -2857,7 +2608,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -2924,9 +2676,9 @@ name = "pathlib2"
 version = "2.3.7.post1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "scandir", marker = "python_full_version != '3.5.*'" },
+    { name = "scandir" },
     { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "typing", version = "3.10.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.5.*'" },
+    { name = "typing", version = "3.10.0.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/31/51/99caf463dc7c18eb18dad1fffe465a3cf3ee50ac3d1dccbd1781336fe9c7/pathlib2-2.3.7.post1.tar.gz", hash = "sha256:9fe0edad898b83c0c3e199c842b27ed216645d2e177757b2dd67384d4113c641", size = 211190, upload-time = "2022-02-10T18:01:09.996Z" }
 wheels = [
@@ -2962,7 +2714,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -2990,55 +2743,6 @@ resolution-markers = [
 sdist = { url = "https://files.pythonhosted.org/packages/2f/72/347ec5be4adc85c182ed2823d8d1c7b51e13b9a6b0c1aae59582eca652df/pkginfo-1.10.0.tar.gz", hash = "sha256:5df73835398d10db79f8eecd5cd86b1f6d29317589ea70796994d49399af6297", size = 378457, upload-time = "2024-03-03T08:34:21.011Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/09/054aea9b7534a15ad38a363a2bd974c20646ab1582a387a95b8df1bfea1c/pkginfo-1.10.0-py3-none-any.whl", hash = "sha256:889a6da2ed7ffc58ab5b900d888ddce90bce912f2d2de1dc1c26f4cb9fe65097", size = 30392, upload-time = "2024-03-03T08:34:18.891Z" },
-]
-
-[[package]]
-name = "platformdirs"
-version = "2.0.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c1/03/1dcc356abdfbe22bec1194852b02ed809c8bdf91e416b26f17f485c62984/platformdirs-2.0.2.tar.gz", hash = "sha256:3b00d081227d9037bbbca521a5787796b5ef5000faea1e43fd76f1d44b06fcfa", size = 11445, upload-time = "2021-07-13T20:03:46.462Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/57/f4e6d433fba8bde239baa65f626a31fc6d0556a2065fcc81aaa0f4f1507b/platformdirs-2.0.2-py2.py3-none-any.whl", hash = "sha256:0b9547541f599d3d242078ae60b927b3e453f0ad52f58b4d4bc3be86aed3ec41", size = 10416, upload-time = "2021-07-13T20:03:44.955Z" },
-]
-
-[[package]]
-name = "platformdirs"
-version = "2.4.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/4b/96/d70b9462671fbeaacba4639ff866fb4e9e558580853fc5d6e698d0371ad4/platformdirs-2.4.0.tar.gz", hash = "sha256:367a5e80b3d04d2428ffa76d33f124cf11e8fff2acdaa9b43d545f5c7d661ef2", size = 24051, upload-time = "2021-09-25T20:46:06.59Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b1/78/dcfd84d3aabd46a9c77260fb47ea5d244806e4daef83aa6fe5d83adb182c/platformdirs-2.4.0-py3-none-any.whl", hash = "sha256:8868bbe3c3c80d42f20156f22e7131d2fb321f5bc86a2a345375c6481a67021d", size = 14400, upload-time = "2021-09-25T20:46:05.161Z" },
-]
-
-[[package]]
-name = "platformdirs"
-version = "4.0.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "typing-extensions", version = "4.7.1", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/31/28/e40d24d2e2eb23135f8533ad33d582359c7825623b1e022f9d460def7c05/platformdirs-4.0.0.tar.gz", hash = "sha256:cb633b2bcf10c51af60beb0ab06d2f1d69064b43abf4c185ca6b28865f3f9731", size = 19914, upload-time = "2023-11-10T16:43:08.316Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/16/70be3b725073035aa5fc3229321d06e22e73e3e09f6af78dcfdf16c7636c/platformdirs-4.0.0-py3-none-any.whl", hash = "sha256:118c954d7e949b35437270383a3f2531e99dd93cf7ce4dc8340d3356d30f173b", size = 17562, upload-time = "2023-11-10T16:43:06.949Z" },
 ]
 
 [[package]]
@@ -3085,66 +2789,25 @@ name = "pluggy"
 version = "0.5.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '2.7'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c1/c8/d0c5ca3c8134cbc7c8e2a40a0f908b3aa0e76762b3a829ae6dbe26c1f2b2/pluggy-0.5.2.tar.gz", hash = "sha256:bd60171dbb250fdebafad46ed16d97065369da40568ae948ef7117eee8536e94", size = 18935, upload-time = "2017-09-06T13:53:40.594Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/d1/e478b8a33230f85f38e35b386376fbd115219de2a2c4c8783610851ad1c3/pluggy-0.5.2-py2.py3-none-any.whl", hash = "sha256:cab5800ece3d679358782c4d674be9912f52918bc919888b228fdf5705fcd067", size = 13577, upload-time = "2018-04-15T16:48:12.686Z" },
-]
-
-[[package]]
-name = "pluggy"
-version = "0.13.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
     "python_full_version == '2.7.*' and sys_platform == 'win32'",
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
+    "python_full_version < '2.7'",
 ]
-dependencies = [
-    { name = "importlib-metadata", version = "2.1.3", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/04/7a8542bed4b16a65c2714bf76cf5a0b026157da7f75e87cc88774aa10b14/pluggy-0.13.1.tar.gz", hash = "sha256:15b2acde666561e1298d71b523007ed7364de07029219b604cf808bfa1c765b0", size = 57962, upload-time = "2019-11-21T20:42:37.118Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/c8/d0c5ca3c8134cbc7c8e2a40a0f908b3aa0e76762b3a829ae6dbe26c1f2b2/pluggy-0.5.2.tar.gz", hash = "sha256:bd60171dbb250fdebafad46ed16d97065369da40568ae948ef7117eee8536e94", size = 18935, upload-time = "2017-09-06T13:53:40.594Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/28/85c7aa31b80d150b772fbe4a229487bc6644da9ccb7e427dd8cc60cb8a62/pluggy-0.13.1-py2.py3-none-any.whl", hash = "sha256:966c145cd83c96502c3c3868f50408687b38434af77734af1e9ca461a4081d2d", size = 18077, upload-time = "2019-11-21T20:42:34.957Z" },
-]
-
-[[package]]
-name = "pluggy"
-version = "1.0.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a1/16/db2d7de3474b6e37cbb9c008965ee63835bba517e22cdb8c35b5116b5ce1/pluggy-1.0.0.tar.gz", hash = "sha256:4224373bacce55f955a878bf9cfa763c1e360858e330072059e10bad68531159", size = 51510, upload-time = "2021-08-25T16:26:02.196Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/01/f38e2ff29715251cf25532b9082a1589ab7e4f571ced434f98d0139336dc/pluggy-1.0.0-py2.py3-none-any.whl", hash = "sha256:74134bbf457f031a36d68416e1509f34bd5ccc019f0bcc952c7b909d06b37bd3", size = 13667, upload-time = "2021-08-25T16:25:59.674Z" },
-]
-
-[[package]]
-name = "pluggy"
-version = "1.2.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/8a/42/8f2833655a29c4e9cb52ee8a2be04ceac61bcff4a680fb338cbd3d1e322d/pluggy-1.2.0.tar.gz", hash = "sha256:d12f0c4b579b15f5e054301bb226ee85eeeba08ffec228092f8defbaa3a4c4b3", size = 61613, upload-time = "2023-06-21T09:12:28.745Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/32/4a79112b8b87b21450b066e102d6608907f4c885ed7b04c3fdb085d4d6ae/pluggy-1.2.0-py3-none-any.whl", hash = "sha256:c2fd55a7d7a3863cba1a013e4e2414658b1d07b6bc57b3919e0c63c9abb99849", size = 17695, upload-time = "2023-06-21T09:12:27.397Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/d1/e478b8a33230f85f38e35b386376fbd115219de2a2c4c8783610851ad1c3/pluggy-0.5.2-py2.py3-none-any.whl", hash = "sha256:cab5800ece3d679358782c4d674be9912f52918bc919888b228fdf5705fcd067", size = 13577, upload-time = "2018-04-15T16:48:12.686Z" },
 ]
 
 [[package]]
@@ -3206,7 +2869,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -3218,13 +2882,13 @@ dependencies = [
     { name = "cfgv", version = "2.0.1", source = { registry = "https://pypi.org/simple" } },
     { name = "futures", marker = "python_full_version < '3.2' or python_full_version >= '3.6'" },
     { name = "identify", version = "1.6.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "2.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-resources", version = "3.3.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "importlib-metadata", version = "0.7", source = { registry = "https://pypi.org/simple" } },
+    { name = "importlib-resources" },
     { name = "nodeenv", version = "1.10.0", source = { registry = "https://pypi.org/simple" } },
     { name = "pyyaml", version = "5.4.1", source = { registry = "https://pypi.org/simple" } },
     { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "toml" },
-    { name = "virtualenv", version = "20.15.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "virtualenv", version = "15.2.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/87/33/d907378e1eb59daf48c0465e7b38e4598326a3cddcd40cc3cf6f76efad16/pre_commit-1.21.0.tar.gz", hash = "sha256:8f48d8637bdae6fa70cc97db9c1dd5aa7c5c8bf71968932a380628c25978b850", size = 145595, upload-time = "2020-01-02T17:46:27.679Z" }
 wheels = [
@@ -3236,64 +2900,27 @@ name = "pre-commit"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
     "python_full_version >= '3.6' and python_full_version < '3.6.1'",
 ]
 dependencies = [
-    { name = "cfgv", version = "3.0.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "identify", version = "1.6.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-resources", version = "5.2.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "cfgv", version = "3.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6.1' or python_full_version >= '3.8'" },
+    { name = "cfgv", version = "3.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6.1' and python_full_version < '3.8'" },
+    { name = "identify", version = "1.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6.1' or python_full_version >= '3.8'" },
+    { name = "identify", version = "2.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6.1' and python_full_version < '3.7'" },
+    { name = "identify", version = "2.5.24", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "importlib-metadata", version = "0.7", source = { registry = "https://pypi.org/simple" } },
+    { name = "importlib-resources", marker = "python_full_version != '3.7.*'" },
     { name = "nodeenv", version = "1.10.0", source = { registry = "https://pypi.org/simple" } },
     { name = "pyyaml", version = "6.0.1", source = { registry = "https://pypi.org/simple" } },
     { name = "toml" },
-    { name = "virtualenv", version = "20.16.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "virtualenv", version = "15.2.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/a0/27fcad6672877be9d75fc42fe571bdfb5051017cdeb69d8df14be6cdc59f/pre_commit-2.1.1.tar.gz", hash = "sha256:f8d555e31e2051892c7f7b3ad9f620bd2c09271d87e9eedb2ad831737d6211eb", size = 147942, upload-time = "2020-02-24T17:05:03.969Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/42/42/3f6698ff1bf3297eb5ba586635ce1a4b93f9012b1a181e09fd874790bcbb/pre_commit-2.1.1-py2.py3-none-any.whl", hash = "sha256:09ebe467f43ce24377f8c2f200fe3cd2570d328eb2ce0568c8e96ce19da45fa6", size = 170410, upload-time = "2020-02-24T17:05:01.891Z" },
-]
-
-[[package]]
-name = "pre-commit"
-version = "2.17.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-]
-dependencies = [
-    { name = "cfgv", version = "3.3.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "identify", version = "2.4.4", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-resources", version = "5.2.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "nodeenv", version = "1.10.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "pyyaml", version = "6.0.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "toml" },
-    { name = "virtualenv", version = "20.16.2", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/32/ea/13bb25c70e6d04b5788c42e0d3fcc82b06bc89f5d44c3c5606ef1af5a7cc/pre_commit-2.17.0.tar.gz", hash = "sha256:c1a8040ff15ad3d648c70cc3e55b93e4d2d5b687320955505587fd79bbaed06a", size = 170517, upload-time = "2022-01-18T18:38:19.527Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d6/a0/9c06353771c8dae6db437dd513a885eccdb1566cb332569130484eddf4e7/pre_commit-2.17.0-py2.py3-none-any.whl", hash = "sha256:725fa7459782d7bec5ead072810e47351de01709be838c2ce1726b9591dad616", size = 195663, upload-time = "2022-01-18T18:38:17.981Z" },
-]
-
-[[package]]
-name = "pre-commit"
-version = "2.21.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "cfgv", version = "3.3.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "identify", version = "2.5.24", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "nodeenv", version = "1.10.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "pyyaml", version = "6.0.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "virtualenv", version = "20.26.6", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6b/00/1637ae945c6e10838ef5c41965f1c864e59301811bb203e979f335608e7c/pre_commit-2.21.0.tar.gz", hash = "sha256:31ef31af7e474a8d8995027fefdfcf509b5c913ff31f2015b4ec4beb26a6f658", size = 174966, upload-time = "2022-12-25T22:53:01.144Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a6/6b/6cfe3a8b351b54f4b6c6d2ad4286804e3367f628dce379c603d3b96635f4/pre_commit-2.21.0-py2.py3-none-any.whl", hash = "sha256:e2f91727039fc39a92f58a588a25b87f936de6567eed4f0e673e0507edc75bad", size = 201938, upload-time = "2022-12-25T22:52:59.649Z" },
 ]
 
 [[package]]
@@ -3373,13 +3000,15 @@ name = "py"
 version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
+    "python_full_version == '3.7.*'",
     "python_full_version >= '3.6.8' and python_full_version < '3.7'",
     "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
     "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -3419,7 +3048,8 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -3494,7 +3124,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -3551,9 +3182,7 @@ dev = [
     { name = "mypy", version = "1.19.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.9' and platform_python_implementation == 'CPython'" },
     { name = "pre-commit", version = "1.11.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7'" },
     { name = "pre-commit", version = "1.21.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.6'" },
-    { name = "pre-commit", version = "2.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6' and python_full_version < '3.6.1'" },
-    { name = "pre-commit", version = "2.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6.1' and python_full_version < '3.7'" },
-    { name = "pre-commit", version = "2.21.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pre-commit", version = "2.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6' and python_full_version < '3.8'" },
     { name = "pre-commit", version = "3.5.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
     { name = "pre-commit", version = "4.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
     { name = "pre-commit", version = "4.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
@@ -3561,18 +3190,11 @@ dev = [
     { name = "pygments", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
     { name = "pygments", version = "2.17.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
     { name = "pygments", version = "2.19.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.8'" },
-    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7'" },
-    { name = "pytest", version = "4.6.11", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.5'" },
-    { name = "pytest", version = "6.1.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
-    { name = "pytest", version = "7.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "pytest", version = "7.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8'" },
     { name = "pytest", version = "8.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
     { name = "pytest", version = "8.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
     { name = "pytest", version = "9.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
-    { name = "pytest-cov", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7'" },
-    { name = "pytest-cov", version = "2.12.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.6'" },
-    { name = "pytest-cov", version = "4.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "pytest-cov", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pytest-cov", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8'" },
     { name = "pytest-cov", version = "5.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
     { name = "pytest-cov", version = "7.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.9'" },
     { name = "pytest-random-order", version = "0.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.5'" },
@@ -3585,14 +3207,13 @@ dev = [
     { name = "setuptools", version = "68.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
     { name = "setuptools", version = "75.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
     { name = "setuptools", version = "80.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.9'" },
-    { name = "sphinx", version = "3.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
-    { name = "sphinx", version = "5.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6' and python_full_version < '3.10'" },
+    { name = "sphinx", version = "3.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.5' and python_full_version < '3.8'" },
+    { name = "sphinx", version = "5.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.8' and python_full_version < '3.10'" },
     { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
     { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "tox", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7'" },
-    { name = "tox", version = "3.28.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.7'" },
-    { name = "tox", version = "4.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "tox", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or (python_full_version >= '3.4' and python_full_version < '3.8')" },
+    { name = "tox", version = "3.12.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.4'" },
     { name = "tox", version = "4.25.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
     { name = "tox", version = "4.30.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
     { name = "tox", version = "4.32.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
@@ -3632,22 +3253,6 @@ release = [
     { name = "bumpversion" },
     { name = "twine" },
     { name = "wheel", specifier = ">=0.21" },
-]
-
-[[package]]
-name = "pyproject-api"
-version = "1.5.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "packaging", version = "24.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "tomli", version = "2.0.1", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/70/a63493ea5066b32053f80fdc24fae7c5a2fc65d8f01a1883b30fd850aa84/pyproject_api-1.5.3.tar.gz", hash = "sha256:ffb5b2d7cad43f5b2688ab490de7c4d3f6f15e0b819cb588c4b771567c9729eb", size = 22128, upload-time = "2023-07-06T17:34:12.002Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/05/53/b225115e177eb54664ede5b68a23d6806d9890baa8ee66b8d87f0bdb6346/pyproject_api-1.5.3-py3-none-any.whl", hash = "sha256:14cf09828670c7b08842249c1f28c8ee6581b872e893f81b62d5465bec41502f", size = 12889, upload-time = "2023-07-06T17:34:10.693Z" },
 ]
 
 [[package]]
@@ -3706,123 +3311,39 @@ name = "pytest"
 version = "3.2.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '2.7'",
-]
-dependencies = [
-    { name = "argparse" },
-    { name = "colorama", version = "0.3.9", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "ordereddict" },
-    { name = "py", version = "1.4.34", source = { registry = "https://pypi.org/simple" } },
-    { name = "setuptools", version = "36.8.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/f8/8cd74c16952163ce0db0bd95fdd8810cbf093c08be00e6e665ebf0dc3138/pytest-3.2.5.tar.gz", hash = "sha256:6d5bd4f7113b444c55a3bbb5c738a3dd80d43563d063fc42dcb0aaefbdd78b81", size = 792397, upload-time = "2017-11-15T11:22:18.672Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/41/d8a61f1b2ba308e96b36106e95024977e30129355fd12087f23e4b9852a1/pytest-3.2.5-py2.py3-none-any.whl", hash = "sha256:241d7e7798d79192a123ceaf64c602b4d233eacf6d6e42ae27caa97f498b7dc6", size = 188182, upload-time = "2017-11-15T11:22:20.553Z" },
-]
-
-[[package]]
-name = "pytest"
-version = "4.6.11"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
+    "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
     "python_full_version == '2.7.*' and sys_platform == 'win32'",
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
+    "python_full_version < '2.7'",
 ]
 dependencies = [
-    { name = "atomicwrites" },
-    { name = "attrs", version = "21.4.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "argparse", marker = "python_full_version < '2.7' or python_full_version >= '3.8'" },
+    { name = "colorama", version = "0.3.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '2.7' and sys_platform == 'win32') or (python_full_version >= '3.8' and sys_platform == 'win32')" },
     { name = "colorama", version = "0.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.4.*' and sys_platform == 'win32'" },
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.4.*' and sys_platform == 'win32'" },
-    { name = "funcsigs", marker = "python_full_version < '3' or python_full_version >= '3.5'" },
-    { name = "importlib-metadata", version = "2.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "more-itertools", version = "5.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.4.*'" },
-    { name = "more-itertools", version = "7.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.4.*'" },
-    { name = "packaging", version = "20.9", source = { registry = "https://pypi.org/simple" } },
-    { name = "pathlib2" },
-    { name = "pluggy", version = "0.13.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "py", version = "1.11.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "wcwidth" },
+    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '2.7' and python_full_version < '3.4' and sys_platform == 'win32') or (python_full_version >= '3.5' and python_full_version < '3.8' and sys_platform == 'win32')" },
+    { name = "ordereddict", marker = "python_full_version < '2.7' or python_full_version >= '3.8'" },
+    { name = "py", version = "1.4.34", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.8'" },
+    { name = "py", version = "1.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.8'" },
+    { name = "setuptools", version = "36.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.8'" },
+    { name = "setuptools", version = "44.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.5'" },
+    { name = "setuptools", version = "50.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
+    { name = "setuptools", version = "59.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "setuptools", version = "68.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/db/a0/7728776e507c0a89a2673f3d109f1d4d4a1b1fce6933e283007c88725369/pytest-4.6.11.tar.gz", hash = "sha256:50fa82392f2120cc3ec2ca0a75ee615be4c479e66669789771f1758332be4353", size = 952305, upload-time = "2020-06-05T12:09:17.15Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/f8/8cd74c16952163ce0db0bd95fdd8810cbf093c08be00e6e665ebf0dc3138/pytest-3.2.5.tar.gz", hash = "sha256:6d5bd4f7113b444c55a3bbb5c738a3dd80d43563d063fc42dcb0aaefbdd78b81", size = 792397, upload-time = "2017-11-15T11:22:18.672Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/70/c7/e8cb4a537ee4fc497ac80a606a667fd1832f28ad3ddbfa25bf30473eae13/pytest-4.6.11-py2.py3-none-any.whl", hash = "sha256:a00a7d79cbbdfa9d21e7d0298392a8dd4123316bfac545075e6f8f24c94d8c97", size = 231624, upload-time = "2020-06-05T12:09:15.65Z" },
-]
-
-[[package]]
-name = "pytest"
-version = "6.1.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-]
-dependencies = [
-    { name = "atomicwrites", marker = "sys_platform == 'win32'" },
-    { name = "attrs", version = "22.1.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "importlib-metadata", version = "2.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "iniconfig", version = "1.1.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging", version = "20.9", source = { registry = "https://pypi.org/simple" } },
-    { name = "pathlib2" },
-    { name = "pluggy", version = "0.13.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "py", version = "1.11.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "toml" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d4/df/bd7c25c4fe809a17315b3fc9878edf48d31dde7b431b6836848b063c0428/pytest-6.1.2.tar.gz", hash = "sha256:c0a7e94a8cdbc5422a51ccdad8e6f1024795939cc89159a0ae7f0b316ad3823e", size = 1084943, upload-time = "2020-10-28T17:20:53.521Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b1/ee/53945d50284906adb1e613fabf2e1b8b25926e8676854bb25b93564c0ce7/pytest-6.1.2-py3-none-any.whl", hash = "sha256:4288fed0d9153d9646bfcdf0c0428197dba1ecb27a33bb6e031d002fa88653fe", size = 272430, upload-time = "2020-10-28T17:20:51.926Z" },
-]
-
-[[package]]
-name = "pytest"
-version = "7.0.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "atomicwrites", marker = "sys_platform == 'win32'" },
-    { name = "attrs", version = "22.2.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "iniconfig", version = "1.1.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging", version = "21.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "pluggy", version = "1.0.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "py", version = "1.11.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "tomli", version = "1.2.3", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/3e/2c/a67ad48759051c7abf82ce182a4e6d766de371b183182d2dde03089e8dfb/pytest-7.0.1.tar.gz", hash = "sha256:e30905a0c131d3d94b89624a1cc5afec3e0ba2fbdb151867d8e0ebd49850f171", size = 1249154, upload-time = "2022-02-11T18:47:58.543Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/93/c7c0bd1e932b287fb948eb9ce5a3d6307c9fc619db1e199f8c8bc5dad95f/pytest-7.0.1-py3-none-any.whl", hash = "sha256:9ce3ff477af913ecf6321fe337b93a2c0dcf2a0a1439c43f5452112c1e4280db", size = 296985, upload-time = "2022-02-11T18:47:56.328Z" },
-]
-
-[[package]]
-name = "pytest"
-version = "7.4.4"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "exceptiongroup" },
-    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "iniconfig", version = "2.0.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging", version = "24.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "pluggy", version = "1.2.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "tomli", version = "2.0.1", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/80/1f/9d8e98e4133ffb16c90f3b405c43e38d3abb715bb5d7a63a5a684f7e46a3/pytest-7.4.4.tar.gz", hash = "sha256:2cf0005922c6ace4a3e2ec8b4080eb0d9753fdc93107415332f50ce9e7994280", size = 1357116, upload-time = "2023-12-31T12:00:18.035Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/ff/f6e8b8f39e08547faece4bd80f89d5a8de68a38b2d179cc1c4490ffa3286/pytest-7.4.4-py3-none-any.whl", hash = "sha256:b090cdf5ed60bf4c45261be03239c2c1c22df034fbffe691abe93cd80cea01d8", size = 325287, upload-time = "2023-12-31T12:00:13.963Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/41/d8a61f1b2ba308e96b36106e95024977e30129355fd12087f23e4b9852a1/pytest-3.2.5-py2.py3-none-any.whl", hash = "sha256:241d7e7798d79192a123ceaf64c602b4d233eacf6d6e42ae27caa97f498b7dc6", size = 188182, upload-time = "2017-11-15T11:22:20.553Z" },
 ]
 
 [[package]]
@@ -3895,75 +3416,32 @@ name = "pytest-cov"
 version = "2.5.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '2.7'",
-]
-dependencies = [
-    { name = "coverage", version = "4.5.4", source = { registry = "https://pypi.org/simple" } },
-    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/24/b4/7290d65b2f3633db51393bdf8ae66309b37620bc3ec116c5e357e3e37238/pytest-cov-2.5.1.tar.gz", hash = "sha256:03aa752cf11db41d281ea1d807d954c4eda35cfa1b21d6971966cc041bbf6e2d", size = 36201, upload-time = "2017-05-11T22:07:26.202Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/7d/7f6a78ae44a1248ee28cc777586c18b28a1df903470e5d34a6e25712b8aa/pytest_cov-2.5.1-py2.py3-none-any.whl", hash = "sha256:890fe5565400902b0c78b5357004aab1c814115894f4f21370e2433256a3eeec", size = 21222, upload-time = "2017-05-11T22:07:23.438Z" },
-]
-
-[[package]]
-name = "pytest-cov"
-version = "2.12.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
     "python_full_version == '2.7.*' and sys_platform == 'win32'",
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
+    "python_full_version < '2.7'",
 ]
 dependencies = [
-    { name = "coverage", version = "5.5", source = { registry = "https://pypi.org/simple" } },
-    { name = "pytest", version = "4.6.11", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.5.*'" },
-    { name = "pytest", version = "6.1.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
-    { name = "toml" },
+    { name = "coverage", version = "4.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.8'" },
+    { name = "coverage", version = "5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.6'" },
+    { name = "coverage", version = "6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "coverage", version = "7.2.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" } },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/3a/747e953051fd6eb5fb297907a825aad43d94c556d3b9938fc21f3172879f/pytest-cov-2.12.1.tar.gz", hash = "sha256:261ceeb8c227b726249b376b8526b600f38667ee314f910353fa318caa01f4d7", size = 60395, upload-time = "2021-06-01T17:24:44.006Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/24/b4/7290d65b2f3633db51393bdf8ae66309b37620bc3ec116c5e357e3e37238/pytest-cov-2.5.1.tar.gz", hash = "sha256:03aa752cf11db41d281ea1d807d954c4eda35cfa1b21d6971966cc041bbf6e2d", size = 36201, upload-time = "2017-05-11T22:07:26.202Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/84/576b071aef9ac9301e5c0ff35d117e12db50b87da6f12e745e9c5f745cc2/pytest_cov-2.12.1-py2.py3-none-any.whl", hash = "sha256:261bb9e47e65bd099c89c3edf92972865210c36813f80ede5277dceb77a4a62a", size = 20441, upload-time = "2021-06-01T17:24:42.223Z" },
-]
-
-[[package]]
-name = "pytest-cov"
-version = "4.0.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "coverage", version = "6.2", source = { registry = "https://pypi.org/simple" }, extra = ["toml"] },
-    { name = "pytest", version = "7.0.1", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ea/70/da97fd5f6270c7d2ce07559a19e5bf36a76f0af21500256f005a69d9beba/pytest-cov-4.0.0.tar.gz", hash = "sha256:996b79efde6433cdbd0088872dbc5fb3ed7fe1578b68cdbba634f14bb8dd0470", size = 62013, upload-time = "2022-09-28T18:39:22.927Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/1f/9ec0ddd33bd2b37d6ec50bb39155bca4fe7085fa78b3b434c05459a860e3/pytest_cov-4.0.0-py3-none-any.whl", hash = "sha256:2feb1b751d66a8bd934e5edfa2e961d11309dc37b73b0eabe73b5945fee20f6b", size = 21554, upload-time = "2022-09-28T18:39:21.138Z" },
-]
-
-[[package]]
-name = "pytest-cov"
-version = "4.1.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "coverage", version = "7.2.7", source = { registry = "https://pypi.org/simple" }, extra = ["toml"] },
-    { name = "pytest", version = "7.4.4", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/7a/15/da3df99fd551507694a9b01f512a2f6cf1254f33601605843c3775f39460/pytest-cov-4.1.0.tar.gz", hash = "sha256:3904b13dfbfec47f003b8e77fd5b589cd11904a21ddf1ab38a64f204d6a10ef6", size = 63245, upload-time = "2023-05-24T18:44:56.845Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a7/4b/8b78d126e275efa2379b1c2e09dc52cf70df16fc3b90613ef82531499d73/pytest_cov-4.1.0-py3-none-any.whl", hash = "sha256:6ba70b9e97e69fcc3fb45bfeab2d0a138fb65c4d0d6a41ef33983ad114be8c3a", size = 21949, upload-time = "2023-05-24T18:44:54.079Z" },
+    { url = "https://files.pythonhosted.org/packages/30/7d/7f6a78ae44a1248ee28cc777586c18b28a1df903470e5d34a6e25712b8aa/pytest_cov-2.5.1-py2.py3-none-any.whl", hash = "sha256:890fe5565400902b0c78b5357004aab1c814115894f4f21370e2433256a3eeec", size = 21222, upload-time = "2017-05-11T22:07:23.438Z" },
 ]
 
 [[package]]
@@ -4012,7 +3490,8 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4021,8 +3500,7 @@ resolution-markers = [
     "python_full_version < '2.7'",
 ]
 dependencies = [
-    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.5'" },
-    { name = "pytest", version = "4.6.11", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.5'" },
+    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6c/0a/4e60b6411b58483f8f6848a3333c2c9b0181b88d37145d64a7ce4ca75977/pytest-random-order-0.8.0.tar.gz", hash = "sha256:8362a582cd4f95a9b7e0e751f824f6a70e14375d10b6486d7001bbea526a1ab5", size = 7680, upload-time = "2018-06-13T00:31:49.181Z" }
 
@@ -4039,9 +3517,7 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
 ]
 dependencies = [
-    { name = "pytest", version = "6.1.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.9'" },
-    { name = "pytest", version = "7.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "pytest", version = "7.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pytest", version = "3.2.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.8.*'" },
     { name = "pytest", version = "8.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/93/e5/89654b4354b10e89969a74130f391b017dbdc113ce27f0e8ff9fa23e44e1/pytest-random-order-1.1.1.tar.gz", hash = "sha256:4472d7d34f1f1c5f3a359c4ffc5c13ed065232f31eca19c8844c1ab406e79080", size = 14626, upload-time = "2024-01-20T09:25:07.218Z" }
@@ -4116,7 +3592,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4329,7 +3806,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4359,7 +3837,7 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "bleach", version = "4.1.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "docutils", version = "0.18.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "docutils", version = "0.16", source = { registry = "https://pypi.org/simple" } },
     { name = "pygments", version = "2.14.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/52/c5/6c090aad067a6f05681367fc33ab2c8d571a3739405bec60f7ba486e83de/readme_renderer-34.0.tar.gz", hash = "sha256:dfb4d17f21706d145f7473e0b61ca245ba58e810cf9b2209a48239677f82e5b0", size = 28835, upload-time = "2022-03-11T20:12:22.659Z" }
@@ -4376,7 +3854,7 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "bleach", version = "6.0.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "docutils", version = "0.19", source = { registry = "https://pypi.org/simple" } },
+    { name = "docutils", version = "0.16", source = { registry = "https://pypi.org/simple" } },
     { name = "pygments", version = "2.17.2", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/81/c3/d20152fcd1986117b898f66928938f329d0c91ddc47f081c58e64e0f51dc/readme_renderer-37.3.tar.gz", hash = "sha256:cd653186dfc73055656f090f227f5cb22a046d7f71a841dfa305f55c9a513273", size = 29718, upload-time = "2022-10-31T20:55:07.091Z" }
@@ -4438,7 +3916,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4504,7 +3983,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4599,7 +4079,8 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4678,18 +4159,6 @@ wheels = [
 ]
 
 [[package]]
-name = "singledispatch"
-version = "3.7.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/18/56/db18b37e2e310dfc6e0903e36f40d63c01d443455e7f566ccc96c55e8267/singledispatch-3.7.0.tar.gz", hash = "sha256:c1a4d5c1da310c3fd8fccfb8d4e1cb7df076148fd5d858a819e37fffe44f3092", size = 18013, upload-time = "2021-08-14T02:38:21.775Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/09/2a17c6505a8373229cb3de6161e3af74ff90afcf4516719aa6cf32fad151/singledispatch-3.7.0-py2.py3-none-any.whl", hash = "sha256:bc77afa97c8a22596d6d4fc20f1b7bdd2b86edc2a65a4262bdd7cc3cc19aa989", size = 9216, upload-time = "2021-08-14T02:38:20.388Z" },
-]
-
-[[package]]
 name = "six"
 version = "1.13.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4713,7 +4182,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -4739,23 +4209,39 @@ name = "sphinx"
 version = "3.5.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
 ]
 dependencies = [
-    { name = "alabaster", version = "0.7.12", source = { registry = "https://pypi.org/simple" } },
-    { name = "babel", version = "2.9.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "alabaster", version = "0.7.12", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "alabaster", version = "0.7.13", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6' and python_full_version < '3.8'" },
+    { name = "babel", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "babel", version = "2.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "babel", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
     { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
     { name = "docutils", version = "0.16", source = { registry = "https://pypi.org/simple" } },
     { name = "imagesize" },
-    { name = "jinja2", version = "2.11.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging", version = "20.9", source = { registry = "https://pypi.org/simple" } },
-    { name = "pygments", version = "2.11.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "jinja2", version = "2.11.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "jinja2", version = "3.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "jinja2", version = "3.1.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "packaging", version = "20.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "packaging", version = "21.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "packaging", version = "24.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pygments", version = "2.11.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "pygments", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "pygments", version = "2.17.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
     { name = "requests", version = "2.15.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "setuptools", version = "50.3.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "setuptools", version = "50.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "setuptools", version = "59.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "setuptools", version = "68.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
     { name = "snowballstemmer" },
     { name = "sphinxcontrib-applehelp", version = "1.0.2", source = { registry = "https://pypi.org/simple" } },
     { name = "sphinxcontrib-devhelp", version = "1.0.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "sphinxcontrib-htmlhelp", version = "1.0.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "sphinxcontrib-htmlhelp", version = "1.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.8'" },
+    { name = "sphinxcontrib-htmlhelp", version = "2.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6' and python_full_version < '3.8'" },
     { name = "sphinxcontrib-jsmath" },
     { name = "sphinxcontrib-qthelp", version = "1.0.3", source = { registry = "https://pypi.org/simple" } },
     { name = "sphinxcontrib-serializinghtml", version = "1.1.5", source = { registry = "https://pypi.org/simple" } },
@@ -4773,42 +4259,25 @@ resolution-markers = [
     "python_full_version > '3.9' and python_full_version < '3.10'",
     "python_full_version == '3.9'",
     "python_full_version == '3.8.*'",
-    "python_full_version == '3.7.*'",
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
 ]
 dependencies = [
     { name = "alabaster", version = "0.7.13", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.9.*'" },
     { name = "alabaster", version = "0.7.16", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
-    { name = "babel", version = "2.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
-    { name = "babel", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
-    { name = "babel", version = "2.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.8' and python_full_version < '3.10'" },
+    { name = "babel", version = "2.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
-    { name = "docutils", version = "0.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.7' and python_full_version < '3.10'" },
+    { name = "docutils", version = "0.19", source = { registry = "https://pypi.org/simple" } },
     { name = "imagesize" },
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
-    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
-    { name = "importlib-metadata", version = "8.5.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
-    { name = "importlib-metadata", version = "8.7.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
-    { name = "jinja2", version = "3.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
-    { name = "jinja2", version = "3.1.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.7' and python_full_version < '3.10'" },
-    { name = "packaging", version = "21.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
-    { name = "packaging", version = "24.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
-    { name = "packaging", version = "25.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.8' and python_full_version < '3.10'" },
-    { name = "pygments", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
-    { name = "pygments", version = "2.17.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
-    { name = "pygments", version = "2.19.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.8' and python_full_version < '3.10'" },
+    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "jinja2", version = "3.1.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging", version = "25.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "pygments", version = "2.19.2", source = { registry = "https://pypi.org/simple" } },
     { name = "requests", version = "2.15.1", source = { registry = "https://pypi.org/simple" } },
     { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp", version = "1.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8' or python_full_version >= '3.10'" },
-    { name = "sphinxcontrib-applehelp", version = "1.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
+    { name = "sphinxcontrib-applehelp", version = "1.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.9.*'" },
     { name = "sphinxcontrib-applehelp", version = "2.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
     { name = "sphinxcontrib-devhelp", version = "1.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.9.*'" },
     { name = "sphinxcontrib-devhelp", version = "2.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
-    { name = "sphinxcontrib-htmlhelp", version = "2.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8' or python_full_version >= '3.10'" },
-    { name = "sphinxcontrib-htmlhelp", version = "2.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
+    { name = "sphinxcontrib-htmlhelp", version = "2.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.9.*'" },
     { name = "sphinxcontrib-htmlhelp", version = "2.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
     { name = "sphinxcontrib-jsmath" },
     { name = "sphinxcontrib-qthelp", version = "1.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.9.*'" },
@@ -5217,13 +4686,22 @@ name = "tox"
 version = "2.9.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
+    "python_full_version == '3.5.*'",
+    "python_full_version == '3.4.*' and sys_platform == 'win32'",
+    "python_full_version == '3.4.*' and sys_platform != 'win32'",
     "python_full_version < '2.7'",
 ]
 dependencies = [
-    { name = "argparse" },
+    { name = "argparse", marker = "python_full_version < '3.4' or python_full_version >= '3.8'" },
     { name = "pluggy", version = "0.5.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "py", version = "1.4.34", source = { registry = "https://pypi.org/simple" } },
-    { name = "six", version = "1.13.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "py", version = "1.4.34", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.4' or python_full_version >= '3.8'" },
+    { name = "py", version = "1.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.4' and python_full_version < '3.8'" },
+    { name = "six", version = "1.13.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.4' or python_full_version >= '3.8'" },
+    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.4' and python_full_version < '3.8'" },
     { name = "virtualenv", version = "15.2.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a7/36/e61f5263491a179311c4eaf40cf7c7bfd3aec9087687da25a1d900cc089a/tox-2.9.1.tar.gz", hash = "sha256:752f5ec561c6c08c5ecb167d3b20f4f4ffc158c0ab78855701a75f5cef05f4b8", size = 1855982, upload-time = "2017-09-29T19:03:22.095Z" }
@@ -5233,16 +4711,11 @@ wheels = [
 
 [[package]]
 name = "tox"
-version = "3.28.0"
+version = "3.12.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -5250,51 +4723,17 @@ resolution-markers = [
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "colorama", version = "0.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.4.*' and sys_platform == 'win32'" },
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.4.*' and sys_platform == 'win32'" },
-    { name = "filelock", version = "3.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.6.*'" },
-    { name = "filelock", version = "3.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "importlib-metadata", version = "2.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.6.*'" },
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "packaging", version = "20.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.6.*'" },
-    { name = "packaging", version = "21.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "pluggy", version = "0.13.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.6.*'" },
-    { name = "pluggy", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "filelock", version = "3.2.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "pluggy", version = "0.5.2", source = { registry = "https://pypi.org/simple" } },
     { name = "py", version = "1.11.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "setuptools", version = "44.1.1", source = { registry = "https://pypi.org/simple" } },
     { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "toml" },
-    { name = "virtualenv", version = "20.15.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.6.*'" },
-    { name = "virtualenv", version = "20.16.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "virtualenv", version = "15.2.0", source = { registry = "https://pypi.org/simple" } },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/03/39/7890784b9d6b3be12b88d3139ddbaccfd21167dcdcc6ddbf0182952b4c23/tox-3.28.0.tar.gz", hash = "sha256:d0d28f3fe6d6d7195c27f8b054c3e99d5451952b54abdae673b71609a581f640", size = 320038, upload-time = "2022-12-17T19:31:44.733Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d1/92/eee81660d319463bff05233f8fa316c99e13414af276744250265c354139/tox-3.12.1.tar.gz", hash = "sha256:f87fd33892a2df0950e5e034def9468988b8d008c7e9416be665fcc0dd45b14f", size = 287477, upload-time = "2019-05-23T18:03:53.33Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/c7/69ec9b8bbb4fe649b4bc960a53b837b4dace889137be5f23b4236a3e9f7c/tox-3.28.0-py2.py3-none-any.whl", hash = "sha256:57b5ab7e8bb3074edc3c0c0b4b192a4f3799d3723b2c5b76f1fa9f2d40316eea", size = 86766, upload-time = "2022-12-17T19:31:43.086Z" },
-]
-
-[[package]]
-name = "tox"
-version = "4.8.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "cachetools", version = "5.5.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "chardet" },
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" } },
-    { name = "filelock", version = "3.12.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging", version = "24.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "platformdirs", version = "4.0.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "pluggy", version = "1.2.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "pyproject-api", version = "1.5.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "tomli", version = "2.0.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "typing-extensions", version = "4.7.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "virtualenv", version = "20.26.6", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/00/21/8a0d95e6a502c6a0be81c583af9c11066bf1f4e6eeb6551ee8b6f4c7292d/tox-4.8.0.tar.gz", hash = "sha256:2adacf435b12ccf10b9dfa9975d8ec0afd7cbae44d300463140d2117b968037b", size = 173370, upload-time = "2023-08-12T18:47:10.869Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ad/0c/9ad67a4f8ed18c2619b6b8c41cea4c99e7617d5d712670ab4193d439f1f8/tox-4.8.0-py3-none-any.whl", hash = "sha256:4991305a56983d750a0d848a34242be290452aa88d248f1bf976e4036ee8b213", size = 152622, upload-time = "2023-08-12T18:47:09.458Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/50/3daff59797eefc7c2574fbf58c7b82c599c0495e0639f656ba5f1f58cfa2/tox-3.12.1-py2.py3-none-any.whl", hash = "sha256:f5c8e446b51edd2ea97df31d4ded8c8b72e7d6c619519da6bb6084b9dd5770f9", size = 79874, upload-time = "2019-05-23T18:03:50.849Z" },
 ]
 
 [[package]]
@@ -5402,7 +4841,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -5412,8 +4852,7 @@ resolution-markers = [
 dependencies = [
     { name = "colorama", version = "0.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.4.*' and sys_platform == 'win32'" },
     { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.4.*' and sys_platform == 'win32'" },
-    { name = "importlib-resources", version = "3.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.10'" },
-    { name = "importlib-resources", version = "5.2.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
+    { name = "importlib-resources", marker = "python_full_version < '3.7' or python_full_version >= '3.10'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c1/c2/d8a40e5363fb01806870e444fc1d066282743292ff32a9da54af51ce36a2/tqdm-4.64.1.tar.gz", hash = "sha256:5f4f682a004951c1b450bc753c710e9280c5746ce6ffedee253ddbcbf54cf1e4", size = 169599, upload-time = "2022-09-03T11:10:30.943Z" }
 wheels = [
@@ -5455,7 +4894,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -5622,7 +5062,8 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -5714,79 +5155,25 @@ name = "virtualenv"
 version = "15.2.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '2.7'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b1/72/2d70c5a1de409ceb3a27ff2ec007ecdd5cc52239e7c74990e32af57affe9/virtualenv-15.2.0.tar.gz", hash = "sha256:1d7e241b431e7afce47e77f8843a276f652699d1fa4f93b9d8ce0076fd7b0b54", size = 2638173, upload-time = "2018-03-22T02:23:49.431Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ed/ea/e20b5cbebf45d3096e8138ab74eda139595d827677f38e9dd543e6015bdf/virtualenv-15.2.0-py2.py3-none-any.whl", hash = "sha256:e8e05d4714a1c51a2f5921e62f547fcb0f713ebbe959e0a7f585cc8bef71d11f", size = 2592245, upload-time = "2018-03-22T02:23:44.718Z" },
-]
-
-[[package]]
-name = "virtualenv"
-version = "20.15.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
+    "python_full_version == '3.7.*'",
+    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
+    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
+    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
     "python_full_version == '2.7.*' and sys_platform == 'win32'",
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
+    "python_full_version < '2.7'",
 ]
-dependencies = [
-    { name = "distlib" },
-    { name = "filelock", version = "3.2.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "2.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-resources", version = "3.3.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "pathlib2", marker = "(python_full_version < '3.4' and sys_platform != 'win32') or (python_full_version >= '3.6' and sys_platform != 'win32')" },
-    { name = "platformdirs", version = "2.0.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a4/2f/05b77cb73501c01963de2cef343839f0803b64aab4d5476771ae303b97a6/virtualenv-20.15.1.tar.gz", hash = "sha256:288171134a2ff3bfb1a2f54f119e77cd1b81c29fc1265a2356f3e8d14c7d58c4", size = 13523736, upload-time = "2022-06-29T01:46:59.253Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/72/2d70c5a1de409ceb3a27ff2ec007ecdd5cc52239e7c74990e32af57affe9/virtualenv-15.2.0.tar.gz", hash = "sha256:1d7e241b431e7afce47e77f8843a276f652699d1fa4f93b9d8ce0076fd7b0b54", size = 2638173, upload-time = "2018-03-22T02:23:49.431Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/43/df7c7b1b7a5ac4e41fac24c3682c1cc32f2c1d683d308bba2500338d1e3e/virtualenv-20.15.1-py2.py3-none-any.whl", hash = "sha256:b30aefac647e86af6d82bfc944c556f8f1a9c90427b2fb4e3bfbf338cb82becf", size = 10109999, upload-time = "2022-06-29T01:46:56.212Z" },
-]
-
-[[package]]
-name = "virtualenv"
-version = "20.16.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "distlib" },
-    { name = "filelock", version = "3.4.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "4.8.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-resources", version = "5.2.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "platformdirs", version = "2.4.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/9d/17/5a822952d90f791947f9d1d11c84c055ffc3b7a315c2552d4f46a0d6cd12/virtualenv-20.16.2.tar.gz", hash = "sha256:0ef5be6d07181946891f5abc8047fda8bc2f0b4b9bf222c64e6e8963baee76db", size = 12217706, upload-time = "2022-07-27T21:54:18.312Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f6/5e/1c73595c491b4cceffcb1aebf87eb54b9a5d48cc5226409ccf0ea96aeb91/virtualenv-20.16.2-py2.py3-none-any.whl", hash = "sha256:635b272a8e2f77cb051946f46c60a54ace3cb5e25568228bd6b57fc70eca9ff3", size = 8801059, upload-time = "2022-07-27T21:53:47.076Z" },
-]
-
-[[package]]
-name = "virtualenv"
-version = "20.26.6"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-dependencies = [
-    { name = "distlib" },
-    { name = "filelock", version = "3.12.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "importlib-metadata", version = "6.7.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "platformdirs", version = "4.0.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/3f/40/abc5a766da6b0b2457f819feab8e9203cbeae29327bd241359f866a3da9d/virtualenv-20.26.6.tar.gz", hash = "sha256:280aede09a2a5c317e409a00102e7077c6432c5a38f0ef938e643805a7ad2c48", size = 9372482, upload-time = "2024-09-27T16:28:57.502Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/90/57b8ac0c8a231545adc7698c64c5a36fa7cd8e376c691b9bde877269f2eb/virtualenv-20.26.6-py3-none-any.whl", hash = "sha256:7345cc5b25405607a624d8418154577459c3e0277f5466dd79c49d5e492995f2", size = 5999862, upload-time = "2024-09-27T16:28:54.798Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/ea/e20b5cbebf45d3096e8138ab74eda139595d827677f38e9dd543e6015bdf/virtualenv-15.2.0-py2.py3-none-any.whl", hash = "sha256:e8e05d4714a1c51a2f5921e62f547fcb0f713ebbe959e0a7f585cc8bef71d11f", size = 2592245, upload-time = "2018-03-22T02:23:44.718Z" },
 ]
 
 [[package]]
@@ -5815,18 +5202,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/20/28/e6f1a6f655d620846bd9df527390ecc26b3805a0c5989048c210e22c5ca9/virtualenv-20.35.4.tar.gz", hash = "sha256:643d3914d73d3eeb0c552cbb12d7e82adf0e504dbf86a3182f8771a153a1971c", size = 6028799, upload-time = "2025-10-29T06:57:40.511Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/79/0c/c05523fa3181fdf0c9c52a6ba91a23fbf3246cc095f26f6516f9c60e6771/virtualenv-20.35.4-py3-none-any.whl", hash = "sha256:c21c9cede36c9753eeade68ba7d523529f228a403463376cf821eaae2b650f1b", size = 6005095, upload-time = "2025-10-29T06:57:37.598Z" },
-]
-
-[[package]]
-name = "wcwidth"
-version = "0.2.13"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "backports-functools-lru-cache", marker = "python_full_version < '3.2' or python_full_version >= '3.5'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6c/63/53559446a878410fc5a5974feb13d31d78d752eb18aeba59c7fef1af7598/wcwidth-0.2.13.tar.gz", hash = "sha256:72ea0c06399eb286d978fdedb6923a9eb47e1c486ce63e9b4e64fc18303972b5", size = 101301, upload-time = "2024-01-06T02:10:57.829Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fd/84/fd2ba7aafacbad3c4201d395674fc6348826569da3c0937e75505ead3528/wcwidth-0.2.13-py2.py3-none-any.whl", hash = "sha256:3da69048e4540d84af32131829ff948f1e022c1c6bdb8d6102117aac784f6859", size = 34166, upload-time = "2024-01-06T02:10:55.763Z" },
 ]
 
 [[package]]
@@ -5861,7 +5236,8 @@ resolution-markers = [
     "python_full_version == '3.5.*'",
     "python_full_version == '3.4.*' and sys_platform == 'win32'",
     "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
+    "python_full_version == '3.2.*' and sys_platform == 'win32'",
+    "(python_full_version >= '3' and python_full_version < '3.2' and sys_platform == 'win32') or (python_full_version == '3.3.*' and sys_platform == 'win32')",
     "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
@@ -5904,76 +5280,9 @@ wheels = [
 
 [[package]]
 name = "zipp"
-version = "1.2.0"
+version = "3.19.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-dependencies = [
-    { name = "contextlib2", marker = "python_full_version < '3.4' or python_full_version >= '3.6'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/78/08/d52f0ea643bc1068d6dc98b412f4966a9b63255d20911a23ac3220c033c4/zipp-1.2.0.tar.gz", hash = "sha256:c70410551488251b0fee67b460fb9a536af8d6f9f008ad10ac51f615b6a521b1", size = 13357, upload-time = "2020-02-17T18:32:53.297Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/a1/ac66fba5917fb7860f91cb251ac6cf838923a8abe89e059cc1988cb256d1/zipp-3.19.1.tar.gz", hash = "sha256:35427f6d5594f4acf82d25541438348c26736fa9b3afa2754bcd63cdb99d8e8f", size = 22625, upload-time = "2024-05-31T16:39:21.514Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/96/0a/67556e9b7782df7118c1f49bdc494da5e5e429c93aa77965f33e81287c8c/zipp-1.2.0-py2.py3-none-any.whl", hash = "sha256:e0d9e63797e483a30d27e09fffd308c59a700d365ec34e93cc100844168bf921", size = 4821, upload-time = "2020-02-17T18:32:52.318Z" },
-]
-
-[[package]]
-name = "zipp"
-version = "3.6.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/02/bf/0d03dbdedb83afec081fefe86cae3a2447250ef1a81ac601a9a56e785401/zipp-3.6.0.tar.gz", hash = "sha256:71c644c5369f4a6e07636f0aa966270449561fcea2e3d6747b8d23efaa9d7832", size = 13047, upload-time = "2021-09-29T15:34:01.816Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/df/d4a4974a3e3957fd1c1fa3082366d7fff6e428ddb55f074bf64876f8e8ad/zipp-3.6.0-py3-none-any.whl", hash = "sha256:9fe5ea21568a0a70e50f273397638d39b03353731e6cbbb3fd8502a33fec40bc", size = 5313, upload-time = "2021-09-29T15:34:00.831Z" },
-]
-
-[[package]]
-name = "zipp"
-version = "3.15.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/00/27/f0ac6b846684cecce1ee93d32450c45ab607f65c2e0255f0092032d91f07/zipp-3.15.0.tar.gz", hash = "sha256:112929ad649da941c23de50f356a2b5570c954b65150642bccdd66bf194d224b", size = 18454, upload-time = "2023-02-25T02:17:22.503Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/5b/fa/c9e82bbe1af6266adf08afb563905eb87cab83fde00a0a08963510621047/zipp-3.15.0-py3-none-any.whl", hash = "sha256:48904fc76a60e542af151aded95726c1a5c34ed43ab4134b597665c86d7ad556", size = 6758, upload-time = "2023-02-25T02:17:20.807Z" },
-]
-
-[[package]]
-name = "zipp"
-version = "3.20.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.8.*'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/54/bf/5c0000c44ebc80123ecbdddba1f5dcd94a5ada602a9c225d84b5aaa55e86/zipp-3.20.2.tar.gz", hash = "sha256:bc9eb26f4506fda01b81bcde0ca78103b6e62f991b381fec825435c836edbc29", size = 24199, upload-time = "2024-09-13T13:44:16.101Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/62/8b/5ba542fa83c90e09eac972fc9baca7a88e7e7ca4b221a89251954019308b/zipp-3.20.2-py3-none-any.whl", hash = "sha256:a817ac80d6cf4b23bf7f2828b7cabf326f15a001bea8b1f9b49631780ba28350", size = 9200, upload-time = "2024-09-13T13:44:14.38Z" },
-]
-
-[[package]]
-name = "zipp"
-version = "3.23.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.11.*'",
-    "python_full_version == '3.10.*'",
-    "python_full_version > '3.9' and python_full_version < '3.10'",
-    "python_full_version == '3.9'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e3/02/0f2892c661036d50ede074e376733dca2ae7c6eb617489437771209d4180/zipp-3.23.0.tar.gz", hash = "sha256:a07157588a12518c9d4034df3fbbee09c814741a33ff63c05fa29d26a2404166", size = 25547, upload-time = "2025-06-08T17:06:39.4Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2e/54/647ade08bf0db230bfea292f893923872fd20be6ac6f53b2b936ba839d75/zipp-3.23.0-py3-none-any.whl", hash = "sha256:071652d6115ed432f5ce1d34c336c0adfd6a884660d1e9712a256d3d3bd4b14e", size = 10276, upload-time = "2025-06-08T17:06:38.034Z" },
+    { url = "https://files.pythonhosted.org/packages/82/1a/ac67760425f2477b1da593b347db66d474130747e6e5285d08c7f2d5884a/zipp-3.19.1-py3-none-any.whl", hash = "sha256:2828e64edb5386ea6a52e7ba7cdb17bb30a73a858f5eb6eb93d8d36f5ea26091", size = 8951, upload-time = "2024-05-31T16:39:19.68Z" },
 ]
