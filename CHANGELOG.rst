@@ -2,6 +2,14 @@ Changelog
 ---------
 
 
+Unreleased
+++++++++++
+
+* **[Fixed]** 修复 ``neutral_tone_with_five=True`` 时未原样返回没有拼音的汉字的问题：
+  ``Style.TONE2`` 下会抛出 ``TypeError`` 异常， ``Style.TONE3`` 下会多出一个 ``5`` ，
+  例如 ``𠮷`` 输出 ``𠮷5`` 。
+
+
 `0.56.0`_ (2026-12-20)
 +++++++++++++++++++++++++
 

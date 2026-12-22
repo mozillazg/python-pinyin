@@ -99,3 +99,17 @@ def test_neutral_tone_with_5_many_cases(
     assert lazy_pinyin(
         input, style=style, neutral_tone_with_five=True,
         v_to_u=True) == expected_new
+
+
+@mark.parametrize('style,expected', [
+    [Style.TONE2, ['𠮷', 'ha3o', 'le5']],
+    [Style.TONE3, ['𠮷', 'hao3', 'le5']],
+])
+def test_neutral_tone_with_5_no_pinyin_han(style, expected):
+    # 𠮷 是汉字，但是没有拼音数据，应该原样返回
+    assert my_pinyin.lazy_pinyin('𠮷好了', style=style) == expected
+    assert lazy_pinyin(
+        '𠮷好了', style=style, neutral_tone_with_five=True) == expected
+    assert lazy_pinyin(
+        '𠮷', style=style, neutral_tone_with_five=True,
+        errors=lambda x: '?') == ['?']
