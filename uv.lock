@@ -89,6 +89,12 @@ wheels = [
 ]
 
 [[package]]
+name = "args"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e5/1c/b701b3f4bd8d3667df8342f311b3efaeab86078a840fb826bd204118cc6b/args-0.1.0.tar.gz", hash = "sha256:a785b8d837625e9b61c39108532d95b85274acd679693b71ebb5156848fcf814", size = 3048, upload-time = "2012-05-08T07:41:57.541Z" }
+
+[[package]]
 name = "aspy-yaml"
 version = "1.1.2"
 source = { registry = "https://pypi.org/simple" }
@@ -264,71 +270,8 @@ wheels = [
 
 [[package]]
 name = "bleach"
-version = "2.1.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '2.7'",
-]
-dependencies = [
-    { name = "html5lib" },
-    { name = "six", version = "1.13.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/eb/ea/58428609442130dc31d3a59010bf6cbd263a16c589d01d23b7c1e6997e3b/bleach-2.1.3.tar.gz", hash = "sha256:eb7386f632349d10d9ce9d4a838b134d4731571851149f9cc2c05a9a837a9a44", size = 60141, upload-time = "2018-03-05T21:37:47.77Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/b6/a8cffbb9ab4b62b557c22703163735210e9cd857d533740c64e1467d228e/bleach-2.1.3-py2.py3-none-any.whl", hash = "sha256:b8fa79e91f96c2c2cd9fd1f9eda906efb1b88b483048978ba62fef680e962b34", size = 28881, upload-time = "2018-03-05T21:37:45.946Z" },
-]
-
-[[package]]
-name = "bleach"
-version = "3.3.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-dependencies = [
-    { name = "packaging", version = "20.9", source = { registry = "https://pypi.org/simple" } },
-    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "webencodings" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/61/f0/39ba27d82f7f5c8b4a8002876ea0c3465bc8a0c067e043d9b1bcbb8bfb3e/bleach-3.3.1.tar.gz", hash = "sha256:306483a5a9795474160ad57fce3ddd1b50551e981eed8e15a582d34cef28aafa", size = 183687, upload-time = "2021-07-14T19:18:53.92Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/ae/9b9f28245f4570bbdd977dc73e024fbb19f781036734fa0502039bfc41b6/bleach-3.3.1-py2.py3-none-any.whl", hash = "sha256:ae976d7174bba988c0b632def82fdc94235756edfb14e6558a9c5be555c9fb78", size = 146600, upload-time = "2021-07-14T19:24:54.5Z" },
-]
-
-[[package]]
-name = "bleach"
-version = "4.1.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "packaging", version = "21.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "webencodings" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6a/a3/217842324374fd3fb33db0eb4c2909ccf3ecc5a94f458088ac68581f8314/bleach-4.1.0.tar.gz", hash = "sha256:0900d8b37eba61a802ee40ac0061f8c2b5dee29c1927dd1d233e075ebf5a71da", size = 195798, upload-time = "2021-08-25T14:58:31.434Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/cc/74d634e1e5659742973a23bb441404c53a7bedb6cd3962109ca5efb703e8/bleach-4.1.0-py2.py3-none-any.whl", hash = "sha256:4d2651ab93271d1129ac9cbc679f524565cc8a1b791909c4a51eac4446a15994", size = 157937, upload-time = "2021-08-25T15:14:13.732Z" },
-]
-
-[[package]]
-name = "bleach"
 version = "6.0.0"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.7.*'",
-]
 dependencies = [
     { name = "six", version = "1.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "webencodings" },
@@ -718,6 +661,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f0/c6/4fa536b2c0cd3edfb7ccf8469fa0f363ea67b7213a842b90909ca33dd851/charset_normalizer-3.4.4-cp39-cp39-win_arm64.whl", hash = "sha256:b5d84d37db046c5ca74ee7bb47dd6cbc13f80665fdde3e8040bdd3fb015ecb50", size = 100220, upload-time = "2025-10-14T04:42:30.632Z" },
     { url = "https://files.pythonhosted.org/packages/0a/4c/925909008ed5a988ccbb72dcc897407e5d6d3bd72410d69e051fc0c14647/charset_normalizer-3.4.4-py3-none-any.whl", hash = "sha256:7a32c560861a02ff789ad905a2fe94e3f840803362c84fecf1851cb4cf3dc37f", size = 53402, upload-time = "2025-10-14T04:42:31.76Z" },
 ]
+
+[[package]]
+name = "clint"
+version = "0.5.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "args" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3d/b4/41ecb1516f1ba728f39ee7062b9dac1352d39823f513bb6f9e8aeb86e26d/clint-0.5.1.tar.gz", hash = "sha256:05224c32b1075563d0b16d0015faaf9da43aa214e4a2140e51f08789e7a4c5aa", size = 29355, upload-time = "2015-08-25T16:11:19.237Z" }
 
 [[package]]
 name = "colorama"
@@ -1387,18 +1339,6 @@ wheels = [
 
 [[package]]
 name = "docutils"
-version = "0.15.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '2.7'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/93/22/953e071b589b0b1fee420ab06a0d15e5aa0c7470eb9966d60393ce58ad61/docutils-0.15.2.tar.gz", hash = "sha256:a2aeea129088da402665e92e0b25b04b073c04b2dce4ab65caaa38b7ce2e1a99", size = 1797388, upload-time = "2019-07-30T10:06:56.53Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/22/cd/a6aa959dca619918ccb55023b4cb151949c64d4d5d55b3f4ffd7eee0c6e8/docutils-0.15.2-py3-none-any.whl", hash = "sha256:6c4f696463b79f1fb8ba0c594b63840ebd41f059e92b31957c46b74a4599b6d0", size = 547604, upload-time = "2019-07-30T10:35:25.764Z" },
-]
-
-[[package]]
-name = "docutils"
 version = "0.16"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
@@ -1417,14 +1357,6 @@ resolution-markers = [
     "python_full_version >= '3.6.8' and python_full_version < '3.7'",
     "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
     "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/57/b1/b880503681ea1b64df05106fc7e3c4e3801736cf63deffc6fa7fc5404cf5/docutils-0.18.1.tar.gz", hash = "sha256:679987caf361a7539d76e584cbeddc311e3aee937877c87346f31debc63e9d06", size = 2043249, upload-time = "2021-11-23T17:49:42.043Z" }
 wheels = [
@@ -1593,19 +1525,6 @@ name = "futures"
 version = "3.4.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/56/99/75ceaebf317cb027319909ed09ee117388f0d53ba0880520952a0e8a8458/futures-3.4.0.tar.gz", hash = "sha256:3ec8ceecd1b85547aa7539c1db8d6b2a6245405de427e4780809b6f56a18fdd2", size = 27686, upload-time = "2022-10-31T21:40:32.078Z" }
-
-[[package]]
-name = "html5lib"
-version = "1.0.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six", version = "1.13.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "webencodings" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/85/3e/cf449cf1b5004e87510b9368e7a5f1acd8831c2d6691edd3c62a0823f98f/html5lib-1.0.1.tar.gz", hash = "sha256:66cb0dcfdbbc4f9c3ba1a63fdb511ffdbd4f513b2b6d81b80cd26ce6b3fb3736", size = 252959, upload-time = "2017-12-07T14:10:09.578Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a5/62/bbd2be0e7943ec8504b517e62bab011b4946e1258842bc159e5dfde15b96/html5lib-1.0.1-py2.py3-none-any.whl", hash = "sha256:20b159aa3badc9d5ee8f5c647e5efd02ed2a66ab8d354930bd9ff139fc1dc0a3", size = 117321, upload-time = "2017-12-07T14:10:04.239Z" },
-]
 
 [[package]]
 name = "id"
@@ -3402,37 +3321,6 @@ wheels = [
 
 [[package]]
 name = "pygments"
-version = "2.3.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '2.7'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/64/69/413708eaf3a64a6abb8972644e0f20891a55e621c6759e2c3f3891e05d63/Pygments-2.3.1.tar.gz", hash = "sha256:5ffada19f6203563680669ee7f53b64dabbeb100eb51b61996085e99c03b284a", size = 3124216, upload-time = "2018-12-16T16:31:24.687Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/13/e5/6d710c9cf96c31ac82657bcfb441df328b22df8564d58d0c4cd62612674c/Pygments-2.3.1-py2.py3-none-any.whl", hash = "sha256:e8218dd399a61674745138520d0d4cf2621d7e032439341bc3f647bff125818d", size = 849514, upload-time = "2018-12-16T16:31:17.799Z" },
-]
-
-[[package]]
-name = "pygments"
-version = "2.5.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/cb/9f/27d4844ac5bf158a33900dbad7985951e2910397998e85712da03ce125f0/Pygments-2.5.2.tar.gz", hash = "sha256:98c8aa5a9f778fcd1026a17361ddaf7330d1b7c62ae97c3bb0ae73e0b9b6b0fe", size = 20263984, upload-time = "2019-11-29T05:27:46.857Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/39/32da3184734730c0e4d3fa3b2b5872104668ad6dc1b5a73d8e477e5fe967/Pygments-2.5.2-py2.py3-none-any.whl", hash = "sha256:2a3fe295e54a20164a9df49c75fa58526d3be48e14aceba6d6b1e8ac0bfd6f1b", size = 896106, upload-time = "2019-11-29T05:27:22.539Z" },
-]
-
-[[package]]
-name = "pygments"
 version = "2.11.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
@@ -3599,8 +3487,8 @@ dev = [
 ]
 release = [
     { name = "bumpversion" },
-    { name = "twine", version = "1.12.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7'" },
-    { name = "twine", version = "1.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.10'" },
+    { name = "twine", version = "1.8.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7'" },
+    { name = "twine", version = "1.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.7' and python_full_version < '3.10'" },
     { name = "twine", version = "6.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "wheel", version = "0.30.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7'" },
     { name = "wheel", version = "0.37.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.7'" },
@@ -4305,77 +4193,13 @@ wheels = [
 
 [[package]]
 name = "readme-renderer"
-version = "24.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '2.7'",
-]
-dependencies = [
-    { name = "bleach", version = "2.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "docutils", version = "0.15.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "pygments", version = "2.3.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "six", version = "1.13.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/44/de/a567140b13a0fc8d3b04d85a510b5a7d9869b44b2939fa8ac07c5e421485/readme_renderer-24.0.tar.gz", hash = "sha256:bb16f55b259f27f75f640acf5e00cf897845a8b3e4731b5c1a436e4b8529202f", size = 24038, upload-time = "2018-10-27T17:44:17.839Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/7e/d1aae793900f36b097cbfcc5e70eef82b5b56423a6c52a36dce51fedd8f0/readme_renderer-24.0-py2.py3-none-any.whl", hash = "sha256:c8532b79afc0375a85f10433eca157d6b50f7d6990f337fa498c96cd4bfc203d", size = 15456, upload-time = "2018-10-27T17:44:16.447Z" },
-]
-
-[[package]]
-name = "readme-renderer"
-version = "30.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-dependencies = [
-    { name = "bleach", version = "3.3.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "docutils", version = "0.16", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
-    { name = "docutils", version = "0.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.5.*'" },
-    { name = "pygments", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.5.*'" },
-    { name = "pygments", version = "2.11.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/cb/a5/9d2333bd020bb1979ba51ab5acf59d77559951405e024e49576b5bee1a90/readme_renderer-30.0.tar.gz", hash = "sha256:8299700d7a910c304072a7601eafada6712a5b011a20139417e1b1e9f04645d8", size = 27065, upload-time = "2021-09-30T12:41:34.951Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d1/de/dbce4036189641c51d2114da1cbdfeceb81e406b29e7a4ecd260140f9be3/readme_renderer-30.0-py2.py3-none-any.whl", hash = "sha256:3286806450d9961d6e3b5f8a59f77e61503799aca5155c8d8d40359b4e1e1adc", size = 15850, upload-time = "2021-09-30T12:41:34.019Z" },
-]
-
-[[package]]
-name = "readme-renderer"
-version = "34.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-]
-dependencies = [
-    { name = "bleach", version = "4.1.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "docutils", version = "0.18.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "pygments", version = "2.14.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/52/c5/6c090aad067a6f05681367fc33ab2c8d571a3739405bec60f7ba486e83de/readme_renderer-34.0.tar.gz", hash = "sha256:dfb4d17f21706d145f7473e0b61ca245ba58e810cf9b2209a48239677f82e5b0", size = 28835, upload-time = "2022-03-11T20:12:22.659Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/40/df/a8d87511e806e4c5311d521140a51c34e5ab13e760cd739fc3b89495012d/readme_renderer-34.0-py3-none-any.whl", hash = "sha256:262510fe6aae81ed4e94d8b169077f325614c0b1a45916a80442c6576264a9c2", size = 16928, upload-time = "2022-03-11T20:12:21.031Z" },
-]
-
-[[package]]
-name = "readme-renderer"
 version = "37.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version == '3.7.*'",
 ]
 dependencies = [
-    { name = "bleach", version = "6.0.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "bleach" },
     { name = "docutils", version = "0.19", source = { registry = "https://pypi.org/simple" } },
     { name = "pygments", version = "2.17.2", source = { registry = "https://pypi.org/simple" } },
 ]
@@ -5377,25 +5201,21 @@ wheels = [
 
 [[package]]
 name = "tqdm"
-version = "4.52.0"
+version = "4.66.3"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '2.7'",
+dependencies = [
+    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9f/30/8c8015735a54e13444a3d4982a7a9538bde27f8b3bd35203f9e920f0d78c/tqdm-4.52.0.tar.gz", hash = "sha256:18d6a615aedd09ec8456d9524489dab330af4bd5c2a14a76eb3f9a0e14471afe", size = 180391, upload-time = "2020-11-16T14:19:13.746Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/03/00/6a9b3aedb0b60a80995ade30f718f1a9902612f22a1aaf531c85a02987f7/tqdm-4.66.3.tar.gz", hash = "sha256:23097a41eba115ba99ecae40d06444c15d1c0c698d527a01c6c8bd1c5d0647e5", size = 169551, upload-time = "2024-05-02T21:44:05.084Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dc/7e/bc84ebdb47cfc1f643d026570cb24dd40c2b7a29e167ea101f1702717658/tqdm-4.52.0-py2.py3-none-any.whl", hash = "sha256:80d9d5165d678dbd027dd102dfb99f71bf05f333b61fb761dbba13b4ab719ead", size = 71328, upload-time = "2020-11-16T14:19:11.069Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/ad/7d47bbf2cae78ff79f29db0bed5016ec9c56b212a93fca624bb88b551a7c/tqdm-4.66.3-py3-none-any.whl", hash = "sha256:4f41d54107ff9a223dca80b53efe4fb654c67efaba7f47bada3ee9d50e05bd53", size = 78374, upload-time = "2024-05-02T21:44:01.541Z" },
 ]
 
 [[package]]
-name = "tqdm"
-version = "4.64.1"
+name = "twine"
+version = "1.8.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version > '3.9' and python_full_version < '3.10'",
-    "python_full_version == '3.9'",
-    "python_full_version == '3.8.*'",
-    "python_full_version == '3.7.*'",
     "python_full_version >= '3.6.8' and python_full_version < '3.7'",
     "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
     "python_full_version >= '3.6' and python_full_version < '3.6.1'",
@@ -5408,36 +5228,25 @@ resolution-markers = [
     "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
     "python_full_version == '2.7.*' and sys_platform == 'win32'",
     "python_full_version == '2.7.*' and sys_platform != 'win32'",
-]
-dependencies = [
-    { name = "colorama", version = "0.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.4.*' and sys_platform == 'win32'" },
-    { name = "colorama", version = "0.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.4.*' and sys_platform == 'win32'" },
-    { name = "importlib-resources", version = "3.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.10'" },
-    { name = "importlib-resources", version = "5.2.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c1/c2/d8a40e5363fb01806870e444fc1d066282743292ff32a9da54af51ce36a2/tqdm-4.64.1.tar.gz", hash = "sha256:5f4f682a004951c1b450bc753c710e9280c5746ce6ffedee253ddbcbf54cf1e4", size = 169599, upload-time = "2022-09-03T11:10:30.943Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/47/bb/849011636c4da2e44f1253cd927cfb20ada4374d8b3a4e425416e84900cc/tqdm-4.64.1-py2.py3-none-any.whl", hash = "sha256:6fee160d6ffcd1b1c68c65f14c829c22832bc401726335ce92c52d395944a6a1", size = 78468, upload-time = "2022-09-03T11:10:27.148Z" },
-]
-
-[[package]]
-name = "twine"
-version = "1.12.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
     "python_full_version < '2.7'",
 ]
 dependencies = [
-    { name = "pkginfo", version = "1.8.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "readme-renderer", version = "24.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "argparse", marker = "python_full_version < '2.7' or python_full_version >= '3.7'" },
+    { name = "clint" },
+    { name = "pkginfo", version = "1.8.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.7'" },
+    { name = "pkginfo", version = "1.8.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.6'" },
+    { name = "pkginfo", version = "1.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
     { name = "requests", version = "2.15.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "requests-toolbelt", version = "0.9.1", source = { registry = "https://pypi.org/simple" } },
-    { name = "setuptools", version = "36.8.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "tqdm", version = "4.52.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "requests-toolbelt", version = "0.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.7'" },
+    { name = "requests-toolbelt", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.7'" },
+    { name = "setuptools", version = "36.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '2.7' or python_full_version >= '3.7'" },
+    { name = "setuptools", version = "44.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '2.7' and python_full_version < '3.5'" },
+    { name = "setuptools", version = "50.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
+    { name = "setuptools", version = "59.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/29/4d/801bbad5968e674c1ca047118025243a475f986a6f5b3ca36e5afece0f9f/twine-1.12.1.tar.gz", hash = "sha256:7d89bc6acafb31d124e6e5b295ef26ac77030bf098960c2a4c4e058335827c5c", size = 69659, upload-time = "2018-09-24T18:41:53.542Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e4/fc/735c94592f63ac511bd694019910bf484bb38c7ae874b2726d3aca82f897/twine-1.8.1.tar.gz", hash = "sha256:68b663691a947b844f92853c992d42bb68b6333bffc9ab7f661346b001c1da82", size = 32170, upload-time = "2016-08-08T15:02:43.837Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/7f/92c7083b66bc7ed32940cc0e25ae070c033d384d158617635222e7a08e92/twine-1.12.1-py2.py3-none-any.whl", hash = "sha256:fad6f1251195f7ddd1460cb76d6ea106c93adb4e56c41e0da79658e56e547d2c", size = 34070, upload-time = "2018-09-24T18:41:52.128Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/5c/32f9f59cb3adb1d7f30c558f43ca1739dddd50961f0121dcaa7c4f4a6b46/twine-1.8.1-py2.py3-none-any.whl", hash = "sha256:3202d943a144962a821d9c5e92e07f9442dbbe6d6f18eae74e2a725b9980c559", size = 26547, upload-time = "2016-08-08T15:02:38.734Z" },
 ]
 
 [[package]]
@@ -5449,35 +5258,17 @@ resolution-markers = [
     "python_full_version == '3.9'",
     "python_full_version == '3.8.*'",
     "python_full_version == '3.7.*'",
-    "python_full_version >= '3.6.8' and python_full_version < '3.7'",
-    "python_full_version >= '3.6.1' and python_full_version < '3.6.8'",
-    "python_full_version >= '3.6' and python_full_version < '3.6.1'",
-    "python_full_version == '3.5.*'",
-    "python_full_version == '3.4.*' and sys_platform == 'win32'",
-    "python_full_version == '3.4.*' and sys_platform != 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform == 'win32'",
-    "python_full_version >= '3' and python_full_version < '3.4' and sys_platform != 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform == 'win32'",
-    "python_full_version >= '2.8' and python_full_version < '3' and sys_platform != 'win32'",
-    "python_full_version == '2.7.*' and sys_platform == 'win32'",
-    "python_full_version == '2.7.*' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "pkginfo", version = "1.8.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.10'" },
-    { name = "pkginfo", version = "1.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.6' and python_full_version < '3.10'" },
-    { name = "readme-renderer", version = "30.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.6' or python_full_version >= '3.10'" },
-    { name = "readme-renderer", version = "34.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "readme-renderer", version = "37.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "pkginfo", version = "1.10.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "readme-renderer", version = "37.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8' or python_full_version >= '3.10'" },
     { name = "readme-renderer", version = "43.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.8' and python_full_version < '3.10'" },
     { name = "requests", version = "2.15.1", source = { registry = "https://pypi.org/simple" } },
     { name = "requests-toolbelt", version = "1.0.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "setuptools", version = "44.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.5' or python_full_version >= '3.10'" },
-    { name = "setuptools", version = "50.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.5.*'" },
-    { name = "setuptools", version = "59.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.6.*'" },
-    { name = "setuptools", version = "68.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.7.*'" },
+    { name = "setuptools", version = "68.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8' or python_full_version >= '3.10'" },
     { name = "setuptools", version = "75.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.8.*'" },
     { name = "setuptools", version = "80.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
-    { name = "tqdm", version = "4.64.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "tqdm" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ff/57/3f42ab50113b4b418eda2e7bc68843206b9bafe00bd856e48e0f7b1dce1a/twine-1.15.0.tar.gz", hash = "sha256:a3d22aab467b4682a22de4a422632e79d07eebd07ff2a7079effb13f8a693787", size = 139576, upload-time = "2019-09-17T15:42:12.726Z" }
 wheels = [
