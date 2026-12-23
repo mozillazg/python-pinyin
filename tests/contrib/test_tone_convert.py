@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
+import unicodedata
+
 from pytest import mark
 
 from pypinyin import pinyin_dict
@@ -23,6 +25,14 @@ from pypinyin.contrib.tone_convert import (
     to_finals_tone2,
     to_finals_tone3,
 )
+
+
+@mark.parametrize('syllable', ['zhōng', 'nǚ', 'm̄', 'ma'])
+def test_decomposed_tone_marks(syllable):
+    decomposed = unicodedata.normalize('NFD', syllable)
+    assert to_tone3(decomposed) == to_tone3(syllable)
+    assert to_tone3(decomposed, v_to_u=True) == to_tone3(syllable, v_to_u=True)
+    assert to_normal(decomposed) == to_normal(syllable)
 
 
 @mark.parametrize('pinyin,result', [
