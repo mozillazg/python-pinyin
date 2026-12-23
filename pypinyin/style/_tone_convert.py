@@ -132,6 +132,8 @@ def to_tone3(pinyin, v_to_u=False, neutral_tone_with_five=False, **kwargs):
       >>> from pypinyin.contrib.tone_convert import to_tone3
       >>> to_tone3('zhōng')
       'zhong1'
+      >>> to_tone3('zho\u0304ng')  # 分解形式的声调符号
+      'zhong1'
       >>> to_tone3('zho1ng')
       'zhong1'
       >>> to_tone3('shang')

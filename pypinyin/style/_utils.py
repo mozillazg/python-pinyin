@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
 
+import unicodedata
+
 from pypinyin.standard import convert_finals
 from pypinyin.style._constants import (
     _INITIALS, _INITIALS_NOT_STRICT, _FINALS,
@@ -73,6 +75,7 @@ def replace_symbol_to_number(pinyin):
         return PHONETIC_SYMBOL_DICT[symbol]
 
     # 替换拼音中的带声调字符
+    pinyin = unicodedata.normalize('NFC', pinyin)
     value = RE_PHONETIC_SYMBOL.sub(_replace, pinyin)
     for symbol, to in PHONETIC_SYMBOL_DICT_KEY_LENGTH_NOT_ONE.items():
         value = value.replace(symbol, to)
