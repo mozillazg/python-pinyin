@@ -62,11 +62,15 @@ class NeutralToneWith5Mixin(object):
         if _re_number.search(converted_pinyin):
             return converted_pinyin
 
+        # 找到应该在哪个字母上标声调
+        mark_index = right_mark_index(converted_pinyin)
+        # 没有可以标声调的字母，说明不是拼音（比如没有拼音数据的汉字），跳过
+        if mark_index is None:
+            return converted_pinyin
+
         if style in self.NUMBER_AT_END:
             return '{}5'.format(converted_pinyin)
 
-        # 找到应该在哪个字母上标声调
-        mark_index = right_mark_index(converted_pinyin)
         before = converted_pinyin[:mark_index + 1]
         after = converted_pinyin[mark_index + 1:]
 
