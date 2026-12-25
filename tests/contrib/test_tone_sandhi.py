@@ -43,6 +43,12 @@ my_pinyin = Pinyin(MyConverter())
     # 【一】 变调
     [['一个'], ['yi1', 'ge4'], ['yi2', 'ge4']],
     [['一定'], ['yi1', 'di4ng'], ['yi2', 'di4ng']],
+    [['一共'], ['yi1', 'go4ng'], ['yi2', 'go4ng']],
+    [['一份'], ['yi1', 'fe4n'], ['yi2', 'fe4n']],
+    [['一个巴掌拍不响'],
+     ['yi1', 'ge4', 'ba1', 'zha3ng', 'pa1i', 'bu4', 'xia3ng'],
+     ['yi2', 'ge4', 'ba1', 'zha3ng', 'pa1i', 'bu4', 'xia3ng']],
+    [['一代楷模'], ['yi1', 'da4i', 'ka3i', 'mo2'], ['yi2', 'da4i', 'ka3i', 'mo2']],
     [['一天'], ['yi1', 'tia1n'], ['yi4', 'tia1n']],
     [['一年'], ['yi1', 'nia2n'], ['yi4', 'nia2n']],
     [['一起'], ['yi1', 'qi3'], ['yi4', 'qi3']],
