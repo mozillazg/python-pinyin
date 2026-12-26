@@ -98,17 +98,23 @@ def main():
 
 
 def _run():
+    args = sys.argv[1:]
+    parser = get_parser()
+    option_args = args[:args.index('--')] if '--' in args else args
+    if any(option in option_args
+           for option in ('-h', '--help', '-V', '--version')):
+        # argparse exits for informational options without needing input text.
+        parser.parse_args(args)
+
     # read hans from stdin
     if not sys.stdin.isatty():
         pipe_data = sys.stdin.read().strip()
     else:
         pipe_data = ''
-    args = sys.argv[1:]
     if pipe_data:
         args.append(pipe_data)
 
     # 获取命令行选项和参数
-    parser = get_parser()
     options = parser.parse_args(args)
     if PY2:
         hans = [

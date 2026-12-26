@@ -42,6 +42,32 @@ def test_runner_custom():
     assert options.hans == ['你好啊']
 
 
+@mark.parametrize('option', ['-h', '--help', '-V', '--version'])
+def test_runner_information_does_not_read_stdin(redirected, monkeypatch, option):
+    class UnreadableInput(io.StringIO):
+        def read(self, *args):
+            raise AssertionError('informational options must not read stdin')
+
+    monkeypatch.setattr(sys, 'stdin', UnreadableInput())
+    monkeypatch.setattr(sys, 'argv', ['pypinyin', option])
+
+    with raises(SystemExit) as caught:
+        runner.main()
+
+    assert caught.value.code == 0
+    assert redirected[0].getvalue()
+
+
+@mark.parametrize('text', ['--help', '--version'])
+def test_runner_information_after_end_of_options_is_text(
+        redirected, monkeypatch, text):
+    monkeypatch.setattr(sys, 'argv', ['pypinyin', '--', text])
+
+    runner.main()
+
+    assert redirected[0].getvalue() == text + '\n'
+
+
 @fixture
 def redirected(monkeypatch):
     """把标准输入输出重定向到调用者自己的流。"""

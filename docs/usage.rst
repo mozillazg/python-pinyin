@@ -223,6 +223,9 @@ pypinyin
 
 程序内置了一个命令行工具 ``pypinyin`` :
 
+使用 ``--help`` 或 ``--version`` 时会直接输出帮助或版本信息，
+无需等待标准输入结束。位于 ``--`` 之后的内容仍作为待转换文本处理。
+
 .. code-block:: console
 
     $ pypinyin 音乐
