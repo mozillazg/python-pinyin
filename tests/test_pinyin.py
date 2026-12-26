@@ -75,6 +75,51 @@ def test_pinyin_initials():
         [['ong1'], ['in1']]
 
 
+@pytest.mark.parametrize('style, expected', [
+    (INITIALS, ['n', 'h', '\n', 'sh', 'j', '\n']),
+    (FINALS, ['i', 'ao', '\n', 'i', 'ie', '\n']),
+    (BOPOMOFO, ['ㄋㄧˇ', 'ㄏㄠˇ', '\n', 'ㄕˋ', 'ㄐㄧㄝˋ', '\n']),
+    (TONE2, ['ni3', 'ha3o', '\n', 'shi4', 'jie4', '\n']),
+    (TONE3, ['ni3', 'hao3', '\n', 'shi4', 'jie4', '\n']),
+])
+def test_pinyin_presegmented_lines(style, expected):
+    hans = ['你好\n', '世界\n']
+    assert lazy_pinyin(
+        hans, style=style, neutral_tone_with_five=True) == expected
+    assert pinyin(
+        hans, style=style, neutral_tone_with_five=True) == [
+            [item] for item in expected]
+
+
+def test_pinyin_presegmented_line_errors():
+    hans = ['你好\n']
+    assert lazy_pinyin(hans, style=INITIALS, errors='ignore') == ['n', 'h']
+    assert lazy_pinyin(
+        hans, style=BOPOMOFO, errors='replace') == ['ㄋㄧˇ', 'ㄏㄠˇ', 'a']
+
+
+def test_pinyin_presegmented_line_callback():
+    hans = ['你好\n']
+
+    def line_break(chars):
+        assert chars == '\n'
+        return ['line', 'break']
+
+    assert pinyin(hans, style=INITIALS, errors=line_break) == [
+        ['n'], ['h'], ['line'], ['break']]
+    with pytest.raises(PinyinNotFoundException):
+        lazy_pinyin(hans, errors='exception')
+
+
+@pytest.mark.parametrize('hans, expected', [
+    (['你好\r\n', '\n', '世界'], ['n', 'h', '\r\n', '\n', 'sh', 'j']),
+    (['你好abc\n', '世界'], ['n', 'h', 'abc\n', 'sh', 'j']),
+    (['你好', '世界'], ['n', 'h', 'sh', 'j']),
+])
+def test_pinyin_presegmented_line_boundaries(hans, expected):
+    assert lazy_pinyin(hans, style=INITIALS) == expected
+
+
 def test_pinyin_finals():
     """只包含韵母的词语"""
     hans = '嗷嗷'

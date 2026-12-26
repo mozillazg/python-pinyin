@@ -29,7 +29,7 @@ if not os.environ.get('PYPINYIN_NO_DICT_COPY'):
 # 匹配使用数字标识声调的字符的正则表达式
 RE_TONE2 = re.compile(r'([aeoiuvnm])([1-4])$')
 
-# 有拼音的汉字
+# 有拼音的汉字（使用 \Z，避免 $ 在结尾换行符之前匹配）
 if SUPPORT_UCS4:
     RE_HANS = re.compile(
         r'^(?:['
@@ -54,7 +54,7 @@ if SUPPORT_UCS4:
         r'\U00030EDD'
         r'\U00030EDE'
         r'\U00031350-\U00032389'
-        r'])+$'
+        r'])+\Z'
     )
 else:
     RE_HANS = re.compile(
@@ -65,7 +65,7 @@ else:
         r'\u3400-\u4dbf'           # CJK扩展A:[3400-4DBF]
         r'\u4e00-\u9fff'           # CJK基本:[4E00-9FFF]
         r'\uf900-\ufaff'           # CJK兼容:[F900-FAFF]
-        r'])+$'
+        r'])+\Z'
     )
 
 
