@@ -528,6 +528,10 @@ def test_heteronym_and_style_phrase(kwargs, result):
     assert pinyin(hans, **kwargs) == result
 
 
+def test_strict_initials_exclude_syllabic_m():
+    assert pinyin('嘸', heteronym=True, style=INITIALS) == [['f']]
+
+
 def test_m4():
     # U+5463: ḿ,móu,m̀  # 呣
     han = '呣'

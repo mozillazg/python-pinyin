@@ -20,6 +20,11 @@ def get_initials(pinyin, strict):
     :rtype: unicode
     """
     if strict:
+        # A syllabic m, n or ng is not an initial. Numeric and combining
+        # tone marks can leave an otherwise apparent initial at the start.
+        if len(pinyin) <= 3 and pinyin.startswith(('m', 'n')):
+            if replace_symbol_to_no_symbol(pinyin) in ('m', 'n', 'ng'):
+                return ''
         _initials = _INITIALS
     else:
         _initials = _INITIALS_NOT_STRICT
