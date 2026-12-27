@@ -90,5 +90,7 @@ def test_tone_sandhi(han, normal_output, sandhi_output):
 def test_ignored_characters_preserve_sandhi_positions(han, expected, errors):
     assert my_pinyin.lazy_pinyin([han], style=Style.TONE3,
                                  errors=errors) == expected
+    assert my_pinyin.pinyin([han], style=Style.TONE3,
+                            errors=errors) == [[x] for x in expected]
     assert lazy_pinyin([han], style=Style.TONE3, errors=errors,
                        tone_sandhi=True) == expected
