@@ -198,7 +198,6 @@ _convert_table = [
     ['lu', 'lu'],
     ['lü', 'lü'],
     ['luan', 'luan'],
-    ['luan', 'lüan'],
     ['lue', 'lüeh'],
     ['lun', 'lun'],
     ['long', 'lung'],
@@ -409,7 +408,7 @@ _convert_table = [
     ['yun', 'yün'],
     ['yong', 'yung'],
 
-    ['chua', 'ch`ua'],
+    ['chua', 'ch\'ua'],
     ['dei', 'tei'],
     ['den', 'ten'],
     ['diang', 'tiang'],

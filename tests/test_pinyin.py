@@ -595,6 +595,7 @@ def test_m_e(han, style, expect):
     ['威妥玛拼音', ['wei', "t'o", 'ma', "p'in", 'yin']],
     ['铁', ["t'ieh"]],
     ['贴', ["t'ieh"]],
+    ['欻', ["ch'ua"]],
 ])
 def test_wadegiles(han, expect):
     got = lazy_pinyin(han, style=Style.WADEGILES)
