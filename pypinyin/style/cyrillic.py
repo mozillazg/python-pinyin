@@ -44,7 +44,7 @@ CYRILLIC_REPLACE = (
     (re.compile(r'ia'), 'A'),
     (re.compile(r'(.*[^h])n([^g]?)$'), '\\1nM\\2'),
     (re.compile(r'(.*[^h])ng(.?)$'), '\\1n\\2'),
-    (re.compile(r'^v(\d?$)'), 'vI'),
+    (re.compile(r'^v(\d?)$'), 'vI\\1'),
 )
 CYRILLIC_TABLE = dict(zip(
     u'abwgdEOrZiIklmnopRstufhqcCSHTMUevAV',
