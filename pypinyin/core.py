@@ -94,7 +94,8 @@ class Pinyin(object):
                     isinstance(self._converter, ToneSandhiMixin):
                 han_list = []
                 for h in hans:
-                    if not RE_HANS.match(h):
+                    match = RE_HANS.match(h)
+                    if not match or match.end() != len(h):
                         han_list.extend(self.seg(h))
                     else:
                         han_list.append(h)
@@ -193,7 +194,6 @@ class Pinyin(object):
 
 
 _default_convert = DefaultConverter()
-_default_pinyin = Pinyin(_default_convert)
 
 
 def to_fixed(pinyin, style, strict=True):
@@ -288,7 +288,7 @@ def slug(hans, style=Style.NORMAL, heteronym=False, separator='-',
 
     :param hans: 汉字字符串( ``'你好吗'`` )或列表( ``['你好', '吗']`` ).
                  可以使用自己喜爱的分词模块对字符串进行分词处理,
-                 只需将经过分词处理的字符串列表传进来就可以了。
+                 传入列表时会保留纯汉字词条的分词结果，与 :py:func:`pinyin` 一致。
     :type hans: unicode 字符串或字符串列表
     :param style: 指定拼音风格，默认是 :py:attr:`~pypinyin.Style.NORMAL` 风格。
                   更多拼音风格详见 :class:`~pypinyin.Style`
@@ -316,14 +316,9 @@ def slug(hans, style=Style.NORMAL, heteronym=False, separator='-',
       >>> pypinyin.slug('中国人', style=Style.CYRILLIC)
       'чжун1-го2-жэнь2'
     """
-    return separator.join(
-        chain(
-            *_default_pinyin.pinyin(
-                hans, style=style, heteronym=heteronym,
-                errors=errors, strict=strict
-            )
-        )
-    )
+    pys = pinyin(hans, style=style, heteronym=heteronym,
+                 errors=errors, strict=strict)
+    return separator.join(chain.from_iterable(pys))
 
 
 def lazy_pinyin(hans, style=Style.NORMAL, errors='default', strict=True,
