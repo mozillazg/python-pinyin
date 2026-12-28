@@ -12,6 +12,7 @@ from pypinyin import (
     BOPOMOFO, BOPOMOFO_FIRST, CYRILLIC, CYRILLIC_FIRST, Style
 )
 from pypinyin.compat import SUPPORT_UCS4
+from pypinyin.constants import PHRASES_DICT
 from pypinyin.core import seg
 from pypinyin.exceptions import PinyinNotFoundException
 from pypinyin.style.wadegiles import to_wade_glides
@@ -190,6 +191,14 @@ def test_custom_pinyin_dict2_tone2():
     load_phrases_dict({'同行': [['to4ng'], ['ku1']]}, style='tone2')
     assert lazy_pinyin(['同行'], style=TONE2) == ['to4ng', 'ku1']
     assert pinyin('同行') == [['tòng'], ['kū']]
+
+
+def test_custom_phrase_tone2_multiple_readings(monkeypatch):
+    # Use the existing phrase and restore its previous entry after the test.
+    monkeypatch.setitem(PHRASES_DICT, '同行', [['tóng'], ['háng']])
+    load_phrases_dict({'同行': [['to2ng'], ['xi2ng', 'ha2ng']]}, style='tone2')
+    assert pinyin(['同行'], heteronym=True) == [['tóng'], ['xíng', 'háng']]
+    assert lazy_pinyin(['同行'], style=TONE) == ['tóng', 'xíng']
 
 
 def test_errors():
