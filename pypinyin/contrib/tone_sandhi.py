@@ -53,7 +53,6 @@ class ToneSandhiMixin(object):
         if '3' not in ''.join(tone2_pinyin_list):
             return pinyin_list
 
-        changed = False
         third_num = 0
         for pinyin in tone2_pinyin_list:
             if '3' in pinyin:
@@ -61,27 +60,14 @@ class ToneSandhiMixin(object):
             else:
                 third_num = 0
 
-        if third_num == 2:
-            for i, v in enumerate(tone2_pinyin_list):
-                if '3' in v:
-                    tone2_pinyin_list[i] = v.replace('3', '2')
-                    changed = True
-                    break
+        if third_num < 2:
+            return pinyin_list
 
-        elif third_num > 2:
-            n = 1
-            for i, v in enumerate(tone2_pinyin_list):
-                if '3' in v:
-                    if n == third_num:
-                        break
-                    tone2_pinyin_list[i] = v.replace('3', '2')
-                    changed = True
-                    n += 1
+        # 只处理词尾连续的三声，最后一个音节保留三声。
+        for i in range(-third_num, -1):
+            tone2_pinyin_list[i] = tone2_pinyin_list[i].replace('3', '2')
 
-        if changed:
-            return [[tone2_to_tone(x)] for x in tone2_pinyin_list]
-
-        return pinyin_list
+        return [[tone2_to_tone(x)] for x in tone2_pinyin_list]
 
     def _bu(self, han, pinyin_list):
         """
