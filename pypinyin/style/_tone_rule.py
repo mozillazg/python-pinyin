@@ -34,7 +34,7 @@ def right_mark_index(pinyin_no_tone):
         return pinyin_no_tone.index('u')
     if 'uei' in pinyin_no_tone:
         return pinyin_no_tone.index('i')
-    if 'uen' in pinyin_no_tone:
+    if pinyin_no_tone.endswith('uen'):  # ueng（翁）的声调标在 e 上
         return pinyin_no_tone.index('u')
 
     # 有 ɑ 不放过, 没 ɑ 找 o、e

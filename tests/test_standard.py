@@ -209,6 +209,8 @@ data_for_zero_consonant = [
     ['翁', dict(style=NORMAL), ['weng']],
     ['翁', dict(style=FINALS), ['ueng']],
     ['翁', dict(style=FINALS, strict=False), ['eng']],
+    ['翁', dict(style=FINALS_TONE), ['uēng']],
+    ['翁', dict(style=FINALS_TONE2), ['ue1ng']],
 
     ['武', dict(style=NORMAL), ['wu']],
     ['武', dict(style=NORMAL, strict=False), ['wu']],
