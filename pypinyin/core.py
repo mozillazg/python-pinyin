@@ -30,8 +30,6 @@ def load_single_dict(pinyin_dict, style='default'):
     else:
         PINYIN_DICT.update(pinyin_dict)
 
-    mmseg.retrain(mmseg.seg)
-
 
 def load_phrases_dict(phrases_dict, style='default'):
     """载入用户自定义的词语拼音库
@@ -40,6 +38,10 @@ def load_phrases_dict(phrases_dict, style='default'):
     :param style: phrases_dict 参数值的拼音库风格. 支持 'default', 'tone2'
     :type phrases_dict: dict
     """
+    # dict.update 也接受键值对迭代器，更新后还需要用词语训练分词器。
+    if not hasattr(phrases_dict, 'keys'):
+        phrases_dict = dict(phrases_dict)
+
     if style == 'tone2':
         for k, value in phrases_dict.items():
             v = [
@@ -50,7 +52,8 @@ def load_phrases_dict(phrases_dict, style='default'):
     else:
         PHRASES_DICT.update(phrases_dict)
 
-    mmseg.retrain(mmseg.seg)
+    # 分词器已包含原有词语的前缀，只需补充本次载入的词语。
+    mmseg.seg.train(phrases_dict.keys())
 
 
 class Pinyin(object):
