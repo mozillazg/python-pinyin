@@ -101,6 +101,22 @@ def test_runner_restores_streams_on_error(redirected, monkeypatch,
     assert logging.root.manager.disable == previous_disable
 
 
+@mark.parametrize('text,expected', [
+    ('重庆 银行', 'chóngqìng yínháng'),
+    ('重庆  银行！', 'chóngqìng  yínháng！'),
+    (' 重庆 A1 银行！ ', ' chóngqìng A1 yínháng！ '),
+    ('重庆\t银行', 'chóngqìng\tyínháng'),
+])
+def test_slug_preserves_whitespace(redirected, monkeypatch, text, expected):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', [
+        'pypinyin', '-f', 'slug', '--separator=', text,
+    ])
+    runner.main()
+    assert stdout.getvalue() == expected + '\n'
+    assert stderr.getvalue() == ''
+
+
 @mark.parametrize('args,output', [
     [['to-normal', 'yí,yì'], ['yi,yi', '\n']],
     [['to-tone', 'yi2,yi4'], ['yí,yì', '\n']],
