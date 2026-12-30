@@ -14,6 +14,7 @@ class Seg(object):
     def __init__(self, prefix_set, no_non_phrases=False):
         self._prefix_set = prefix_set
         self._no_non_phrases = no_non_phrases
+        self._trained_words = set()
 
     def cut(self, text):
         """分词
@@ -36,7 +37,8 @@ class Seg(object):
                 if word in self._prefix_set:
                     matched = word
                     # 检查当前匹配的词是否为有效词语
-                    if (not self._no_non_phrases) or word in PHRASES_DICT:
+                    if (not self._no_non_phrases or word in PHRASES_DICT
+                            or word in self._trained_words):
                         last_valid_word = word
                         last_valid_index = index + 1
                 else:
@@ -83,9 +85,17 @@ class Seg(object):
     def train(self, words):
         """训练分词器
 
+        严格模式下也会识别显式训练的完整词语，不会将其前缀视为词语。
+
         :param words: 词语列表
         """
-        self._prefix_set.train(words)
+        def iter_words():
+            for word in words:
+                if self._no_non_phrases and word not in PHRASES_DICT:
+                    self._trained_words.add(word)
+                yield word
+
+        self._prefix_set.train(iter_words())
 
 
 class PrefixSet(object):
