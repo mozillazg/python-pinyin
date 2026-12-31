@@ -99,7 +99,8 @@ class Pinyin(object):
                     else:
                         han_list.append(h)
             else:
-                han_list = chain(*(self.seg(x) for x in hans))
+                # 先消费本次分词结果，避免下一次分词复用同一个列表。
+                han_list = chain.from_iterable(self.seg(x) for x in hans)
 
         pys = []
         for words in han_list:
@@ -130,11 +131,9 @@ class Pinyin(object):
         :rtype: list
 
         """
-        return list(
-            chain(
-                *self.pinyin(
-                    hans, style=style, heteronym=False,
-                    errors=errors, strict=strict)))
+        return list(chain.from_iterable(
+            self.pinyin(hans, style=style, heteronym=False,
+                        errors=errors, strict=strict)))
 
     def pre_seg(self, hans, **kwargs):
         """对字符串进行分词前将调用 ``pre_seg`` 方法对未分词的字符串做预处理。
