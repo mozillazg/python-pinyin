@@ -286,7 +286,8 @@ def test_to_initials(pinyin, strict, result):
 
 
 @mark.parametrize('pinyin', [
-    'm̄', 'm̀', 'ḿ', 'ńg', 'm1', 'm4', 'n2g', 'ng2', 'm', 'n', 'ng',
+    'm̄', 'm̀', 'ḿ', 'm\u0301', 'm\u030c', 'ńg', 'n\u0301', 'n\u0301g',
+    'm1', 'm4', 'n2g', 'ng2', 'm', 'n', 'ng',
 ])
 def test_to_initials_strict_syllabic_nasals(pinyin):
     assert to_initials(pinyin) == ''
