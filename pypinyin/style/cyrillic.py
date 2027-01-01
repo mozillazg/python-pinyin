@@ -25,7 +25,7 @@ CYRILLIC_REPLACE = (
     (re.compile(r'^z'), 'qZ'),
     (re.compile(r'^x'), 's'),
     (re.compile(r'^sh'), 'S'),
-    (re.compile(r'([^CSdst])uo'), '\\1o'),
+    (re.compile(r'uo'), 'o'),
     (re.compile(r'^y(.*)$'), 'I\\1'),
     (re.compile(r'Iai'), 'AI'),
     (re.compile(r'Ia'), 'A'),

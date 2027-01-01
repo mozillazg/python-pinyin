@@ -346,6 +346,14 @@ data_for_update = [
     ['徐', {'style': FINALS}, ['v']],
     ['徐', {'style': BOPOMOFO}, ['ㄒㄩˊ']],
     ['徐', {'style': CYRILLIC}, ['сюй2']],
+    # uo 在所有声母后都写作 о
+    ['多', {'style': CYRILLIC}, ['до1']],
+    ['托', {'style': CYRILLIC}, ['то1']],
+    ['所', {'style': CYRILLIC}, ['со3']],
+    ['说', {'style': CYRILLIC}, ['шо1']],
+    ['绰', {'style': CYRILLIC}, ['чо4']],
+    ['桌', {'style': CYRILLIC}, ['чжо1']],
+    ['国', {'style': CYRILLIC}, ['го2']],
     # ń
     ['嗯', {'style': NORMAL}, ['n']],
     ['嗯', {'style': TONE}, ['ń']],
