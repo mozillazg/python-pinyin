@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
 import re
+import unicodedata
 
 from pypinyin import phonetic_symbol
+from pypinyin.compat import text_type
 from pypinyin.style._tone_rule import right_mark_index
 from pypinyin.style._constants import RE_TONE3, RE_TONE2
 from pypinyin.style.tone import converter
@@ -12,6 +14,13 @@ from pypinyin.style._utils import (
 )
 
 _re_number = re.compile(r'\d')
+
+
+def _normalize_numeric_tone(pinyin):
+    # Python 2 中的 ASCII 字节串保留原有转换行为。
+    if isinstance(pinyin, text_type):
+        return unicodedata.normalize('NFC', pinyin)
+    return pinyin
 
 
 def to_normal(pinyin, v_to_u=False):
@@ -423,6 +432,7 @@ def tone2_to_normal(tone2, v_to_u=False):
       >>> tone2_to_normal('lüe4', v_to_u=True)
       'lüe'
     """
+    tone2 = _normalize_numeric_tone(tone2)
     s = _re_number.sub('', tone2)
     s = _v_to_u(s, v_to_u)
     return _fix_v_u(tone2, s, v_to_u=v_to_u)
@@ -441,6 +451,7 @@ def tone2_to_tone(tone2):
       >>> tone2_to_tone('zho1ng')
       'zhōng'
     """
+    tone2 = _normalize_numeric_tone(tone2)
     regex = re.compile(RE_TONE2.pattern.replace('$', ''))
     d = phonetic_symbol.phonetic_symbol_reverse
     string = tone2.replace('ü', 'v').replace('5', '').replace('0', '')
@@ -471,6 +482,7 @@ def tone2_to_tone3(tone2, v_to_u=False):
       >>> tone2_to_tone3('lüe4', v_to_u=True)
       'lüe4'
     """
+    tone2 = _normalize_numeric_tone(tone2)
     tone3 = RE_TONE3.sub(r'\1\3\2', tone2)
     return _fix_v_u(tone2, tone3, v_to_u=v_to_u)
 
@@ -494,6 +506,7 @@ def tone3_to_normal(tone3, v_to_u=False):
       >>> tone3_to_normal('lüe4', v_to_u=True)
       'lüe'
     """
+    tone3 = _normalize_numeric_tone(tone3)
     s = _re_number.sub('', tone3)
     s = _v_to_u(s, v_to_u)
     return _fix_v_u(tone3, s, v_to_u=v_to_u)
@@ -539,6 +552,7 @@ def tone3_to_tone2(tone3, v_to_u=False):
       >>> tone3_to_tone2('lve', v_to_u=True)
       'lüe'
     """
+    tone3 = _normalize_numeric_tone(tone3)
     no_number_tone3 = tone3_to_normal(tone3)
     mark_index = right_mark_index(no_number_tone3)
     if mark_index is None:
