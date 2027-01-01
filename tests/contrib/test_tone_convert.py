@@ -27,9 +27,10 @@ from pypinyin.contrib.tone_convert import (
 )
 
 
-@mark.parametrize('syllable', ['zhōng', 'nǚ', 'm̄', 'ma'])
+@mark.parametrize('syllable', ['zhōng', 'nǚ', 'm̄', 'ê̄', 'ma'])
 def test_decomposed_tone_marks(syllable):
     decomposed = unicodedata.normalize('NFD', syllable)
+    assert to_tone2(decomposed) == to_tone2(syllable)
     assert to_tone3(decomposed) == to_tone3(syllable)
     assert to_tone3(decomposed, v_to_u=True) == to_tone3(syllable, v_to_u=True)
     assert to_normal(decomposed) == to_normal(syllable)
