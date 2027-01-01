@@ -51,14 +51,30 @@ class DefaultConverter(Converter):
         pys = []
         # 初步过滤没有拼音的字符
         if RE_HANS.match(words):
-            pys = self._phrase_pinyin(words, style=style, heteronym=heteronym,
-                                      errors=errors, strict=strict)
-            post_data = self.post_pinyin(words, heteronym, pys)
-            if post_data is not None:
-                pys = post_data
-
-            pys = self.convert_styles(
-                pys, words, style, heteronym, errors, strict)
+            if (words in PHRASES_DICT or
+                    all(ord(c) in PINYIN_DICT for c in words)):
+                pys = self._convert_phrase(
+                    words, style=style, heteronym=heteronym,
+                    errors=errors, strict=strict)
+            else:
+                start = 0
+                for idx, han in enumerate(words):
+                    if ord(han) not in PINYIN_DICT:
+                        if start < idx:
+                            pys.extend(self._convert_phrase(
+                                words[start:idx], style=style,
+                                heteronym=heteronym, errors=errors,
+                                strict=strict))
+                        py = self.handle_nopinyin(
+                            han, style=style, errors=errors,
+                            heteronym=heteronym, strict=strict)
+                        if py:
+                            pys.extend(py)
+                        start = idx + 1
+                if start < len(words):
+                    pys.extend(self._convert_phrase(
+                        words[start:], style=style, heteronym=heteronym,
+                        errors=errors, strict=strict))
 
         else:
             py = self.handle_nopinyin(words, style=style, errors=errors,
@@ -67,6 +83,16 @@ class DefaultConverter(Converter):
                 pys.extend(py)
 
         return _remove_dup_and_empty(pys)
+
+    def _convert_phrase(self, words, style, heteronym, errors, strict):
+        pys = self._phrase_pinyin(words, style=style, heteronym=heteronym,
+                                  errors=errors, strict=strict)
+        post_data = self.post_pinyin(words, heteronym, pys)
+        if post_data is not None:
+            pys = post_data
+
+        return self.convert_styles(
+            pys, words, style, heteronym, errors, strict)
 
     def pre_convert_style(self, han, orig_pinyin, style, strict, **kwargs):
         """在把原始带声调的拼音按拼音风格转换前会调用 ``pre_convert_style`` 方法。
