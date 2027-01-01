@@ -78,6 +78,7 @@ def test_runner_restores_redirected_streams(redirected, monkeypatch,
 
 @mark.parametrize('args,expected', [
     (['-p', '', '音乐  重庆。'], 'yīnyuè  chóngqìng。\n'),
+    (['-p', '-', '你好'], 'nǐ-hǎo\n'),
     (['--separator', '/', '你好'], 'nǐ/hǎo\n'),
     (['-m', '-p', '/', '重山'], 'zhòng,chóng,tóng/shān\n'),
     (['-f', 'slug', '-p', '', '你好'], 'nǐhǎo\n'),
@@ -89,6 +90,7 @@ def test_runner_separator(redirected, monkeypatch, args, expected):
     runner.main()
 
     assert stdout.getvalue() == expected
+    assert stderr.getvalue() == ''
 
 
 @mark.parametrize('error_type', [ValueError, KeyboardInterrupt])
