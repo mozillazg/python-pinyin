@@ -72,8 +72,8 @@ def get_parser():
         choices=style_map.keys(), default=default_style
     )
     parser.add_argument('-p', '--separator',
-                        help='slug separator (default: "-")',
-                        default='-')
+                        help='separator (default: space for pinyin, '
+                             '"-" for slug)')
     parser.add_argument('-e', '--errors',
                         help=('how to handle none-pinyin string'
                               ' (default: "default")'),
@@ -120,6 +120,8 @@ def _run():
     style = style_map[options.style]
     heteronym = options.heteronym
     separator = options.separator
+    if separator is None:
+        separator = '-' if options.func == 'slug' else ' '
     errors = options.errors
 
     func_kwargs = {
@@ -149,7 +151,7 @@ def _run():
             print('')
         elif result and isinstance(result, (list, tuple)):
             if isinstance(result[0], (list, tuple)):
-                print(' '.join([','.join(s) for s in result]))
+                print(separator.join([','.join(s) for s in result]))
             else:
                 print(result)
         else:
