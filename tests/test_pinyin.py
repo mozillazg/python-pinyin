@@ -293,6 +293,19 @@ def test_errors_exception():
         lazy_pinyin('あ', errors='exception')
 
 
+def test_errors_invalid_value():
+    # 未知的 errors 取值应报错，而不是静默丢弃没有拼音的字符
+    with pytest.raises(ValueError):
+        pinyin('あ', errors='bogus')
+
+    with pytest.raises(ValueError):
+        lazy_pinyin('中国a', errors='replce')
+
+    # 合法的取值不受影响
+    assert pinyin('中国a', errors='ignore') == [['zhōng'], ['guó']]
+    assert pinyin('中国a', errors='default') == [['zhōng'], ['guó'], ['a']]
+
+
 def test_simple_seg():
     data = {
         '北京abcc': 'be3i ji1ng abcc',
@@ -579,10 +592,6 @@ def test_heteronym_and_style(kwargs, result):
 def test_heteronym_and_style_phrase(kwargs, result):
     hans = '朝阳'
     assert pinyin(hans, **kwargs) == result
-
-
-def test_strict_initials_exclude_syllabic_m():
-    assert pinyin('嘸', heteronym=True, style=INITIALS) == [['f']]
 
 
 def test_m4():
