@@ -5,6 +5,7 @@ import unicodedata
 from pytest import mark
 
 from pypinyin import pinyin_dict
+from pypinyin.compat import PY2
 from pypinyin.contrib.tone_convert import (
     tone_to_normal,
     tone_to_tone2,
@@ -34,6 +35,43 @@ def test_decomposed_tone_marks(syllable):
     assert to_tone3(decomposed) == to_tone3(syllable)
     assert to_tone3(decomposed, v_to_u=True) == to_tone3(syllable, v_to_u=True)
     assert to_normal(decomposed) == to_normal(syllable)
+
+
+@mark.parametrize('convert,syllable,kwargs,expected', [
+    (tone2_to_normal, 'lüe4', {}, 'lve'),
+    (tone2_to_normal, 'lüe4', {'v_to_u': True}, 'lüe'),
+    (tone3_to_normal, 'nü3', {}, 'nv'),
+    (tone3_to_normal, 'nü3', {'v_to_u': True}, 'nü'),
+    (tone2_to_tone, 'nü3', {}, 'nǚ'),
+    (tone2_to_tone, 'lü2n', {}, 'lǘn'),
+    (tone2_to_tone3, 'nü3', {}, 'nv3'),
+    (tone2_to_tone3, 'nü3', {'v_to_u': True}, 'nü3'),
+    (tone2_to_tone3, 'lü2n', {}, 'lvn2'),
+    (tone3_to_tone2, 'nü3', {}, 'nv3'),
+    (tone3_to_tone2, 'nü3', {'v_to_u': True}, 'nü3'),
+    (tone3_to_tone2, 'lüe4', {}, 'lve4'),
+    (tone3_to_tone2, 'nüe', {}, 'nve'),
+    (tone3_to_tone2, 'nüe', {'v_to_u': True}, 'nüe'),
+    (tone3_to_tone, 'nü3', {}, 'nǚ'),
+    (tone2_to_tone, 'ê2', {}, 'ế'),
+    (tone3_to_tone2, 'ê2', {}, 'ê2'),
+])
+def test_decomposed_numeric_tones(convert, syllable, kwargs, expected):
+    assert convert(syllable, **kwargs) == expected
+    assert convert(unicodedata.normalize('NFD', syllable), **kwargs) == expected
+
+
+@mark.skipif(not PY2, reason='Python 2 ASCII byte strings')
+@mark.parametrize('convert,syllable,expected', [
+    (tone2_to_normal, b'zho1ng', 'zhong'),
+    (tone3_to_normal, b'zhong1', 'zhong'),
+    (tone2_to_tone, b'zho1ng', 'zhōng'),
+    (tone2_to_tone3, b'zho1ng', 'zhong1'),
+    (tone3_to_tone2, b'zhong1', 'zho1ng'),
+    (tone3_to_tone, b'zhong1', 'zhōng'),
+])
+def test_numeric_tone_ascii_bytes_on_py2(convert, syllable, expected):
+    assert convert(syllable) == expected
 
 
 @mark.parametrize('pinyin,result', [
