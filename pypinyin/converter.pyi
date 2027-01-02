@@ -8,131 +8,132 @@ from typing import Text
 from pypinyin.constants import Style
 
 
-TStyle = Style
-TErrors = Union[Callable[[Text], Union[Text, List[Text], List[List[Text]], None]], Text]
-TPinyinResult = List[List[Text]]
-TErrorResult = Union[Text, List[Text], None]
-TNoPinyinResult = Union[TPinyinResult, List[Text], Text, None]
+_TStyle = Style
+_TErrors = Union[Callable[[Text], Union[Text, List[Text], List[List[Text]], None]], Text]
+_TPinyinResult = List[List[Text]]
+_TErrorResult = Union[Text, List[Text], None]
+_TNoPinyinResult = Union[_TPinyinResult, List[Text], Text, None]
 
 
 class Converter(object):
-    def convert(self, words: Text, style: TStyle, heteronym: bool,
-                errors: TErrors, strict: bool = ...,
-                **kwargs: Any) -> TPinyinResult: ...
+    def convert(self, words: Text, style: _TStyle, heteronym: bool,
+                errors: _TErrors, strict: bool,
+                **kwargs: Any) -> _TPinyinResult: ...
 
 
 class DefaultConverter(Converter):
     def __init__(self, **kwargs: Any) -> None: ...
 
-    def convert(self, words: Text, style: TStyle, heteronym: bool,
-                errors: TErrors, strict: bool = ...,
-                **kwargs: Any) -> TPinyinResult: ...
+    def convert(self, words: Text, style: _TStyle, heteronym: bool,
+                errors: _TErrors, strict: bool,
+                **kwargs: Any) -> _TPinyinResult: ...
 
-    def pre_convert_style(self, han: Text, orig_pinyin: Text, style: TStyle,
+    def pre_convert_style(self, han: Text, orig_pinyin: Text, style: _TStyle,
                           strict: bool, **kwargs: Any) -> Optional[Text]: ...
 
-    def convert_style(self, han: Text, orig_pinyin: Text, style: TStyle,
+    def convert_style(self, han: Text, orig_pinyin: Text, style: _TStyle,
                       strict: bool, **kwargs: Any) -> Text: ...
 
     def post_convert_style(self, han: Text, orig_pinyin: Text,
-                           converted_pinyin: Text, style: TStyle,
+                           converted_pinyin: Text, style: _TStyle,
                            strict: bool, **kwargs: Any) -> Optional[Text]: ...
 
-    def pre_handle_nopinyin(self, chars: Text, style: TStyle, heteronym: bool,
-                            errors: TErrors, strict: bool
-                            ) -> TNoPinyinResult: ...
+    def pre_handle_nopinyin(self, chars: Text, style: _TStyle, heteronym: bool,
+                            errors: _TErrors, strict: bool
+                            ) -> _TNoPinyinResult: ...
 
-    def handle_nopinyin(self, chars: Text, style: TStyle, heteronym: bool,
-                        errors: TErrors, strict: bool, **kwargs: Any
-                        ) -> TPinyinResult: ...
+    def handle_nopinyin(self, chars: Text, style: _TStyle, heteronym: bool,
+                        errors: _TErrors, strict: bool, **kwargs: Any
+                        ) -> _TPinyinResult: ...
 
     def post_handle_nopinyin(self, chars: Text, style: Style, heteronym: bool,
-                             errors: TErrors, strict: bool,
-                             pinyin: TNoPinyinResult, **kwargs: Any
-                             ) -> TNoPinyinResult: ...
+                             errors: _TErrors, strict: bool,
+                             pinyin: _TNoPinyinResult, **kwargs: Any
+                             ) -> _TNoPinyinResult: ...
 
     def post_pinyin(self, han: Text, heteronym: bool,
-                    pinyin: TPinyinResult,
-                    **kwargs: Any) -> Union[TPinyinResult, None]: ...
+                    pinyin: _TPinyinResult,
+                    **kwargs: Any) -> Union[_TPinyinResult, None]: ...
 
-    def convert_styles(self, pinyin_list: TPinyinResult,
-                       phrase: Text, style: TStyle, heteronym: bool,
-                       errors: TErrors, strict: bool, **kwargs: Any,
-                       ) -> TPinyinResult: ...
+    def convert_styles(self, pinyin_list: _TPinyinResult,
+                       phrase: Text, style: _TStyle, heteronym: bool,
+                       errors: _TErrors, strict: bool, **kwargs: Any,
+                       ) -> _TPinyinResult: ...
 
-    def _convert_phrase(self, words: Text, style: TStyle, heteronym: bool,
-                        errors: TErrors, strict: bool
-                        ) -> TPinyinResult: ...
+    def _convert_phrase(self, words: Text, style: _TStyle, heteronym: bool,
+                        errors: _TErrors, strict: bool
+                        ) -> _TPinyinResult: ...
 
-    def _phrase_pinyin(self, phrase: Text, style: TStyle, heteronym: bool,
-                       errors: TErrors, strict: bool
-                       ) -> TPinyinResult: ...
+    def _phrase_pinyin(self, phrase: Text, style: _TStyle, heteronym: bool,
+                       errors: _TErrors, strict: bool
+                       ) -> _TPinyinResult: ...
 
-    def _single_pinyin(self, han: Text, style: TStyle, heteronym: bool,
-                       errors: TErrors, strict: bool
-                       ) -> TPinyinResult: ...
+    def _single_pinyin(self, han: Text, style: _TStyle, heteronym: bool,
+                       errors: _TErrors, strict: bool
+                       ) -> _TPinyinResult: ...
 
-    def _convert_style(self, han: Text, pinyin: Text, style: TStyle,
+    def _convert_style(self, han: Text, pinyin: Text, style: _TStyle,
                        strict: bool, default: Text, **kwargs: Any
                        ) -> Text: ...
 
-    def _convert_nopinyin_chars(self, chars: Text, style: TStyle,
-                                heteronym: bool, errors: TErrors,
+    def _convert_nopinyin_chars(self, chars: Text, style: _TStyle,
+                                heteronym: bool, errors: _TErrors,
                                 strict: bool
-                                ) -> TNoPinyinResult: ...
+                                ) -> _TNoPinyinResult: ...
 
 
 class UltimateConverter(DefaultConverter):
-    def __init__(self, **kwargs: Any) -> None:
-        self._tone_sandhi = ...
-        self._neutral_tone_with_five = ...
-        self._v_to_u = ...
+    def __init__(self, v_to_u: bool = ..., neutral_tone_with_five: bool = ...,
+                 tone_sandhi: bool = ..., **kwargs: Any) -> None:
+        self._tone_sandhi = ...  # type: bool
+        self._neutral_tone_with_five = ...  # type: bool
+        self._v_to_u = ...  # type: bool
         ...
 
-    def convert(self, words: Text, style: TStyle, heteronym: bool,
-                errors: TErrors, strict: bool = ...,
-                **kwargs: Any) -> TPinyinResult: ...
+    def convert(self, words: Text, style: _TStyle, heteronym: bool,
+                errors: _TErrors, strict: bool,
+                **kwargs: Any) -> _TPinyinResult: ...
 
-    def pre_convert_style(self, han: Text, orig_pinyin: Text, style: TStyle,
+    def pre_convert_style(self, han: Text, orig_pinyin: Text, style: _TStyle,
                           strict: bool, **kwargs: Any) -> Optional[Text]: ...
 
-    def convert_style(self, han: Text, orig_pinyin: Text, style: TStyle,
+    def convert_style(self, han: Text, orig_pinyin: Text, style: _TStyle,
                       strict: bool, **kwargs: Any) -> Text: ...
 
     def post_convert_style(self, han: Text, orig_pinyin: Text,
-                           converted_pinyin: Text, style: TStyle,
+                           converted_pinyin: Text, style: _TStyle,
                            strict: bool, **kwargs: Any) -> Optional[Text]: ...
 
-    def pre_handle_nopinyin(self, chars: Text, style: TStyle, heteronym: bool,
-                            errors: TErrors, strict: bool
-                            ) -> TNoPinyinResult: ...
+    def pre_handle_nopinyin(self, chars: Text, style: _TStyle, heteronym: bool,
+                            errors: _TErrors, strict: bool
+                            ) -> _TNoPinyinResult: ...
 
-    def handle_nopinyin(self, chars: Text, style: TStyle, heteronym: bool,
-                        errors: TErrors, strict: bool, **kwargs: Any
-                        ) -> TPinyinResult: ...
+    def handle_nopinyin(self, chars: Text, style: _TStyle, heteronym: bool,
+                        errors: _TErrors, strict: bool, **kwargs: Any
+                        ) -> _TPinyinResult: ...
 
     def post_handle_nopinyin(self, chars: Text, style: Style, heteronym: bool,
-                             errors: TErrors, strict: bool,
-                             pinyin: TNoPinyinResult, **kwargs: Any
-                             ) -> TNoPinyinResult: ...
+                             errors: _TErrors, strict: bool,
+                             pinyin: _TNoPinyinResult, **kwargs: Any
+                             ) -> _TNoPinyinResult: ...
 
     def post_pinyin(self, han: Text, heteronym: bool,
-                    pinyin: TPinyinResult,
-                    **kwargs: Any) -> Union[TPinyinResult, None]: ...
+                    pinyin: _TPinyinResult,
+                    **kwargs: Any) -> Union[_TPinyinResult, None]: ...
 
-    def _phrase_pinyin(self, phrase: Text, style: TStyle, heteronym: bool,
-                       errors: TErrors, strict: bool
-                       ) -> TPinyinResult: ...
+    def _phrase_pinyin(self, phrase: Text, style: _TStyle, heteronym: bool,
+                       errors: _TErrors, strict: bool
+                       ) -> _TPinyinResult: ...
 
-    def _single_pinyin(self, han: Text, style: TStyle, heteronym: bool,
-                       errors: TErrors, strict: bool
-                       ) -> TPinyinResult: ...
+    def _single_pinyin(self, han: Text, style: _TStyle, heteronym: bool,
+                       errors: _TErrors, strict: bool
+                       ) -> _TPinyinResult: ...
 
-    def _convert_style(self, han: Text, pinyin: Text, style: TStyle,
+    def _convert_style(self, han: Text, pinyin: Text, style: _TStyle,
                        strict: bool, default: Text, **kwargs: Any
                        ) -> Text: ...
 
-    def _convert_nopinyin_chars(self, chars: Text, style: TStyle,
-                                heteronym: bool, errors: TErrors,
+    def _convert_nopinyin_chars(self, chars: Text, style: _TStyle,
+                                heteronym: bool, errors: _TErrors,
                                 strict: bool
-                                ) -> TNoPinyinResult: ...
+                                ) -> _TNoPinyinResult: ...

@@ -9,7 +9,25 @@ __version__ = ...  # type: Any
 __author__ = ...  # type: Any
 __license__ = ...  # type: Any
 __copyright__ = ...  # type: Any
-__all__ = ...  # type: Any
+__all__ = [
+    'pinyin', 'lazy_pinyin', 'slug',
+    'load_single_dict', 'load_phrases_dict',
+    'Style',
+    'STYLE_NORMAL', 'NORMAL',
+    'STYLE_TONE', 'TONE',
+    'STYLE_TONE2', 'TONE2',
+    'STYLE_TONE3', 'TONE3',
+    'STYLE_INITIALS', 'INITIALS',
+    'STYLE_FINALS', 'FINALS',
+    'STYLE_FINALS_TONE', 'FINALS_TONE',
+    'STYLE_FINALS_TONE2', 'FINALS_TONE2',
+    'STYLE_FINALS_TONE3', 'FINALS_TONE3',
+    'STYLE_FIRST_LETTER', 'FIRST_LETTER',
+    'STYLE_BOPOMOFO', 'BOPOMOFO',
+    'STYLE_BOPOMOFO_FIRST', 'BOPOMOFO_FIRST',
+    'STYLE_CYRILLIC', 'CYRILLIC',
+    'STYLE_CYRILLIC_FIRST', 'CYRILLIC_FIRST',
+]
 
 PY2 = compat.PY2
 

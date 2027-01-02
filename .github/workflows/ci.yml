@@ -6,6 +6,38 @@ name: CI
 on: [push, pull_request]
 
 jobs:
+  lint:
+
+    runs-on: ubuntu-22.04
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v7
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      run: |
+        uv pip install --system flake8 mypy
+        uv pip install --system .
+
+    - name: Run flake8
+      run: |
+        flake8
+
+    - name: Run mypy
+      run: |
+        mypy --strict pypinyin
+
+    - name: Run stubtest
+      run: |
+        python -m mypy.stubtest pypinyin --allowlist .github/stubtest_allowlist.txt
+
   build:
 
     runs-on: ${{ matrix.os }}
@@ -47,4 +79,4 @@ jobs:
       if: startsWith(matrix.os,'ubuntu')
       run: |
         set -xe
-        time python -c 'from pypinyin import pinyin'
+        time python -W error::DeprecationWarning -c 'from pypinyin import pinyin; pinyin("中国人")'

@@ -76,6 +76,7 @@ sync_submodule:
 lint:
 	pre-commit run --all-files
 	mypy --strict pypinyin
+	python -m mypy.stubtest pypinyin --allowlist .github/stubtest_allowlist.txt
 
 clean: clean-build clean-pyc clean-test
 

@@ -74,7 +74,7 @@ def redirected(monkeypatch):
     (['中文', '-m'], '--help', 'zhōng,zhòng wén\n--help'),
 ])
 def test_pipe_treats_dashes_as_text(redirected, monkeypatch, argv,
-                                   text, expected):
+                                    text, expected):
     stdout, stderr = redirected
     args = ['pypinyin'] + argv
     if runner.PY2:
