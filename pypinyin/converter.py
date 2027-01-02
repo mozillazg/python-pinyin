@@ -349,16 +349,15 @@ class DefaultConverter(Converter):
         elif errors == 'exception':
             raise PinyinNotFoundException(chars)
         elif errors == 'replace':
-            if len(chars) > 1:
-                return ''.join(text_type('%x' % ord(x)) for x in chars)
-            else:
+            if len(chars) == 1:
                 return text_type('%x' % ord(chars))
-        else:
-            # 未知的 errors 取值（比如拼写错误）不应静默丢弃字符
-            raise ValueError(
-                'invalid errors value: {!r}, expected one of '
-                "'default', 'ignore', 'exception', 'replace' "
-                'or a callable'.format(errors))
+              return ''.join(text_type('%x' % ord(x)) for x in chars)
+            else:
+                # 未知的 errors 取值（比如拼写错误）不应静默丢弃字符
+                raise ValueError(
+                    'invalid errors value: {!r}, expected one of '
+                    "'default', 'ignore', 'exception', 'replace' "
+                    'or a callable'.format(errors)
 
 
 class _v2UConverter(V2UMixin, DefaultConverter):

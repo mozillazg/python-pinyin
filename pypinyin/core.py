@@ -30,8 +30,6 @@ def load_single_dict(pinyin_dict, style='default'):
     else:
         PINYIN_DICT.update(pinyin_dict)
 
-    mmseg.retrain(mmseg.seg)
-
 
 def load_phrases_dict(phrases_dict, style='default'):
     """载入用户自定义的词语拼音库
@@ -40,6 +38,10 @@ def load_phrases_dict(phrases_dict, style='default'):
     :param style: phrases_dict 参数值的拼音库风格. 支持 'default', 'tone2'
     :type phrases_dict: dict
     """
+    # dict.update 也接受键值对迭代器，更新后还需要用词语训练分词器。
+    if not hasattr(phrases_dict, 'keys'):
+        phrases_dict = dict(phrases_dict)
+
     if style == 'tone2':
         for k, value in phrases_dict.items():
             v = [
@@ -50,7 +52,8 @@ def load_phrases_dict(phrases_dict, style='default'):
     else:
         PHRASES_DICT.update(phrases_dict)
 
-    mmseg.retrain(mmseg.seg)
+    # 分词器已包含原有词语的前缀，只需补充本次载入的词语。
+    mmseg.seg.train(phrases_dict.keys())
 
 
 class Pinyin(object):
@@ -99,7 +102,8 @@ class Pinyin(object):
                     else:
                         han_list.append(h)
             else:
-                han_list = chain(*(self.seg(x) for x in hans))
+                # 先消费本次分词结果，避免下一次分词复用同一个列表。
+                han_list = chain.from_iterable(self.seg(x) for x in hans)
 
         pys = []
         for words in han_list:
@@ -130,11 +134,9 @@ class Pinyin(object):
         :rtype: list
 
         """
-        return list(
-            chain(
-                *self.pinyin(
-                    hans, style=style, heteronym=False,
-                    errors=errors, strict=strict)))
+        return list(chain.from_iterable(
+            self.pinyin(hans, style=style, heteronym=False,
+                        errors=errors, strict=strict)))
 
     def pre_seg(self, hans, **kwargs):
         """对字符串进行分词前将调用 ``pre_seg`` 方法对未分词的字符串做预处理。

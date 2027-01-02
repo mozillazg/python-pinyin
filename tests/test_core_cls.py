@@ -17,6 +17,20 @@ def test_use_pre_seg_to_skip_seg():
     assert mypinyin.pinyin('测试') == [['a'], ['b'], ['c']]
 
 
+def test_segmenter_can_reuse_its_output_buffer():
+    buffer = []
+
+    class ReusingSegmenter(Pinyin):
+        def pre_seg(self, hans, **kwargs):
+            buffer[:] = [hans]
+            return buffer
+
+    words = ['中国', '人']
+    converter = ReusingSegmenter()
+    assert converter.pinyin(words) == [['zhōng'], ['guó'], ['rén']]
+    assert converter.lazy_pinyin(words) == ['zhong', 'guo', 'ren']
+
+
 def test_use_post_seg_to_change_seg_result():
     class A(Pinyin):
         def post_seg(self, hans, seg_data, **kwargs):

@@ -12,6 +12,7 @@ from pypinyin import (
     BOPOMOFO, BOPOMOFO_FIRST, CYRILLIC, CYRILLIC_FIRST, Style
 )
 from pypinyin.compat import SUPPORT_UCS4
+from pypinyin.constants import PHRASES_DICT
 from pypinyin.core import seg
 from pypinyin.exceptions import PinyinNotFoundException
 from pypinyin.style.wadegiles import to_wade_glides
@@ -144,6 +145,12 @@ def test_pinyin_finals():
     assert pinyin(hans, style=FINALS_TONE3) == [['ao2'], ['ao2']]
 
 
+def test_cyrillic_yu_heteronym():
+    # 只差声调的读音不应被合并。
+    assert pinyin('语', CYRILLIC, heteronym=True) == [['юй3', 'юй4']]
+    assert pinyin('语', CYRILLIC_FIRST, heteronym=True) == [['ю']]
+
+
 def test_slug():
     hans = '中心'
     assert slug(hans) == 'zhong-xin'
@@ -237,6 +244,14 @@ def test_custom_pinyin_dict2_tone2():
     assert pinyin('同行') == [['tòng'], ['kū']]
 
 
+def test_custom_phrase_tone2_multiple_readings(monkeypatch):
+    # Use the existing phrase and restore its previous entry after the test.
+    monkeypatch.setitem(PHRASES_DICT, '同行', [['tóng'], ['háng']])
+    load_phrases_dict({'同行': [['to2ng'], ['xi2ng', 'ha2ng']]}, style='tone2')
+    assert pinyin(['同行'], heteronym=True) == [['tóng'], ['xíng', 'háng']]
+    assert lazy_pinyin(['同行'], style=TONE) == ['tóng', 'xíng']
+
+
 def test_errors():
     hans = (
         ('啊', {'style': TONE2}, [['a']]),
@@ -283,6 +298,12 @@ def test_errors_callable():
     n = 5
     assert pinyin('あ' * n, errors=foobar) == [['a' * n]]
     assert pinyin('あ' * n, errors=Foobar()) == [['a' * n]]
+
+
+def test_replace_empty_input():
+    assert pinyin('', errors='replace') == []
+    assert lazy_pinyin(['', '中', ''], errors='replace') == ['zhong']
+    assert slug('', errors='replace') == ''
 
 
 def test_errors_exception():
@@ -356,14 +377,16 @@ data_for_update = [
     #     '\uFA29', {'style': TONE2}, ['da3o'],  # CJK 兼容:[F900-FAFF]
     # ],
     # 误把 yu 放到声母列表了
+    ['淤', {'style': CYRILLIC}, ['юй1']],
     ['鱼', {'style': TONE2}, ['yu2']],
     ['鱼', {'style': FINALS}, ['v']],
     ['鱼', {'style': BOPOMOFO}, ['ㄩˊ']],
-    ['鱼', {'style': CYRILLIC}, ['юй']],
+    ['鱼', {'style': CYRILLIC}, ['юй2']],
     ['雨', {'style': TONE2}, ['yu3']],
     ['雨', {'style': FINALS}, ['v']],
     ['雨', {'style': BOPOMOFO}, ['ㄩˇ']],
-    ['雨', {'style': CYRILLIC}, ['юй']],
+    ['雨', {'style': CYRILLIC}, ['юй3']],
+    ['玉', {'style': CYRILLIC}, ['юй4']],
     ['元', {'style': TONE2}, ['yua2n']],
     ['元', {'style': FINALS}, ['van']],
     ['元', {'style': BOPOMOFO}, ['ㄩㄢˊ']],
@@ -712,6 +735,25 @@ def test_wadegiles_v_u(han, v_to_u, expect):
 def test_gwoyeu(han, expect):
     got = pinyin(han, style=Style.GWOYEU)
     assert got == expect
+
+
+# https://zh.wikipedia.org/wiki/國語羅馬字#标调规则
+# https://en.wikipedia.org/wiki/Gwoyeu_Romatzyh#Tonal_spelling
+@pytest.mark.parametrize('han,expect', [
+    # tone 3: ie, uo, ou double the e/o
+    ['解果口', ['jiee', 'guoo', 'koou']],
+    ['走手狗火写', ['tzoou', 'shoou', 'goou', 'huoo', 'shiee']],
+    ['也我有', ['yee', 'woo', 'yeou']],
+    # tone 2: only the bare finals i/u take a y/w prefix
+    ['徐局鱼', ['shyu', 'jyu', 'yu']],
+    ['情平银', ['chyng', 'pyng', 'yn']],
+    ['宜胡', ['yi', 'hwu']],
+    # tone 4: initial i/u of zero-initial syllables becomes y/w
+    ['右用卧', ['yow', 'yonq', 'woh']],
+    ['要遇意务', ['yaw', 'yuh', 'yih', 'wuh']],
+])
+def test_gwoyeu_tonal_spelling(han, expect):
+    assert lazy_pinyin(han, style=Style.GWOYEU) == expect
 
 
 @pytest.mark.parametrize('han,style,expect', [
