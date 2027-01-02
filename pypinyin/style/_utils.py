@@ -12,6 +12,19 @@ from pypinyin.style._constants import (
 )
 
 
+# 自成音节的鼻音在严格模式下不含声母（包含数字声调及组合变音符形式）
+_SYLLABIC_NASALS = frozenset((
+    'm', 'n', 'ng',
+    'm1', 'm2', 'm3', 'm4', 'm5',
+    'n1', 'n2', 'n3', 'n4', 'n5',
+    'ng1', 'ng2', 'ng3', 'ng4', 'ng5',
+    'n1g', 'n2g', 'n3g', 'n4g', 'n5g',
+    'm\u0304', 'm\u0301', 'm\u030c', 'm\u0300',
+    'n\u0304', 'n\u0301', 'n\u030c', 'n\u0300',
+    'n\u0304g', 'n\u0301g', 'n\u030cg', 'n\u0300g',
+))
+
+
 def get_initials(pinyin, strict):
     """获取单个拼音中的声母.
 
@@ -22,6 +35,8 @@ def get_initials(pinyin, strict):
     :rtype: unicode
     """
     if strict:
+        if pinyin in _SYLLABIC_NASALS:
+            return ''
         _initials = _INITIALS
     else:
         _initials = _INITIALS_NOT_STRICT

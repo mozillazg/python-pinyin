@@ -296,6 +296,18 @@ def test_to_initials(pinyin, strict, result):
     assert to_initials(pinyin, strict=strict) == result
 
 
+@mark.parametrize('pinyin', [
+    'm̄', 'm̀', 'ḿ', 'm\u0301', 'm\u030c', 'ńg', 'n\u0301', 'n\u0301g',
+    'm1', 'm4', 'n2g', 'ng2', 'm', 'n', 'ng',
+])
+def test_to_initials_strict_syllabic_nasals(pinyin):
+    assert to_initials(pinyin) == ''
+
+
+def test_to_initials_non_strict_syllabic_nasal():
+    assert to_initials('ng2', strict=False) == 'n'
+
+
 @mark.parametrize('pinyin,strict,v_to_u,result', [
     ['zhōng', True, False, 'ong'],
     ['zhōng', False, False, 'ong'],
