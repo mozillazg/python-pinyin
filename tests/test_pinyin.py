@@ -144,6 +144,12 @@ def test_pinyin_finals():
     assert pinyin(hans, style=FINALS_TONE3) == [['ao2'], ['ao2']]
 
 
+def test_cyrillic_yu_heteronym():
+    # 只差声调的读音不应被合并。
+    assert pinyin('语', CYRILLIC, heteronym=True) == [['юй3', 'юй4']]
+    assert pinyin('语', CYRILLIC_FIRST, heteronym=True) == [['ю']]
+
+
 def test_slug():
     hans = '中心'
     assert slug(hans) == 'zhong-xin'
@@ -343,14 +349,16 @@ data_for_update = [
     #     '\uFA29', {'style': TONE2}, ['da3o'],  # CJK 兼容:[F900-FAFF]
     # ],
     # 误把 yu 放到声母列表了
+    ['淤', {'style': CYRILLIC}, ['юй1']],
     ['鱼', {'style': TONE2}, ['yu2']],
     ['鱼', {'style': FINALS}, ['v']],
     ['鱼', {'style': BOPOMOFO}, ['ㄩˊ']],
-    ['鱼', {'style': CYRILLIC}, ['юй']],
+    ['鱼', {'style': CYRILLIC}, ['юй2']],
     ['雨', {'style': TONE2}, ['yu3']],
     ['雨', {'style': FINALS}, ['v']],
     ['雨', {'style': BOPOMOFO}, ['ㄩˇ']],
-    ['雨', {'style': CYRILLIC}, ['юй']],
+    ['雨', {'style': CYRILLIC}, ['юй3']],
+    ['玉', {'style': CYRILLIC}, ['юй4']],
     ['元', {'style': TONE2}, ['yua2n']],
     ['元', {'style': FINALS}, ['van']],
     ['元', {'style': BOPOMOFO}, ['ㄩㄢˊ']],
