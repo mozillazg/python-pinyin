@@ -6,6 +6,7 @@ from __future__ import unicode_literals
 import io
 import logging
 import sys
+import warnings
 from pypinyin.compat import SUPPORT_UCS4
 from pypinyin import runner
 from pypinyin.tools import toneconvert
@@ -55,6 +56,125 @@ def redirected(monkeypatch):
         yield stdout, stderr
     finally:
         logging.disable(previous_disable)
+
+
+@mark.parametrize('argv, text, expected', [
+    ([], '--help', '--help'),
+    ([], '--', '--'),
+    (['-s', 'NORMAL'], '-hello', '-hello'),
+    (['--', 'first'], '--help', 'first\n--help'),
+    (['-s', 'NORMAL', '中文'], '--help', 'zhong wen\n--help'),
+    (['中文', '-s', 'NORMAL'], '世界', 'zhong wen\nshi jie'),
+    (['中文', '-m'], '--help', 'zhōng,zhòng wén\n--help'),
+])
+def test_pipe_treats_dashes_as_text(redirected, monkeypatch, argv,
+                                   text, expected):
+    stdout, stderr = redirected
+    args = ['pypinyin'] + argv
+    if runner.PY2:
+        args = [arg.encode('utf-8') for arg in args]
+    monkeypatch.setattr(sys, 'argv', args)
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(text))
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', UnicodeWarning)
+        runner.main()
+    assert stdout.getvalue() == expected + '\n'
+    assert stderr.getvalue() == ''
+
+
+def test_runner_requires_hans_when_stdin_empty(redirected, monkeypatch):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', ['pypinyin'])
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(''))
+
+    with raises(SystemExit) as caught:
+        runner.main()
+
+    assert caught.value.code == 2
+    assert stdout.getvalue() == ''
+    assert 'hans' in stderr.getvalue()
+
+
+@mark.parametrize('flag', [
+    '-h', '--help', '-V', '--version', '-mh', '-mV', '--hel', '--ver',
+])
+def test_runner_info_flags_do_not_read_stdin(redirected, monkeypatch, flag):
+    stdout, stderr = redirected
+
+    class UnreadableStdin(object):
+        def isatty(self):
+            return False
+
+        def read(self):
+            raise AssertionError('stdin should not be read')
+
+    monkeypatch.setattr(sys, 'argv', ['pypinyin', flag])
+    monkeypatch.setattr(sys, 'stdin', UnreadableStdin())
+
+    with raises(SystemExit) as caught:
+        runner.main()
+
+    assert caught.value.code == 0
+    assert stdout.getvalue() or stderr.getvalue()
+
+
+@mark.parametrize('text', ['--help', '--version'])
+def test_runner_info_text_after_end_of_options(redirected, monkeypatch, text):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', ['pypinyin', '--', text])
+
+    runner.main()
+
+    assert stdout.getvalue() == text + '\n'
+    assert stderr.getvalue() == ''
+
+
+@mark.parametrize('argv, text, expected', [
+    (['to-tone'], '--help', '--help\n'),
+    (['to-tone'], 'hao3', 'hǎo\n'),
+    (['to-tone', 'hao3'], '--help', 'hǎo\n--help\n'),
+])
+def test_toneconvert_pipe_treats_dashes_as_text(redirected, monkeypatch,
+                                                argv, text, expected):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(text))
+
+    toneconvert.main(argv)
+
+    assert stdout.getvalue() == expected
+    assert stderr.getvalue() == ''
+
+
+def test_toneconvert_requires_inputs_when_stdin_empty(redirected, monkeypatch):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(''))
+
+    with raises(SystemExit) as caught:
+        toneconvert.main(['to-tone'])
+
+    assert caught.value.code == 2
+    assert stdout.getvalue() == ''
+    assert 'inputs' in stderr.getvalue()
+
+
+@mark.parametrize('argv', [['--help'], ['to-tone', '--help']])
+def test_toneconvert_help_does_not_read_stdin(redirected, monkeypatch, argv):
+    stdout, stderr = redirected
+
+    class UnreadableStdin(object):
+        def isatty(self):
+            return False
+
+        def read(self):
+            raise AssertionError('stdin should not be read')
+
+    monkeypatch.setattr(sys, 'stdin', UnreadableStdin())
+
+    with raises(SystemExit) as caught:
+        toneconvert.main(argv)
+
+    assert caught.value.code == 0
+    assert stdout.getvalue() or stderr.getvalue()
 
 
 @mark.parametrize('func_name,expected', [

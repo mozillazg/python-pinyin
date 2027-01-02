@@ -7,7 +7,7 @@ import logging
 import sys
 
 import pypinyin
-from pypinyin.compat import PY2
+from pypinyin.compat import PY2, bytes_type
 
 style_map = {
     'NORMAL': pypinyin.Style.NORMAL,
@@ -83,7 +83,7 @@ def get_parser():
     parser.add_argument('-m', '--heteronym', help='enable heteronym',
                         action='store_true')
     # 要查询的汉字
-    parser.add_argument('hans', nargs='+', help='chinese string')
+    parser.add_argument('hans', nargs='*', help='chinese string')
     return parser
 
 
@@ -98,24 +98,28 @@ def main():
 
 
 def _run():
+    # 获取命令行选项和参数
+    parser = get_parser()
+    options = parser.parse_args(sys.argv[1:])
+
     # read hans from stdin
     if not sys.stdin.isatty():
         pipe_data = sys.stdin.read().strip()
     else:
         pipe_data = ''
-    args = sys.argv[1:]
-    if pipe_data:
-        args.append(pipe_data)
 
-    # 获取命令行选项和参数
-    parser = get_parser()
-    options = parser.parse_args(args)
+    hans = list(options.hans)
+    if pipe_data:
+        hans.append(pipe_data)
+    if not hans:
+        parser.error('the following arguments are required: hans')
+
     if PY2:
+        encoding = sys.stdin.encoding or 'utf-8'
         hans = [
-            han.decode(sys.stdin.encoding or 'utf-8') for han in options.hans
+            han.decode(encoding) if isinstance(han, bytes_type) else han
+            for han in hans
         ]
-    else:
-        hans = options.hans
     func = getattr(pypinyin, options.func)
     style = style_map[options.style]
     heteronym = options.heteronym
