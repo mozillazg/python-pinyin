@@ -8,7 +8,7 @@ import logging
 import sys
 import warnings
 from pypinyin.compat import SUPPORT_UCS4
-from pypinyin import runner
+from pypinyin import Style, runner
 from pypinyin.tools import toneconvert
 from pytest import fixture, mark, raises
 
@@ -29,6 +29,12 @@ def test_runner_default():
     assert not options.heteronym
     assert options.hans == ['你好']
     assert options.errors == 'default'
+
+
+@mark.parametrize('style', list(Style))
+def test_runner_builtin_styles(style):
+    options = runner.get_parser().parse_args(['--style', style.name, '中国'])
+    assert runner.style_map[options.style] == style
 
 
 def test_runner_custom():

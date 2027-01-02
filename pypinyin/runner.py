@@ -34,6 +34,11 @@ style_map = {
     'BOPOMOFO_FIRST': pypinyin.Style.BOPOMOFO_FIRST,
     'CYRILLIC': pypinyin.Style.CYRILLIC,
     'CYRILLIC_FIRST': pypinyin.Style.CYRILLIC_FIRST,
+    'WADEGILES': pypinyin.Style.WADEGILES,
+    'GWOYEU': pypinyin.Style.GWOYEU,
+    'BRAILLE_MAINLAND': pypinyin.Style.BRAILLE_MAINLAND,
+    'BRAILLE_MAINLAND_TONE': pypinyin.Style.BRAILLE_MAINLAND_TONE,
+    'BRAILLE_MAINLAND_TONE_OMIT': pypinyin.Style.BRAILLE_MAINLAND_TONE_OMIT,
 }
 func_map = {
     'pinyin': pypinyin.pinyin,
