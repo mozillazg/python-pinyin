@@ -13,7 +13,19 @@ from __future__ import unicode_literals
 
 import re
 
-from pypinyin.style._constants import _FINALS
+from pypinyin.style._constants import (
+    _FINALS,
+    PHONETIC_SYMBOL_DICT,
+    RE_NUMBER,
+    RE_PHONETIC_SYMBOL,
+)
+
+_FINALS_SET = frozenset(_FINALS)
+_TONE_SYMBOL_TO_NO_TONE = dict(
+    (k, RE_NUMBER.sub('', v).replace('v', 'ü'))
+    for k, v in PHONETIC_SYMBOL_DICT.items()
+    if len(k) == 1
+)
 
 # u -> ü
 UV_MAP = {
@@ -106,9 +118,15 @@ def convert_zero_consonant(pinyin):
         else:
             pinyin = 'u' + pinyin[1:]
 
-    # 确保不会出现韵母表中不存在的韵母
-    if pinyin not in _FINALS:
+    if pinyin == raw_pinyin:
         return raw_pinyin
+
+    # 确保不会出现韵母表中不存在的韵母
+    if pinyin not in _FINALS_SET:
+        no_tone = RE_PHONETIC_SYMBOL.sub(
+            lambda m: _TONE_SYMBOL_TO_NO_TONE[m.group(0)], pinyin)
+        if no_tone not in _FINALS_SET:
+            return raw_pinyin
 
     return pinyin
 

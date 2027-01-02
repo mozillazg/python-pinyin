@@ -13,7 +13,9 @@ from pypinyin import (
     pinyin_dict, Style
 )
 from pypinyin.compat import SUPPORT_UCS4, PY2
+from pypinyin.standard import convert_finals, convert_zero_consonant
 from pypinyin.style._constants import _FINALS
+from pypinyin.style._utils import replace_symbol_to_no_symbol
 from pypinyin.contrib.tone_convert import to_initials, to_finals
 
 # test data from http://www.moe.edu.cn/s78/A19/yxs_left/moe_810/s230/195802/t19580201_186000.html  # noqa
@@ -608,6 +610,74 @@ def test_ensure_finails_in_strict_mode():
         for i, ret in enumerate(pinyin_list):
             if ret:
                 assert ret in _FINALS, (han, raw_pinyin[i], ret)
+
+
+@pytest.mark.parametrize('input_py,expected', [
+    # y -> i / yi -> i
+    ('yī', 'ī'),
+    ('yí', 'í'),
+    ('yǐ', 'ǐ'),
+    ('yì', 'ì'),
+    ('yā', 'iā'),
+    ('yē', 'iē'),
+    ('yāo', 'iāo'),
+    ('yōu', 'iōu'),
+    ('yán', 'ián'),
+    ('yīn', 'īn'),
+    ('yāng', 'iāng'),
+    ('yīng', 'īng'),
+    ('yōng', 'iōng'),
+    # yu -> ü
+    ('yū', 'ǖ'),
+    ('yú', 'ǘ'),
+    ('yǔ', 'ǚ'),
+    ('yù', 'ǜ'),
+    ('yuē', 'üē'),
+    ('yuán', 'üán'),
+    ('yūn', 'ǖn'),
+    ('yún', 'ǘn'),
+    ('yǔn', 'ǚn'),
+    ('yùn', 'ǜn'),
+    # w -> u / wu -> u
+    ('wū', 'ū'),
+    ('wú', 'ú'),
+    ('wǔ', 'ǔ'),
+    ('wù', 'ù'),
+    ('wā', 'uā'),
+    ('wō', 'uō'),
+    ('wāi', 'uāi'),
+    ('wēi', 'uēi'),
+    ('wān', 'uān'),
+    ('wēn', 'uēn'),
+    ('wàng', 'uàng'),
+    ('wēng', 'uēng'),
+    # 转换后不是合法韵母的应保持原样
+    ('yō', 'yō'),
+    ('yái', 'yái'),
+    ('wòng', 'wòng'),
+    ('y1', 'y1'),
+    ('w2', 'w2'),
+    ('bā', 'bā'),
+])
+def test_convert_zero_consonant_with_tone(input_py, expected):
+    assert convert_zero_consonant(input_py) == expected
+    assert convert_finals(input_py) == expected
+
+
+def test_convert_finals_toned_matches_untoned():
+    pinyin_set = set()
+    for py in pinyin_dict.pinyin_dict.values():
+        pinyin_set.update(py.split(','))
+
+    for py in pinyin_set:
+        untoned = replace_symbol_to_no_symbol(py).replace('v', 'ü')
+        got_zero = replace_symbol_to_no_symbol(
+            convert_zero_consonant(py)).replace('v', 'ü')
+        assert got_zero == convert_zero_consonant(untoned), py
+
+        got_finals = replace_symbol_to_no_symbol(
+            convert_finals(py)).replace('v', 'ü')
+        assert got_finals == convert_finals(untoned), py
 
 
 if __name__ == '__main__':
