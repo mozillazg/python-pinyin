@@ -833,6 +833,19 @@ def test_issue_347(words, no_non_phrases, expected):
     assert list(seg.cut(words)) == expected
 
 
+def test_train_strict_segmenter():
+    prefix_set = mmseg.PrefixSet()
+    seg = mmseg.Seg(prefix_set, no_non_phrases=True)
+    other = mmseg.Seg(prefix_set, no_non_phrases=True)
+    seg.train(iter(['我是', '祖国', '甲乙丙丁']))
+
+    assert list(seg.cut('我是祖国')) == ['我是', '祖国']
+    assert list(seg.cut('甲乙丙丁')) == ['甲乙丙丁']
+    # 训练过的完整词语可参与分词，但不接受其真前缀。
+    assert list(seg.cut('甲乙')) == ['甲', '乙']
+    assert list(other.cut('我是')) == ['我', '是']
+
+
 @pytest.mark.parametrize('no_non_phrases', [True, False])
 @pytest.mark.parametrize('text,strict_parts,prefix_parts', [
     ('甲银行', ['甲', '银行'], ['甲银行']),
