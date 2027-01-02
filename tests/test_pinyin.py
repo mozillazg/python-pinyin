@@ -724,6 +724,25 @@ def test_gwoyeu(han, expect):
     assert got == expect
 
 
+# https://zh.wikipedia.org/wiki/國語羅馬字#标调规则
+# https://en.wikipedia.org/wiki/Gwoyeu_Romatzyh#Tonal_spelling
+@pytest.mark.parametrize('han,expect', [
+    # tone 3: ie, uo, ou double the e/o
+    ['解果口', ['jiee', 'guoo', 'koou']],
+    ['走手狗火写', ['tzoou', 'shoou', 'goou', 'huoo', 'shiee']],
+    ['也我有', ['yee', 'woo', 'yeou']],
+    # tone 2: only the bare finals i/u take a y/w prefix
+    ['徐局鱼', ['shyu', 'jyu', 'yu']],
+    ['情平银', ['chyng', 'pyng', 'yn']],
+    ['宜胡', ['yi', 'hwu']],
+    # tone 4: initial i/u of zero-initial syllables becomes y/w
+    ['右用卧', ['yow', 'yonq', 'woh']],
+    ['要遇意务', ['yaw', 'yuh', 'yih', 'wuh']],
+])
+def test_gwoyeu_tonal_spelling(han, expect):
+    assert lazy_pinyin(han, style=Style.GWOYEU) == expect
+
+
 @pytest.mark.parametrize('han,style,expect', [
     ['拼音', Style.BRAILLE_MAINLAND, [['⠏⠣'], ['⠣']]],
     ['拼音', Style.BRAILLE_MAINLAND_TONE, [['⠏⠣⠁'], ['⠣⠁']]],
