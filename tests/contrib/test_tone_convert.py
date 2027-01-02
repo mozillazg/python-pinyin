@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
+import unicodedata
+
 from pytest import mark
 
 from pypinyin import pinyin_dict
@@ -23,6 +25,15 @@ from pypinyin.contrib.tone_convert import (
     to_finals_tone2,
     to_finals_tone3,
 )
+
+
+@mark.parametrize('syllable', ['zhōng', 'nǚ', 'm̄', 'ê̄', 'ma'])
+def test_decomposed_tone_marks(syllable):
+    decomposed = unicodedata.normalize('NFD', syllable)
+    assert to_tone2(decomposed) == to_tone2(syllable)
+    assert to_tone3(decomposed) == to_tone3(syllable)
+    assert to_tone3(decomposed, v_to_u=True) == to_tone3(syllable, v_to_u=True)
+    assert to_normal(decomposed) == to_normal(syllable)
 
 
 @mark.parametrize('pinyin,result', [
@@ -283,6 +294,18 @@ def test_tone3_to_tone2_neutral_with_v_to_u(pinyin, result, v_to_u):
 ])
 def test_to_initials(pinyin, strict, result):
     assert to_initials(pinyin, strict=strict) == result
+
+
+@mark.parametrize('pinyin', [
+    'm̄', 'm̀', 'ḿ', 'm\u0301', 'm\u030c', 'ńg', 'n\u0301', 'n\u0301g',
+    'm1', 'm4', 'n2g', 'ng2', 'm', 'n', 'ng',
+])
+def test_to_initials_strict_syllabic_nasals(pinyin):
+    assert to_initials(pinyin) == ''
+
+
+def test_to_initials_non_strict_syllabic_nasal():
+    assert to_initials('ng2', strict=False) == 'n'
 
 
 @mark.parametrize('pinyin,strict,v_to_u,result', [

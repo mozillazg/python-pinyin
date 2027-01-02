@@ -75,6 +75,26 @@ def test_mmseg(input, expect):
     assert list(seg_test.cut(input)) == expect
 
 
+@pytest.mark.parametrize('no_non_phrases', [True, False])
+def test_cut_does_not_copy_the_remaining_text(no_non_phrases):
+    # 最长词语只有两个字。用切片长度检查重复拷贝，避免依赖运行时间。
+    text = '银行甲' * 100
+
+    class CheckedText(object):
+        def __len__(self):
+            return len(text)
+
+        def __getitem__(self, key):
+            part = text[key]
+            assert len(part) <= 3
+            return part
+
+    prefixes = mmseg.PrefixSet()
+    prefixes.train(['银行'])
+    seg = mmseg.Seg(prefixes, no_non_phrases=no_non_phrases)
+    assert list(seg.cut(CheckedText())) == ['银行', '甲'] * 100
+
+
 @pytest.mark.parametrize(
     'input, default_ret, mmseg_ret', [
         [

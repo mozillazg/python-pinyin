@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from codecs import open
+from io import open
 import os
 import re
 import sys

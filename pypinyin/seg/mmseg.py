@@ -24,61 +24,30 @@ class Seg(object):
         :param text: 待分词的文本
         :yield: 单个词语
         """
-        remain = text
-        while remain:
-            matched = ''
-            last_valid_word = ''
-            last_valid_index = 0
+        if not text:
+            return
 
-            # 一次加一个字的匹配
-            for index in range(len(remain)):
-                word = remain[:index + 1]
-                if word in self._prefix_set:
-                    matched = word
-                    # 检查当前匹配的词是否为有效词语
-                    if (not self._no_non_phrases) or word in PHRASES_DICT:
-                        last_valid_word = word
-                        last_valid_index = index + 1
-                else:
-                    # 前缀匹配失败，需要处理之前的匹配结果
-                    if last_valid_word:
-                        # 有有效词语，输出最后一个有效词语
-                        yield last_valid_word
-                        remain = remain[last_valid_index:]
-                    else:
-                        # 没有有效词语
-                        if self._no_non_phrases:
-                            # 严格模式：输出第一个字符
-                            yield remain[0]
-                            remain = remain[1:]
-                        else:
-                            # 非严格模式：输出匹配到的前缀（如果有）或第一个字符
-                            if matched:
-                                yield matched
-                                remain = remain[len(matched):]
-                            else:
-                                yield remain[0]
-                                remain = remain[1:]
+        # 用下标推进，避免每切出一个词都复制整段剩余文本。
+        start = 0
+        size = len(text)
+        while start < size:
+            end = start + 1
+            last_valid_word = None
+            while end <= size:
+                word = text[start:end]
+                if word not in self._prefix_set:
                     break
-            else:  # 整个剩余文本都能匹配前缀
-                if last_valid_word:
-                    # 有有效词语，输出最后一个有效词语
-                    yield last_valid_word
-                    remain = remain[last_valid_index:]
-                else:
-                    # 没有有效词语，处理剩余文本
-                    if self._no_non_phrases and remain not in PHRASES_DICT:
-                        # 严格模式且不在词典中：跳过一个字符后重新匹配，
-                        # 避免遗漏后续文本中的词语。
-                        # 注意：每轮只前进一个字符，若通过 load_phrases_dict()
-                        # 加入了超长词语且输入恰好是其真前缀，最坏复杂度会随文本
-                        # 长度增长较快（内置词典最大词长为 10，实际可忽略）。
-                        yield remain[0]
-                        remain = remain[1:]
-                    else:
-                        # 非严格模式或在词典中：输出整个剩余文本
-                        yield remain
-                        break
+                if not self._no_non_phrases or word in PHRASES_DICT:
+                    last_valid_word = word
+                end += 1
+
+            if last_valid_word is None:
+                # 未匹配到有效词语时只跳过一个字，保留后续匹配机会。
+                yield text[start]
+                start += 1
+            else:
+                yield last_valid_word
+                start += len(last_valid_word)
 
     def train(self, words):
         """训练分词器
