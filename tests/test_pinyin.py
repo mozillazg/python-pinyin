@@ -291,6 +291,12 @@ def test_errors_callable():
     assert pinyin('あ' * n, errors=Foobar()) == [['a' * n]]
 
 
+def test_replace_empty_input():
+    assert pinyin('', errors='replace') == []
+    assert lazy_pinyin(['', '中', ''], errors='replace') == ['zhong']
+    assert slug('', errors='replace') == ''
+
+
 def test_errors_exception():
     with pytest.raises(PinyinNotFoundException):
         pinyin('あ', errors='exception')

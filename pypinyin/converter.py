@@ -349,10 +349,9 @@ class DefaultConverter(Converter):
         elif errors == 'exception':
             raise PinyinNotFoundException(chars)
         elif errors == 'replace':
-            if len(chars) > 1:
-                return ''.join(text_type('%x' % ord(x)) for x in chars)
-            else:
+            if len(chars) == 1:
                 return text_type('%x' % ord(chars))
+            return ''.join(text_type('%x' % ord(x)) for x in chars)
 
 
 class _v2UConverter(V2UMixin, DefaultConverter):
