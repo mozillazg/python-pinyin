@@ -156,6 +156,15 @@ def test_slug():
     assert slug(hans, heteronym=True) == 'zhong-xin'
 
 
+def test_slug_preserves_word_boundaries():
+    # 已分词的“便宜坊”不应再拆成“便宜”和“坊”。
+    words = ['便宜坊']
+    assert slug(words) == '-'.join(lazy_pinyin(words))
+    assert slug(words, style=TONE3, separator=' ') == 'bian4 yi2 fang1'
+    assert slug('便宜坊') == '-'.join(lazy_pinyin('便宜坊'))
+    assert slug(['你好\n'], style=INITIALS) == 'n-h-\n'
+
+
 def test_zh_and_en():
     """中英文混合的情况"""
     # 中英文
