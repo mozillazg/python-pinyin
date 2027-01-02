@@ -94,8 +94,7 @@ class Pinyin(object):
                     isinstance(self._converter, ToneSandhiMixin):
                 han_list = []
                 for h in hans:
-                    match = RE_HANS.match(h)
-                    if not match or match.end() != len(h):
+                    if not RE_HANS.match(h):
                         han_list.extend(self.seg(h))
                     else:
                         han_list.append(h)
