@@ -91,10 +91,10 @@
 自定义拼音库
 ------------
 
-如果对结果不满意，可以通过
-:py:func:`~pypinyin.load_single_dict` 或
-:py:func:`~pypinyin.load_phrases_dict`
-以自定义拼音库的方式修正结果：
+可以用 :py:func:`~pypinyin.load_single_dict` 调整单字读音，
+用 :py:func:`~pypinyin.load_phrases_dict` 指定词组读音。
+自定义词典可以分批载入。载入单字时不会更新分词器，
+载入词组时只为本批词组补充分词前缀。
 
 .. code-block:: python
 
