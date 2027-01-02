@@ -50,6 +50,9 @@ my_pinyin = Pinyin(MyConverter())
     # 不满足变调条件
     [['之一'], ['zhi1', 'yi1'], ['zhi1', 'yi1']],
     [['一'], ['yi1'], ['yi1']],
+    [['一一'], ['yi1', 'yi1'], ['yi1', 'yi1']],
+    [['一一说明'], ['yi1', 'yi1', 'shuo1', 'mi2ng'],
+     ['yi1', 'yi1', 'shuo1', 'mi2ng']],
 
     # #270
     [['永远'], ['yo3ng', 'yua3n'], ['yo2ng', 'yua3n']],
