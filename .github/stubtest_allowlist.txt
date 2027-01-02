@@ -1,0 +1,2 @@
+# Optional PyInstaller hook; PyInstaller is not installed in test/lint environments.
+pypinyin\.__pyinstaller\.hook-pypinyin

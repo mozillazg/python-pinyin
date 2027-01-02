@@ -6,13 +6,13 @@ from typing import Tuple
 
 from pypinyin.constants import Style
 
-TStyle = Style
+_TStyle = Style
 
 
 class NeutralToneWith5Mixin(object):
-    NUMBER_TONE = ...  # type: Tuple[TStyle]
-    NUMBER_AT_END = ...  # type: Tuple[TStyle]
+    NUMBER_TONE = ...  # type: Tuple[_TStyle, ...]
+    NUMBER_AT_END = ...  # type: Tuple[_TStyle, ...]
 
     def post_convert_style(self, han: Text, orig_pinyin: Text,
-                           converted_pinyin: Text, style: TStyle,
+                           converted_pinyin: Text, style: _TStyle,
                            strict: bool, **kwargs: Any) -> Optional[Text]: ...

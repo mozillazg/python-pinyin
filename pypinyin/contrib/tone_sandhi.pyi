@@ -8,14 +8,15 @@ from typing import Text
 from pypinyin.constants import Style
 
 
-TStyle = Style
-TErrors = Union[Callable[[Text], Text], Text]
-TPinyinResult = List[List[Text]]
-TErrorResult = Union[Text, List[Text], None]
-TNoPinyinResult = Union[TPinyinResult, List[Text], Text, None]
+_TStyle = Style
+_TErrors = Union[Callable[[Text], Text], Text]
+_TPinyinResult = List[List[Text]]
+_TErrorResult = Union[Text, List[Text], None]
+_TNoPinyinResult = Union[_TPinyinResult, List[Text], Text, None]
+
 
 class ToneSandhiMixin(object):
 
     def post_pinyin(self, han: Text, heteronym: bool,
-                    pinyin: TPinyinResult,
-                    **kwargs: Any) -> Union[TPinyinResult, None]: ...
+                    pinyin_list: _TPinyinResult,
+                    **kwargs: Any) -> Union[_TPinyinResult, None]: ...

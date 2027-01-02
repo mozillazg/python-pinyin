@@ -10,9 +10,9 @@ from pypinyin.constants import Style
 from pypinyin.converter import Converter
 
 
-TStyle = Union[Style, Text]
-TErrors = Union[Callable[[Text], Union[Text, List[Text], List[List[Text]], None]], Text]
-TPinyinResult = List[List[Text]]
+_TStyle = Union[Style, Text]
+_TErrors = Union[Callable[[Text], Union[Text, List[Text], List[List[Text]], None]], Text]
+_TPinyinResult = List[List[Text]]
 
 
 def load_single_dict(pinyin_dict: Dict[int, Text],
@@ -24,44 +24,44 @@ def load_phrases_dict(phrases_dict: Dict[Text, List[List[Text]]],
                       ) -> None: ...
 
 
-def to_fixed(pinyin: Text, style: TStyle,
+def to_fixed(pinyin: Text, style: _TStyle,
              strict: bool = ...) -> Text: ...
 
 
-def _handle_nopinyin_char(chars: Text, errors: TErrors = ...
+def _handle_nopinyin_char(chars: Text, errors: _TErrors = ...
                           ) -> Optional[Text]: ...
 
 
-def handle_nopinyin(chars: Text, errors: TErrors = ..., heteronym: bool = ...
+def handle_nopinyin(chars: Text, errors: _TErrors = ..., heteronym: bool = ...
                     ) -> List[List[Text]]: ...
 
 
-def single_pinyin(han: Text, style: TStyle, heteronym: bool,
-                  errors: TErrors = ...,
+def single_pinyin(han: Text, style: _TStyle, heteronym: bool,
+                  errors: _TErrors = ...,
                   strict: bool = ...
                   ) -> List[List[Text]]: ...
 
 
 def phrase_pinyin(phrase: Text,
-                  style: TStyle,
+                  style: _TStyle,
                   heteronym: bool,
-                  errors: TErrors = ...,
+                  errors: _TErrors = ...,
                   strict: bool = ...
                   ) -> List[List[Text]]: ...
 
 
 def _pinyin(words: Text,
-            style: TStyle,
+            style: _TStyle,
             heteronym: bool,
-            errors: TErrors,
+            errors: _TErrors,
             strict: bool = ...
             ) -> List[List[Text]]:...
 
 
 def pinyin(hans: Union[List[Text], Text],
-           style: TStyle = ...,
+           style: _TStyle = ...,
            heteronym: bool = ...,
-           errors: TErrors = ...,
+           errors: _TErrors = ...,
            strict: bool = ...,
            v_to_u: bool = ...,
            neutral_tone_with_five: bool = ...
@@ -69,17 +69,17 @@ def pinyin(hans: Union[List[Text], Text],
 
 
 def slug(hans: Union[List[Text], Text],
-         style: TStyle = ...,
+         style: _TStyle = ...,
          heteronym: bool = ...,
          separator: Text = ...,
-         errors: TErrors = ...,
+         errors: _TErrors = ...,
          strict: bool = ...
          ) -> Text: ...
 
 
 def lazy_pinyin(hans: Union[List[Text], Text],
-                style: TStyle = ...,
-                errors: TErrors = ...,
+                style: _TStyle = ...,
+                errors: _TErrors = ...,
                 strict: bool = ...,
                 v_to_u: bool = ...,
                 neutral_tone_with_five: bool = ...,
@@ -89,20 +89,21 @@ def lazy_pinyin(hans: Union[List[Text], Text],
 
 class Pinyin(object):
 
-    def __init__(self, converter: Converter = ..., **kwargs: Any) -> None:
+    def __init__(self, converter: Optional[Converter] = ...,
+                 **kwargs: Any) -> None:
         self._converter = ...  # type: Converter
 
     def pinyin(self, hans: Union[List[Text], Text],
-               style: TStyle = ...,
+               style: _TStyle = ...,
                heteronym: bool = ...,
-               errors: TErrors = ...,
+               errors: _TErrors = ...,
                strict: bool = ...,
                **kwargs: Any
-               ) -> TPinyinResult: ...
+               ) -> _TPinyinResult: ...
 
     def lazy_pinyin(self, hans: Union[List[Text], Text],
-                    style: TStyle = ...,
-                    errors: TErrors = ...,
+                    style: _TStyle = ...,
+                    errors: _TErrors = ...,
                     strict: bool = ...,
                     **kwargs: Any
                     ) -> List[Text]: ...

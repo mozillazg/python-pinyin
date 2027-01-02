@@ -58,7 +58,9 @@ def test_decomposed_tone_marks(syllable):
 ])
 def test_decomposed_numeric_tones(convert, syllable, kwargs, expected):
     assert convert(syllable, **kwargs) == expected
-    assert convert(unicodedata.normalize('NFD', syllable), **kwargs) == expected
+    assert convert(
+        unicodedata.normalize('NFD', syllable), **kwargs
+    ) == expected
 
 
 @mark.skipif(not PY2, reason='Python 2 ASCII byte strings')

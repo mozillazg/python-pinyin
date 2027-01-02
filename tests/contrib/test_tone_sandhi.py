@@ -79,8 +79,9 @@ def test_tone_sandhi(han, normal_output, sandhi_output):
                        tone_sandhi=True) == sandhi_output
 
 
-@mark.parametrize('errors', ['ignore', lambda _: None, lambda _: [],
-                              lambda _: ''])
+@mark.parametrize('errors', [
+    'ignore', lambda _: None, lambda _: [], lambda _: '',
+])
 @mark.parametrize('han,expected', [
     ('鿅不对', ['bu2', 'dui4']),
     ('不对鿅', ['bu2', 'dui4']),

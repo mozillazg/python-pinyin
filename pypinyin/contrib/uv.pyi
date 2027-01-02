@@ -6,11 +6,11 @@ from typing import Text
 
 from pypinyin.constants import Style
 
-TStyle = Style
+_TStyle = Style
 
 
 class V2UMixin(object):
 
     def post_convert_style(self, han: Text, orig_pinyin: Text,
-                           converted_pinyin: Text, style: TStyle,
+                           converted_pinyin: Text, style: _TStyle,
                            strict: bool, **kwargs: Any) -> Optional[Text]: ...
