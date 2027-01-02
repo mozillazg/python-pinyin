@@ -6,6 +6,7 @@ from __future__ import unicode_literals
 import io
 import logging
 import sys
+import warnings
 from pypinyin.compat import SUPPORT_UCS4
 from pypinyin import runner
 from pypinyin.tools import toneconvert
@@ -24,7 +25,7 @@ def test_runner_default():
     options = runner.get_parser().parse_args(['你好'])
     assert options.func == 'pinyin'
     assert options.style == 'zh4ao'
-    assert options.separator == '-'
+    assert options.separator is None
     assert not options.heteronym
     assert options.hans == ['你好']
     assert options.errors == 'default'
@@ -57,6 +58,125 @@ def redirected(monkeypatch):
         logging.disable(previous_disable)
 
 
+@mark.parametrize('argv, text, expected', [
+    ([], '--help', '--help'),
+    ([], '--', '--'),
+    (['-s', 'NORMAL'], '-hello', '-hello'),
+    (['--', 'first'], '--help', 'first\n--help'),
+    (['-s', 'NORMAL', '中文'], '--help', 'zhong wen\n--help'),
+    (['中文', '-s', 'NORMAL'], '世界', 'zhong wen\nshi jie'),
+    (['中文', '-m'], '--help', 'zhōng,zhòng wén\n--help'),
+])
+def test_pipe_treats_dashes_as_text(redirected, monkeypatch, argv,
+                                   text, expected):
+    stdout, stderr = redirected
+    args = ['pypinyin'] + argv
+    if runner.PY2:
+        args = [arg.encode('utf-8') for arg in args]
+    monkeypatch.setattr(sys, 'argv', args)
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(text))
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', UnicodeWarning)
+        runner.main()
+    assert stdout.getvalue() == expected + '\n'
+    assert stderr.getvalue() == ''
+
+
+def test_runner_requires_hans_when_stdin_empty(redirected, monkeypatch):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', ['pypinyin'])
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(''))
+
+    with raises(SystemExit) as caught:
+        runner.main()
+
+    assert caught.value.code == 2
+    assert stdout.getvalue() == ''
+    assert 'hans' in stderr.getvalue()
+
+
+@mark.parametrize('flag', [
+    '-h', '--help', '-V', '--version', '-mh', '-mV', '--hel', '--ver',
+])
+def test_runner_info_flags_do_not_read_stdin(redirected, monkeypatch, flag):
+    stdout, stderr = redirected
+
+    class UnreadableStdin(object):
+        def isatty(self):
+            return False
+
+        def read(self):
+            raise AssertionError('stdin should not be read')
+
+    monkeypatch.setattr(sys, 'argv', ['pypinyin', flag])
+    monkeypatch.setattr(sys, 'stdin', UnreadableStdin())
+
+    with raises(SystemExit) as caught:
+        runner.main()
+
+    assert caught.value.code == 0
+    assert stdout.getvalue() or stderr.getvalue()
+
+
+@mark.parametrize('text', ['--help', '--version'])
+def test_runner_info_text_after_end_of_options(redirected, monkeypatch, text):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', ['pypinyin', '--', text])
+
+    runner.main()
+
+    assert stdout.getvalue() == text + '\n'
+    assert stderr.getvalue() == ''
+
+
+@mark.parametrize('argv, text, expected', [
+    (['to-tone'], '--help', '--help\n'),
+    (['to-tone'], 'hao3', 'hǎo\n'),
+    (['to-tone', 'hao3'], '--help', 'hǎo\n--help\n'),
+])
+def test_toneconvert_pipe_treats_dashes_as_text(redirected, monkeypatch,
+                                                argv, text, expected):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(text))
+
+    toneconvert.main(argv)
+
+    assert stdout.getvalue() == expected
+    assert stderr.getvalue() == ''
+
+
+def test_toneconvert_requires_inputs_when_stdin_empty(redirected, monkeypatch):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'stdin', io.StringIO(''))
+
+    with raises(SystemExit) as caught:
+        toneconvert.main(['to-tone'])
+
+    assert caught.value.code == 2
+    assert stdout.getvalue() == ''
+    assert 'inputs' in stderr.getvalue()
+
+
+@mark.parametrize('argv', [['--help'], ['to-tone', '--help']])
+def test_toneconvert_help_does_not_read_stdin(redirected, monkeypatch, argv):
+    stdout, stderr = redirected
+
+    class UnreadableStdin(object):
+        def isatty(self):
+            return False
+
+        def read(self):
+            raise AssertionError('stdin should not be read')
+
+    monkeypatch.setattr(sys, 'stdin', UnreadableStdin())
+
+    with raises(SystemExit) as caught:
+        toneconvert.main(argv)
+
+    assert caught.value.code == 0
+    assert stdout.getvalue() or stderr.getvalue()
+
+
 @mark.parametrize('func_name,expected', [
     ('pinyin', 'nǐ hǎo\n'),
     ('slug', 'nǐ-hǎo\n'),
@@ -74,6 +194,23 @@ def test_runner_restores_redirected_streams(redirected, monkeypatch,
     assert stdout.getvalue() == expected
     assert stderr.getvalue() == ''
     assert logging.root.manager.disable == previous_disable
+
+
+@mark.parametrize('args,expected', [
+    (['-p', '', '音乐  重庆。'], 'yīnyuè  chóngqìng。\n'),
+    (['-p', '-', '你好'], 'nǐ-hǎo\n'),
+    (['--separator', '/', '你好'], 'nǐ/hǎo\n'),
+    (['-m', '-p', '/', '重山'], 'zhòng,chóng,tóng/shān\n'),
+    (['-f', 'slug', '-p', '', '你好'], 'nǐhǎo\n'),
+])
+def test_runner_separator(redirected, monkeypatch, args, expected):
+    stdout, stderr = redirected
+    monkeypatch.setattr(sys, 'argv', ['pypinyin'] + args)
+
+    runner.main()
+
+    assert stdout.getvalue() == expected
+    assert stderr.getvalue() == ''
 
 
 @mark.parametrize('error_type', [ValueError, KeyboardInterrupt])

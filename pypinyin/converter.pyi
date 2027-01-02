@@ -60,6 +60,10 @@ class DefaultConverter(Converter):
                        errors: TErrors, strict: bool, **kwargs: Any,
                        ) -> TPinyinResult: ...
 
+    def _convert_phrase(self, words: Text, style: TStyle, heteronym: bool,
+                        errors: TErrors, strict: bool
+                        ) -> TPinyinResult: ...
+
     def _phrase_pinyin(self, phrase: Text, style: TStyle, heteronym: bool,
                        errors: TErrors, strict: bool
                        ) -> TPinyinResult: ...
