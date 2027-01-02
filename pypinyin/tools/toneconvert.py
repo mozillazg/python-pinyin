@@ -78,24 +78,25 @@ def get_parser():
         p = subparser.add_parser(
             name,
             help='call pypinyin.contrib.tone_convert.{}() with inputs'.format(key))
-        p.set_defaults(func=func)
-        p.add_argument('inputs', nargs='+')
+        p.set_defaults(func=func, subparser=p)
+        p.add_argument('inputs', nargs='*')
 
     return parser
 
 
 def main(argv):
-    argv = argv[:]
+    parser = get_parser()
+    args = parser.parse_args(argv)
 
     if not sys.stdin.isatty():
         pipe_data = sys.stdin.read().strip()
     else:
         pipe_data = ''
     if pipe_data:
-        argv.append(pipe_data)
+        args.inputs.append(pipe_data)
+    if not args.inputs:
+        args.subparser.error('the following arguments are required: inputs')
 
-    parser = get_parser()
-    args = parser.parse_args(argv)
     args.func(args)
 
 
