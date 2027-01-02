@@ -27,6 +27,12 @@ my_pinyin = Pinyin(MyConverter())
     [['老', '保管'], ['la3o', 'ba3o', 'gua3n'], ['la3o', 'ba2o', 'gua3n']],
     [['九九九'], ['jiu3', 'jiu3', 'jiu3'], ['jiu2', 'jiu2', 'jiu3']],
 
+    # 只改变词尾连续三声中的音节，不能误改前面不相邻的三声
+    ['了如指掌', ['lia3o', 'ru2', 'zhi3', 'zha3ng'],
+     ['lia3o', 'ru2', 'zhi2', 'zha3ng']],
+    [['我来保管好'], ['wo3', 'la2i', 'ba3o', 'gua3n', 'ha3o'],
+     ['wo3', 'la2i', 'ba2o', 'gua2n', 'ha3o']],
+
     # 不满足变调条件
     [['你这'], ['ni3', 'zhe4'], ['ni3', 'zhe4']],
     [['你'], ['ni3'], ['ni3']],
